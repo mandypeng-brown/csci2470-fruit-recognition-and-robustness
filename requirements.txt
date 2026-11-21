@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+pillow
+datasets
+huggingface_hub
+pyarrow
+jupyter
+ipykernel
