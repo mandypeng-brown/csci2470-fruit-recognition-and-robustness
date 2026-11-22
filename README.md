@@ -65,21 +65,81 @@ The experimental design is subject to further refinement.
 ## Repository Structure
 
 - `notebooks/`: Exploratory analysis and experiments
-- `src/`: Reusable Python code
-- `data/`: Local datasets and processed files (not tracked)
-- `outputs/`: Local experiment outputs (not tracked)
+- `code/`: Dataset download and extraction scripts
+- `data/`: Local datasets and processed files
+- `outputs/`: Local experiment outputs
 - `docs/`: Project documentation and presentation materials
 
 ## Setup
 
-1. Clone this repository.
-2. Create and activate a Python environment.
-3. Install dependencies from `requirements.txt`.
-4. Download the ODOR dataset following its official
-   instructions and store it under `data/`.
+Run the following commands from the repository root.
 
-Setup instructions will be updated as implementation
-progresses.
+### Create a Python environment and install dependencies
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+On Windows, activate the environment with `.venv\Scripts\activate`.
+
+### Download ODOR
+
+```bash
+python code/data_download.py
+```
+
+This downloads the dataset card and four Parquet files containing the
+original images and annotations to `data/raw/odor/`.
+
+### Extract the review candidates
+
+```bash
+python code/data_extract_complete.py
+```
+
+This extracts 691 full images and writes `labels.json` under
+`data/processed/fruit_691/`. Sampling uses seed 42. The pool contains:
+
+- `main`: 586 images with at least one target fruit annotation.
+- `generic_fruit`: 55 additional images with generic `fruit` annotations.
+- `other_fruit`: 30 sampled images with other fruit annotations.
+- `similar_scene`: 20 sampled vegetable or similar still-life images.
+
+The target classes are apple, pear, peach, grapes, and lemon. All images
+require manual verification; the extra 50 images are negative candidates,
+not confirmed negatives. Source train/test assignments are preserved and
+are not final cross-validation splits.
+
+To separately extract only the 586 primary candidates, optionally run:
+
+```bash
+python code/data_extract.py
+```
+
+This optional command writes to `data/processed/fruit_586/`. It is not
+required before running `data_extract_complete.py`.
+
+```text
+data/
+  raw/odor/
+    README.md
+    data/                     # Four downloaded Parquet files
+  processed/
+    fruit_586/                # Optional primary candidate extraction
+    fruit_691/
+      images/
+        main/
+        generic_fruit/
+        other_fruit/
+        similar_scene/
+      labels.json
+```
+
+See [Data preparation](docs/data_preparation.md) for the preparation record.
+The `data/` directory is excluded from Git; collaborators should run the
+scripts locally. Reproduction assumes the same source dataset version.
 
 ## Project Status
 
