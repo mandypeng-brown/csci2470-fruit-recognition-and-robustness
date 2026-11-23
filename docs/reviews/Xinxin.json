@@ -32,7 +32,7 @@
         "apple": 0,
         "pear": 0,
         "peach": 0,
-        "grapes": 1,
+        "grapes": 0,
         "lemon": 1
       },
       "review_status": "pending",
@@ -46,9 +46,9 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 1,
-        "peach": 0,
+        "peach": 2,
         "grapes": 1,
-        "lemon": 0
+        "lemon": 1
       },
       "review_status": "pending",
       "notes": ""
@@ -59,7 +59,7 @@
       "image_path": "images/train_3629.jpg",
       "original_image_path": "images/main/train/165836.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 1,
         "pear": 1,
         "peach": 1,
         "grapes": 1,
@@ -74,9 +74,9 @@
       "image_path": "images/train_3718.jpg",
       "original_image_path": "images/main/train/165978.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 2,
         "pear": 1,
-        "peach": 0,
+        "peach": 2,
         "grapes": 1,
         "lemon": 0
       },
@@ -105,7 +105,7 @@
       "original_image_path": "images/main/train/165953.jpg",
       "reviewed_labels": {
         "apple": 1,
-        "pear": 0,
+        "pear": 1,
         "peach": 0,
         "grapes": 1,
         "lemon": 0
@@ -134,7 +134,7 @@
       "image_path": "images/train_3652.jpg",
       "original_image_path": "images/main/train/165872.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 2,
         "pear": 1,
         "peach": 1,
         "grapes": 1,
@@ -165,8 +165,8 @@
       "original_image_path": "images/main/train/165916.jpg",
       "reviewed_labels": {
         "apple": 1,
-        "pear": 2,
-        "peach": 0,
+        "pear": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 1
       },
@@ -183,7 +183,7 @@
         "pear": 0,
         "peach": 0,
         "grapes": 1,
-        "lemon": 0
+        "lemon": 2
       },
       "review_status": "pending",
       "notes": ""
@@ -209,8 +209,8 @@
       "image_path": "images/train_741.jpg",
       "original_image_path": "images/main/train/209485.jpg",
       "reviewed_labels": {
-        "apple": 2,
-        "pear": 0,
+        "apple": 0,
+        "pear": 2,
         "peach": 0,
         "grapes": 0,
         "lemon": 0
@@ -228,7 +228,7 @@
         "pear": 0,
         "peach": 0,
         "grapes": 0,
-        "lemon": 0
+        "lemon": 1
       },
       "review_status": "pending",
       "notes": ""
@@ -269,9 +269,9 @@
       "image_path": "images/train_2866.jpg",
       "original_image_path": "images/main/train/0d178ab8-d8ac-119b-26fa-9803ee0735b0.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 0,
         "lemon": 0
       },
@@ -348,7 +348,7 @@
         "pear": 1,
         "peach": 0,
         "grapes": 0,
-        "lemon": 2
+        "lemon": 1
       },
       "review_status": "pending",
       "notes": ""
@@ -359,9 +359,9 @@
       "image_path": "images/train_2797.jpg",
       "original_image_path": "images/main/train/08a1ca9b-4037-bbc7-ff43-c0cb8e1f64c9.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 1
       },
@@ -374,9 +374,9 @@
       "image_path": "images/train_760.jpg",
       "original_image_path": "images/main/train/161086.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 1
       },
@@ -404,7 +404,7 @@
       "image_path": "images/train_722.jpg",
       "original_image_path": "images/main/train/294346b9-9c63-e7c4-75dd-704e2e843655.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 1,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -434,7 +434,7 @@
       "image_path": "images/train_167.jpg",
       "original_image_path": "images/main/train/SMB_IdentNr561.jpg",
       "reviewed_labels": {
-        "apple": 0,
+        "apple": 1,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -450,7 +450,7 @@
       "original_image_path": "images/main/test/5ad97f6a-e658-efb3-8191-5cc35dcc31b8.jpg",
       "reviewed_labels": {
         "apple": 1,
-        "pear": 0,
+        "pear": 1,
         "peach": 0,
         "grapes": 1,
         "lemon": 1
@@ -525,7 +525,7 @@
       "original_image_path": "images/main/train/0ec02080-92a4-a21f-2936-64132069ca54.jpg",
       "reviewed_labels": {
         "apple": 1,
-        "pear": 1,
+        "pear": 0,
         "peach": 1,
         "grapes": 0,
         "lemon": 0
@@ -614,9 +614,9 @@
       "image_path": "images/train_3528.jpg",
       "original_image_path": "images/main/train/165234.jpg",
       "reviewed_labels": {
-        "apple": 2,
-        "pear": 2,
-        "peach": 2,
+        "apple": 0,
+        "pear": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -646,7 +646,7 @@
       "reviewed_labels": {
         "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 0,
         "lemon": 1
       },
@@ -659,7 +659,7 @@
       "image_path": "images/train_3531.jpg",
       "original_image_path": "images/main/train/165330.jpg",
       "reviewed_labels": {
-        "apple": 0,
+        "apple": 1,
         "pear": 0,
         "peach": 1,
         "grapes": 1,
@@ -706,7 +706,7 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -719,7 +719,7 @@
       "image_path": "images/train_3304.jpg",
       "original_image_path": "images/main/train/a2d77534-9b73-fe47-4b37-f01dba5d607c.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 1,
         "grapes": 1,
@@ -839,7 +839,7 @@
       "image_path": "images/train_3847.jpg",
       "original_image_path": "images/main/train/tmsfotook3190-okmedium-b8471d8b20a911f76d77bbeeb7643bafbe3f82a6.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 1,
@@ -856,9 +856,9 @@
       "reviewed_labels": {
         "apple": 0,
         "pear": 0,
-        "peach": 0,
-        "grapes": 0,
-        "lemon": 0
+        "peach": 1,
+        "grapes": 1,
+        "lemon": 1
       },
       "review_status": "pending",
       "notes": ""
@@ -869,7 +869,7 @@
       "image_path": "images/train_2745.jpg",
       "original_image_path": "images/main/train/0735a2f9-b680-18e3-9113-a1c187d614b4.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
         "peach": 1,
         "grapes": 1,
@@ -884,9 +884,9 @@
       "image_path": "images/train_2914.jpg",
       "original_image_path": "images/main/train/0ed42bc7-2608-d2d4-b924-b47701e2293d.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 1,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -901,9 +901,9 @@
       "reviewed_labels": {
         "apple": 0,
         "pear": 0,
-        "peach": 0,
+        "peach": 2,
         "grapes": 1,
-        "lemon": 2
+        "lemon": 1
       },
       "review_status": "pending",
       "notes": ""
@@ -1079,7 +1079,7 @@
       "image_path": "images/train_3623.jpg",
       "original_image_path": "images/main/train/165828.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 1,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -1141,7 +1141,7 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1199,10 +1199,10 @@
       "image_path": "images/train_3896.jpg",
       "original_image_path": "images/main/train/habgraph-res-d-106.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 2,
-        "grapes": 1,
+        "grapes": 0,
         "lemon": 0
       },
       "review_status": "pending",
@@ -1214,7 +1214,7 @@
       "image_path": "images/train_2656.jpg",
       "original_image_path": "images/main/train/0427be59-ce8b-78f2-52b5-c02dc80fb7a8.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
         "peach": 1,
         "grapes": 1,
@@ -1229,9 +1229,9 @@
       "image_path": "images/train_94.jpg",
       "original_image_path": "images/main/train/SMB_IdentNrA II 357.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 1
       },
@@ -1244,9 +1244,9 @@
       "image_path": "images/train_2671.jpg",
       "original_image_path": "images/main/train/0493248c-21ab-92ac-a68f-0c82d17b1f5f.jpg",
       "reviewed_labels": {
-        "apple": 1,
-        "pear": 2,
-        "peach": 0,
+        "apple": 0,
+        "pear": 0,
+        "peach": 1,
         "grapes": 0,
         "lemon": 0
       },
@@ -1306,7 +1306,7 @@
       "reviewed_labels": {
         "apple": 0,
         "pear": 1,
-        "peach": 0,
+        "peach": 2,
         "grapes": 0,
         "lemon": 0
       },
@@ -1319,8 +1319,8 @@
       "image_path": "images/train_3692.jpg",
       "original_image_path": "images/main/train/165937.jpg",
       "reviewed_labels": {
-        "apple": 1,
-        "pear": 1,
+        "apple": 0,
+        "pear": 0,
         "peach": 1,
         "grapes": 1,
         "lemon": 1
@@ -1334,8 +1334,8 @@
       "image_path": "images/train_2652.jpg",
       "original_image_path": "images/main/train/04119fc8-b9a8-ecbb-e543-1edb66bd8462.jpg",
       "reviewed_labels": {
-        "apple": 1,
-        "pear": 1,
+        "apple": 0,
+        "pear": 0,
         "peach": 1,
         "grapes": 1,
         "lemon": 0
@@ -1349,8 +1349,8 @@
       "image_path": "images/train_3684.jpg",
       "original_image_path": "images/main/train/165924.jpg",
       "reviewed_labels": {
-        "apple": 1,
-        "pear": 0,
+        "apple": 0,
+        "pear": 1,
         "peach": 1,
         "grapes": 1,
         "lemon": 0
@@ -1364,7 +1364,7 @@
       "image_path": "images/train_3815.jpg",
       "original_image_path": "images/main/train/1996.34.1.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 1,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -1484,7 +1484,7 @@
       "image_path": "images/test_398.jpg",
       "original_image_path": "images/main/test/163550.jpg",
       "reviewed_labels": {
-        "apple": 0,
+        "apple": 1,
         "pear": 0,
         "peach": 1,
         "grapes": 1,
@@ -1514,9 +1514,9 @@
       "image_path": "images/train_2730.jpg",
       "original_image_path": "images/main/train/06cd5daa-a32b-3cac-67b5-0b9769f97680.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 0,
         "lemon": 0
       },
@@ -1529,9 +1529,9 @@
       "image_path": "images/train_3679.jpg",
       "original_image_path": "images/main/train/165917.jpg",
       "reviewed_labels": {
-        "apple": 1,
-        "pear": 2,
-        "peach": 0,
+        "apple": 0,
+        "pear": 1,
+        "peach": 2,
         "grapes": 1,
         "lemon": 0
       },
@@ -1576,7 +1576,7 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 1,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1604,9 +1604,9 @@
       "image_path": "images/train_3858.jpg",
       "original_image_path": "images/main/train/tmsfotook1393-ok-jt20181024medium-833f315a8809515a96457ae2dccb7a3d02b189e7.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1621,7 +1621,7 @@
       "reviewed_labels": {
         "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1634,9 +1634,9 @@
       "image_path": "images/train_3115.jpg",
       "original_image_path": "images/main/train/61b49d00-5a55-d29d-10a6-873d2148be45.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1666,7 +1666,7 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1696,7 +1696,7 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 1,
-        "peach": 0,
+        "peach": 1,
         "grapes": 0,
         "lemon": 0
       },
@@ -1815,7 +1815,7 @@
       "original_image_path": "images/main/train/02210f31-3f68-335c-fe57-03414558acce.jpg",
       "reviewed_labels": {
         "apple": 1,
-        "pear": 0,
+        "pear": 1,
         "peach": 0,
         "grapes": 1,
         "lemon": 1
@@ -1889,9 +1889,9 @@
       "image_path": "images/train_2812.jpg",
       "original_image_path": "images/main/train/095d4e5f-f8c5-a1d5-0185-924c8dd00301.jpg",
       "reviewed_labels": {
-        "apple": 1,
-        "pear": 2,
-        "peach": 0,
+        "apple": 0,
+        "pear": 0,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1919,9 +1919,9 @@
       "image_path": "images/train_85.jpg",
       "original_image_path": "images/main/train/SMB_IdentNrW.S. 217.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -1934,11 +1934,11 @@
       "image_path": "images/train_2748.jpg",
       "original_image_path": "images/main/train/07415591-2f6e-5392-85ea-8a5f071e3130.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 1,
-        "lemon": 0
+        "lemon": 1
       },
       "review_status": "pending",
       "notes": ""
@@ -1979,9 +1979,9 @@
       "image_path": "images/train_2865.jpg",
       "original_image_path": "images/main/train/0d11ba6b-da72-8a49-227c-9e842768b5ed.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 0,
+        "peach": 1,
         "grapes": 0,
         "lemon": 0
       },
@@ -1994,9 +1994,9 @@
       "image_path": "images/train_2809.jpg",
       "original_image_path": "images/main/train/0950829b-6f72-e99a-9ea4-8aef9f2d6f7f.jpg",
       "reviewed_labels": {
-        "apple": 1,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -2039,7 +2039,7 @@
       "image_path": "images/test_345.jpg",
       "original_image_path": "images/main/test/0a6988ba-c533-731b-3440-ccfef915e988.jpg",
       "reviewed_labels": {
-        "apple": 0,
+        "apple": 1,
         "pear": 0,
         "peach": 1,
         "grapes": 1,
@@ -2054,8 +2054,8 @@
       "image_path": "images/train_3773.jpg",
       "original_image_path": "images/main/train/166145.jpg",
       "reviewed_labels": {
-        "apple": 2,
-        "pear": 0,
+        "apple": 0,
+        "pear": 1,
         "peach": 0,
         "grapes": 1,
         "lemon": 0
@@ -2102,7 +2102,7 @@
         "apple": 0,
         "pear": 0,
         "peach": 0,
-        "grapes": 2,
+        "grapes": 0,
         "lemon": 1
       },
       "review_status": "pending",
@@ -2131,7 +2131,7 @@
       "reviewed_labels": {
         "apple": 1,
         "pear": 1,
-        "peach": 0,
+        "peach": 1,
         "grapes": 0,
         "lemon": 0
       },
@@ -2159,9 +2159,9 @@
       "image_path": "images/train_3190.jpg",
       "original_image_path": "images/main/train/85a6d1bc-8465-65da-59a2-ff3e9d2fd24f.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
-        "peach": 2,
+        "peach": 1,
         "grapes": 1,
         "lemon": 0
       },
@@ -2174,9 +2174,9 @@
       "image_path": "images/test_326.jpg",
       "original_image_path": "images/main/test/07460138-114c-3631-b54e-b9708621c949.jpg",
       "reviewed_labels": {
-        "apple": 0,
-        "pear": 2,
-        "peach": 2,
+        "apple": 1,
+        "pear": 0,
+        "peach": 0,
         "grapes": 1,
         "lemon": 0
       },
@@ -2204,11 +2204,11 @@
       "image_path": "images/train_507.jpg",
       "original_image_path": "images/generic_fruit/train/207557.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
-        "lemon": 2
+        "lemon": 0
       },
       "review_status": "pending",
       "notes": ""
@@ -2264,7 +2264,7 @@
       "image_path": "images/train_129.jpg",
       "original_image_path": "images/generic_fruit/train/STAEDEL_froehliche-gesellschaft-beim-tanz-vor-einem-wirtshaus.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -2294,7 +2294,7 @@
       "image_path": "images/train_3851.jpg",
       "original_image_path": "images/generic_fruit/train/tmsfotook2173-ok-jt20150817medium-a886f0362f30603709af2a051c7eefd72bb2d34a.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 1,
@@ -2327,7 +2327,7 @@
         "apple": 0,
         "pear": 0,
         "peach": 0,
-        "grapes": 2,
+        "grapes": 0,
         "lemon": 0
       },
       "review_status": "pending",
@@ -2339,7 +2339,7 @@
       "image_path": "images/train_3781.jpg",
       "original_image_path": "images/generic_fruit/train/166160.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -2414,7 +2414,7 @@
       "image_path": "images/train_1220.jpg",
       "original_image_path": "images/other_fruit/train/d5ac823f-3cdc-f457-a1d9-8fc685d769f7.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
@@ -2504,7 +2504,7 @@
       "image_path": "images/train_2933.jpg",
       "original_image_path": "images/other_fruit/train/0fda4dc5-b232-f16c-adf4-8356f398c10f.jpg",
       "reviewed_labels": {
-        "apple": 2,
+        "apple": 0,
         "pear": 0,
         "peach": 0,
         "grapes": 0,
