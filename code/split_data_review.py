@@ -3,7 +3,7 @@ import random
 import shutil
 from pathlib import Path
 
-MY_NAME = "Xinxin"
+MY_NAME = "Ruoyu"
 
 root = Path(__file__).resolve().parents[1]
 data_dir = root / "data/processed/fruit_691"
