@@ -141,6 +141,24 @@ See [Data preparation](docs/data_preparation.md) for the preparation record.
 The `data/` directory is excluded from Git; collaborators should run the
 scripts locally. Reproduction assumes the same source dataset version.
 
+### Merge the four manual reviews
+
+After extracting the 691 review candidates, run:
+
+```bash
+python code/merge_reviewed_labels.py
+```
+
+The script joins the four JSON files in `docs/reviews/` by image `key`,
+checks that each image has exactly one review, and applies the team's
+label decisions for four groups of similar images. It writes
+`data/processed/fruit_691/labels_reviewed.json`.
+
+Use `targets` for the final binary labels in `class_order`. The output
+also includes `original_targets`, `reviewed_labels` (the individual
+review before the team decisions), and `reviewed_by`. Image paths remain
+relative to `data/processed/fruit_691/`.
+
 ## Project Status
 
 Current phase: Dataset exploration and experimental design.
