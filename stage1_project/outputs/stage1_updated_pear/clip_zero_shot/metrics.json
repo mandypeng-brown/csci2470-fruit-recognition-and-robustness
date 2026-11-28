@@ -1,0 +1,55 @@
+{
+  "checkpoint": "openai/clip-vit-base-patch32",
+  "checkpoint_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "split_sha256": "e07e89c3d5fc7eb2a69e319d8bb29b3fdc602c8966b65fb5a1ae235318ceeb41",
+  "seed": 42,
+  "device": "cpu",
+  "preprocessing": "default",
+  "input_size": 224,
+  "weights_revision": "c237dc49a33fc61debc9276459120b7eac67e7ef",
+  "method": "zero_shot",
+  "prompts": [
+    "this is a painting containing apples.",
+    "this is a painting containing pears.",
+    "this is a painting containing peaches.",
+    "this is a painting containing grapes.",
+    "this is a painting containing lemons."
+  ],
+  "score_type": "image_text_logits",
+  "validation_images": 120,
+  "test_images": 77,
+  "mAP": 0.4738387494199416,
+  "macro_f1": 0.48496251514590183,
+  "classes": {
+    "apple": {
+      "ap": 0.34748482753413296,
+      "f1": 0.43010752688172044,
+      "threshold": 24.261104583740234,
+      "test_positives": 22
+    },
+    "pear": {
+      "ap": 0.21824232226050716,
+      "f1": 0.32727272727272727,
+      "threshold": 27.92826271057129,
+      "test_positives": 14
+    },
+    "peach": {
+      "ap": 0.6406147349976984,
+      "f1": 0.5283018867924528,
+      "threshold": 27.909868240356445,
+      "test_positives": 30
+    },
+    "grapes": {
+      "ap": 0.7545356679665031,
+      "f1": 0.7333333333333333,
+      "threshold": 25.90216064453125,
+      "test_positives": 42
+    },
+    "lemon": {
+      "ap": 0.4083161943408662,
+      "f1": 0.4057971014492754,
+      "threshold": 25.726186752319336,
+      "test_positives": 21
+    }
+  }
+}

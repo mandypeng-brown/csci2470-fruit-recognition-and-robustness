@@ -1,0 +1,291 @@
+baseline,split,fruit,type,rank,image_id,image_path,logit,threshold
+CLIP Zero-shot,validation,apple,FP,1,train:2914,images/main/train/0ed42bc7-2608-d2d4-b924-b47701e2293d.jpg,32.872887,24.261104583740234
+CLIP Zero-shot,validation,apple,FP,2,train:2745,images/main/train/0735a2f9-b680-18e3-9113-a1c187d614b4.jpg,32.76929,24.261104583740234
+CLIP Zero-shot,validation,apple,FP,3,train:2660,images/main/train/043910cb-bae1-4951-aa2b-2005f6e9cb46.jpg,32.662407,24.261104583740234
+CLIP Zero-shot,validation,apple,FN,1,train:766,images/main/train/160641.jpg,19.167747,24.261104583740234
+CLIP Zero-shot,validation,apple,FN,2,train:509,images/main/train/207542.jpg,21.996712,24.261104583740234
+CLIP Zero-shot,validation,pear,FP,1,train:2094,images/main/train/7149b478-df18-a7cd-b78d-2d27d0319c45.jpg,32.38285,27.92826271057129
+CLIP Zero-shot,validation,pear,FP,2,train:186,images/main/train/SMB_IdentNrA II 476.jpg,32.107235,27.92826271057129
+CLIP Zero-shot,validation,pear,FP,3,train:3788,images/main/train/166167.jpg,31.878197,27.92826271057129
+CLIP Zero-shot,validation,pear,FN,1,train:711,images/main/train/40092253-19e3-3b59-cbc6-a0257b5d3004.jpg,26.386877,27.92826271057129
+CLIP Zero-shot,validation,pear,FN,2,train:2680,images/main/train/04cd86a6-9618-487b-356d-58eaf990d093.jpg,27.382132,27.92826271057129
+CLIP Zero-shot,validation,peach,FP,1,train:3648,images/main/train/165867.jpg,30.923708,27.909868240356445
+CLIP Zero-shot,validation,peach,FP,2,train:3709,images/main/train/165962.jpg,30.686237,27.909868240356445
+CLIP Zero-shot,validation,peach,FP,3,train:186,images/main/train/SMB_IdentNrA II 476.jpg,30.60813,27.909868240356445
+CLIP Zero-shot,validation,peach,FN,1,train:745,images/main/train/208854.jpg,21.747553,27.909868240356445
+CLIP Zero-shot,validation,peach,FN,2,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,22.420706,27.909868240356445
+CLIP Zero-shot,validation,peach,FN,3,train:161,images/main/train/SMB_IdentNr792.jpg,23.813139,27.909868240356445
+CLIP Zero-shot,validation,grapes,FP,1,train:3648,images/main/train/165867.jpg,29.551212,25.90216064453125
+CLIP Zero-shot,validation,grapes,FP,2,train:742,images/main/train/209468.jpg,29.151129,25.90216064453125
+CLIP Zero-shot,validation,grapes,FP,3,train:3695,images/main/train/165941.jpg,28.726973,25.90216064453125
+CLIP Zero-shot,validation,grapes,FN,1,train:3794,images/main/train/166174.jpg,20.686779,25.90216064453125
+CLIP Zero-shot,validation,grapes,FN,2,train:3764,images/main/train/166131.jpg,22.643742,25.90216064453125
+CLIP Zero-shot,validation,grapes,FN,3,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,23.184599,25.90216064453125
+CLIP Zero-shot,validation,lemon,FP,1,train:3788,images/main/train/166167.jpg,31.082403,25.726186752319336
+CLIP Zero-shot,validation,lemon,FP,2,train:3029,images/main/train/359b9743-90f4-0ab1-8162-c43ba0bd2b81.jpg,30.952003,25.726186752319336
+CLIP Zero-shot,validation,lemon,FP,3,train:2914,images/main/train/0ed42bc7-2608-d2d4-b924-b47701e2293d.jpg,30.359566,25.726186752319336
+CLIP Zero-shot,validation,lemon,FN,1,train:540,images/generic_fruit/train/157289.jpg,20.105217,25.726186752319336
+CLIP Zero-shot,validation,lemon,FN,2,train:509,images/main/train/207542.jpg,20.870895,25.726186752319336
+CLIP Zero-shot,validation,lemon,FN,3,train:766,images/main/train/160641.jpg,21.455496,25.726186752319336
+CLIP Zero-shot,test,apple,FP,1,test:314,images/main/test/04926d17-464d-9ff3-49b8-63475f5c2cae.jpg,33.093494,24.261104583740234
+CLIP Zero-shot,test,apple,FP,2,test:328,images/main/test/094c9481-9b7b-9ca0-1edd-2dc8f7c8399a.jpg,31.924143,24.261104583740234
+CLIP Zero-shot,test,apple,FP,3,test:2,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-gerupften-ente.jpg,31.750217,24.261104583740234
+CLIP Zero-shot,test,apple,FN,1,test:97,images/main/test/160052.jpg,23.887726,24.261104583740234
+CLIP Zero-shot,test,apple,FN,2,test:308,images/main/test/02f3cf54-af87-7a03-e5fd-36be0e4c0acc.jpg,24.260912,24.261104583740234
+CLIP Zero-shot,test,pear,FP,1,test:92,images/main/test/166284.jpg,32.86204,27.92826271057129
+CLIP Zero-shot,test,pear,FP,2,test:2,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-gerupften-ente.jpg,31.856543,27.92826271057129
+CLIP Zero-shot,test,pear,FP,3,test:328,images/main/test/094c9481-9b7b-9ca0-1edd-2dc8f7c8399a.jpg,31.24511,27.92826271057129
+CLIP Zero-shot,test,pear,FN,1,test:97,images/main/test/160052.jpg,24.161478,27.92826271057129
+CLIP Zero-shot,test,pear,FN,2,test:333,images/main/test/0a297114-321a-4438-050c-79c271c13bd5.jpg,25.873747,27.92826271057129
+CLIP Zero-shot,test,pear,FN,3,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,27.361729,27.92826271057129
+CLIP Zero-shot,test,peach,FP,1,test:329,images/generic_fruit/test/09536d01-4876-d77e-07bc-739ac8e0f32f.jpg,30.065054,27.909868240356445
+CLIP Zero-shot,test,peach,FP,2,test:3,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-chinesischen-porzellansch.jpg,28.874668,27.909868240356445
+CLIP Zero-shot,test,peach,FP,3,test:233,images/main/test/13ac61bf-1d6a-d690-62db-0775673cb65b.jpg,28.754057,27.909868240356445
+CLIP Zero-shot,test,peach,FN,1,test:97,images/main/test/160052.jpg,21.64314,27.909868240356445
+CLIP Zero-shot,test,peach,FN,2,test:380,images/main/test/165824.jpg,24.503927,27.909868240356445
+CLIP Zero-shot,test,peach,FN,3,test:309,images/main/test/036d35da-cd71-00b4-27db-e2026744086a.jpg,24.638262,27.909868240356445
+CLIP Zero-shot,test,grapes,FP,1,test:385,images/main/test/165903.jpg,30.711039,25.90216064453125
+CLIP Zero-shot,test,grapes,FP,2,test:329,images/generic_fruit/test/09536d01-4876-d77e-07bc-739ac8e0f32f.jpg,29.411322,25.90216064453125
+CLIP Zero-shot,test,grapes,FP,3,test:394,images/main/test/166134.jpg,29.068794,25.90216064453125
+CLIP Zero-shot,test,grapes,FN,1,test:74,images/main/test/42eca9fd-9b8c-419d-e8fe-3fb99c05f055.jpg,21.286083,25.90216064453125
+CLIP Zero-shot,test,grapes,FN,2,test:97,images/main/test/160052.jpg,22.360746,25.90216064453125
+CLIP Zero-shot,test,grapes,FN,3,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,23.07117,25.90216064453125
+CLIP Zero-shot,test,lemon,FP,1,test:329,images/generic_fruit/test/09536d01-4876-d77e-07bc-739ac8e0f32f.jpg,31.130018,25.726186752319336
+CLIP Zero-shot,test,lemon,FP,2,test:2,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-gerupften-ente.jpg,30.375248,25.726186752319336
+CLIP Zero-shot,test,lemon,FP,3,test:92,images/main/test/166284.jpg,30.071157,25.726186752319336
+CLIP Zero-shot,test,lemon,FN,1,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,22.46107,25.726186752319336
+CLIP Zero-shot,test,lemon,FN,2,test:338,images/main/test/0e42b48d-cf0e-750d-1c12-912228d25636.jpg,23.09188,25.726186752319336
+CLIP Zero-shot,test,lemon,FN,3,test:253,images/main/test/61ae97a7-303d-1cf8-546b-5bd25a9fce06.jpg,24.43885,25.726186752319336
+CLIP Linear Probe,validation,apple,FP,1,train:2332,images/main/train/b89010a6-dc76-b0c2-c264-5bff65b68c4a.jpg,0.88692683,-1.7621684074401855
+CLIP Linear Probe,validation,apple,FP,2,train:742,images/main/train/209468.jpg,0.676473,-1.7621684074401855
+CLIP Linear Probe,validation,apple,FP,3,train:2641,images/main/train/039d0098-2689-e1af-d9ef-65d838587bb5.jpg,0.53785175,-1.7621684074401855
+CLIP Linear Probe,validation,apple,FN,1,train:2886,images/main/train/0dc86fbe-2a91-da04-bead-b8eb27bb6820.jpg,-3.1895633,-1.7621684074401855
+CLIP Linear Probe,validation,apple,FN,2,train:1702,images/main/train/03714c36-7d1c-c12f-107f-d34cf8398233.jpg,-2.4336076,-1.7621684074401855
+CLIP Linear Probe,validation,apple,FN,3,train:3156,images/main/train/77614936-b662-f376-4e7e-d5f922f6e490.jpg,-2.0507278,-1.7621684074401855
+CLIP Linear Probe,validation,pear,FP,1,train:770,images/other_fruit/train/160443.jpg,0.6488389,-1.581140398979187
+CLIP Linear Probe,validation,pear,FP,2,train:780,images/main/train/160001.jpg,0.5023358,-1.581140398979187
+CLIP Linear Probe,validation,pear,FP,3,train:3691,images/main/train/165935.jpg,-0.1475913,-1.581140398979187
+CLIP Linear Probe,validation,pear,FN,1,train:103,images/main/train/SMB_IdentNr948A.jpg,-3.0442324,-1.581140398979187
+CLIP Linear Probe,validation,pear,FN,2,train:741,images/main/train/209485.jpg,-2.6658213,-1.581140398979187
+CLIP Linear Probe,validation,pear,FN,3,train:15,images/main/train/STAEDEL_stillleben-mit-obst-und-zuckerwerk.jpg,-2.366584,-1.581140398979187
+CLIP Linear Probe,validation,peach,FP,1,train:3136,images/main/train/6b9d3b44-cfa1-3db7-c0f9-fa4564c045fa.jpg,1.4889547,-0.6549721360206604
+CLIP Linear Probe,validation,peach,FP,2,train:3642,images/main/train/165858.jpg,1.4433273,-0.6549721360206604
+CLIP Linear Probe,validation,peach,FP,3,train:3616,images/main/train/165819.jpg,0.8109424,-0.6549721360206604
+CLIP Linear Probe,validation,peach,FN,1,train:745,images/main/train/208854.jpg,-3.0545447,-0.6549721360206604
+CLIP Linear Probe,validation,peach,FN,2,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,-2.5055068,-0.6549721360206604
+CLIP Linear Probe,validation,peach,FN,3,train:713,images/main/train/341b9976-2ec3-028e-d6a8-56c2e8744df9.jpg,-2.269038,-0.6549721360206604
+CLIP Linear Probe,validation,grapes,FP,1,train:3735,images/generic_fruit/train/166096.jpg,1.4332159,-0.8150842189788818
+CLIP Linear Probe,validation,grapes,FP,2,train:3597,images/main/train/165794.jpg,1.1704509,-0.8150842189788818
+CLIP Linear Probe,validation,grapes,FP,3,train:3204,images/main/train/8d00786a-91ac-8b9e-63f1-e7529906c08a.jpg,1.1582615,-0.8150842189788818
+CLIP Linear Probe,validation,grapes,FN,1,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,-1.3899174,-0.8150842189788818
+CLIP Linear Probe,validation,grapes,FN,2,train:2680,images/main/train/04cd86a6-9618-487b-356d-58eaf990d093.jpg,-1.1824348,-0.8150842189788818
+CLIP Linear Probe,validation,lemon,FP,1,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,1.5148592,-0.583236813545227
+CLIP Linear Probe,validation,lemon,FP,2,train:289,images/main/train/Joconde_ii_09acf8974c13a6a14418.jpg,1.022974,-0.583236813545227
+CLIP Linear Probe,validation,lemon,FP,3,train:1837,images/other_fruit/train/2cd5186e-62f4-0a22-7d83-6ab2d2763881.jpg,0.6419119,-0.583236813545227
+CLIP Linear Probe,validation,lemon,FN,1,train:3732,images/main/train/166092.jpg,-2.4416258,-0.583236813545227
+CLIP Linear Probe,validation,lemon,FN,2,train:2748,images/main/train/07415591-2f6e-5392-85ea-8a5f071e3130.jpg,-2.399105,-0.583236813545227
+CLIP Linear Probe,validation,lemon,FN,3,train:731,images/main/train/210054.jpg,-1.9895558,-0.583236813545227
+CLIP Linear Probe,test,apple,FP,1,test:85,images/other_fruit/test/583aab3c-68af-5b85-3c7c-f950950753e3.jpg,1.181379,-1.7621684074401855
+CLIP Linear Probe,test,apple,FP,2,test:389,images/generic_fruit/test/165976.jpg,1.0116192,-1.7621684074401855
+CLIP Linear Probe,test,apple,FP,3,test:188,images/other_fruit/test/ebe54694-5a41-f8e4-acde-f5e0fc2cfa03.jpg,0.568464,-1.7621684074401855
+CLIP Linear Probe,test,pear,FP,1,test:389,images/generic_fruit/test/165976.jpg,1.2879049,-1.581140398979187
+CLIP Linear Probe,test,pear,FP,2,test:308,images/main/test/02f3cf54-af87-7a03-e5fd-36be0e4c0acc.jpg,0.69513834,-1.581140398979187
+CLIP Linear Probe,test,pear,FP,3,test:379,images/main/test/165239.jpg,0.68383,-1.581140398979187
+CLIP Linear Probe,test,peach,FP,1,test:3,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-chinesischen-porzellansch.jpg,1.5370965,-0.6549721360206604
+CLIP Linear Probe,test,peach,FP,2,test:400,images/main/test/209651.jpg,0.88059115,-0.6549721360206604
+CLIP Linear Probe,test,peach,FP,3,test:89,images/main/test/209604.jpg,0.6248511,-0.6549721360206604
+CLIP Linear Probe,test,peach,FN,1,test:380,images/main/test/165824.jpg,-2.5582657,-0.6549721360206604
+CLIP Linear Probe,test,peach,FN,2,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,-2.3106933,-0.6549721360206604
+CLIP Linear Probe,test,peach,FN,3,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,-2.007234,-0.6549721360206604
+CLIP Linear Probe,test,grapes,FP,1,test:392,images/main/test/166095.jpg,2.0852785,-0.8150842189788818
+CLIP Linear Probe,test,grapes,FP,2,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,1.2419839,-0.8150842189788818
+CLIP Linear Probe,test,grapes,FP,3,test:340,images/other_fruit/test/0e84722b-fd75-c2f3-b9cb-a296a0b97c44.jpg,1.0137765,-0.8150842189788818
+CLIP Linear Probe,test,grapes,FN,1,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,-2.9181573,-0.8150842189788818
+CLIP Linear Probe,test,grapes,FN,2,test:74,images/main/test/42eca9fd-9b8c-419d-e8fe-3fb99c05f055.jpg,-1.6074115,-0.8150842189788818
+CLIP Linear Probe,test,grapes,FN,3,test:306,images/main/test/fe1c44c1-1f17-b94c-9835-b16dfeaafd75.jpg,-1.5348785,-0.8150842189788818
+CLIP Linear Probe,test,lemon,FP,1,test:58,images/main/test/157222.jpg,0.851692,-0.583236813545227
+CLIP Linear Probe,test,lemon,FP,2,test:77,images/main/test/d12ccda0-b125-1c46-0b06-f8c50a863b34.jpg,0.74416333,-0.583236813545227
+CLIP Linear Probe,test,lemon,FP,3,test:330,images/main/test/0956ff94-2f73-b8b3-4282-f8e1b161c57d.jpg,0.66831255,-0.583236813545227
+CLIP Linear Probe,test,lemon,FN,1,test:314,images/main/test/04926d17-464d-9ff3-49b8-63475f5c2cae.jpg,-2.8768148,-0.583236813545227
+CLIP Linear Probe,test,lemon,FN,2,test:338,images/main/test/0e42b48d-cf0e-750d-1c12-912228d25636.jpg,-1.9898291,-0.583236813545227
+CLIP Linear Probe,test,lemon,FN,3,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,-1.9299657,-0.583236813545227
+SigLIP 2 Zero-shot,validation,apple,FP,1,train:2866,images/main/train/0d178ab8-d8ac-119b-26fa-9803ee0735b0.jpg,-1.8572817,-6.121161460876465
+SigLIP 2 Zero-shot,validation,apple,FP,2,train:2660,images/main/train/043910cb-bae1-4951-aa2b-2005f6e9cb46.jpg,-3.1307087,-6.121161460876465
+SigLIP 2 Zero-shot,validation,apple,FP,3,train:3635,images/main/train/165847.jpg,-3.4346066,-6.121161460876465
+SigLIP 2 Zero-shot,validation,apple,FN,1,train:3369,images/main/train/d19e1492-3eae-6a71-4907-2e599a35634c.jpg,-12.770346,-6.121161460876465
+SigLIP 2 Zero-shot,validation,apple,FN,2,train:766,images/main/train/160641.jpg,-11.08004,-6.121161460876465
+SigLIP 2 Zero-shot,validation,apple,FN,3,train:509,images/main/train/207542.jpg,-8.7130575,-6.121161460876465
+SigLIP 2 Zero-shot,validation,pear,FP,1,train:3800,images/main/train/166184.jpg,-3.2521534,-6.514192581176758
+SigLIP 2 Zero-shot,validation,pear,FP,2,train:186,images/main/train/SMB_IdentNrA II 476.jpg,-4.3151217,-6.514192581176758
+SigLIP 2 Zero-shot,validation,pear,FP,3,train:2094,images/main/train/7149b478-df18-a7cd-b78d-2d27d0319c45.jpg,-4.4848404,-6.514192581176758
+SigLIP 2 Zero-shot,validation,pear,FN,1,train:612,images/main/train/161544.jpg,-8.722369,-6.514192581176758
+SigLIP 2 Zero-shot,validation,pear,FN,2,train:3770,images/main/train/166142.jpg,-8.292308,-6.514192581176758
+SigLIP 2 Zero-shot,validation,pear,FN,3,train:2810,images/main/train/09525282-b106-5c3c-851a-ab886fbcb798.jpg,-7.898201,-6.514192581176758
+SigLIP 2 Zero-shot,validation,peach,FP,1,train:289,images/main/train/Joconde_ii_09acf8974c13a6a14418.jpg,-1.9928436,-7.227161407470703
+SigLIP 2 Zero-shot,validation,peach,FP,2,train:3648,images/main/train/165867.jpg,-2.9145117,-7.227161407470703
+SigLIP 2 Zero-shot,validation,peach,FP,3,train:741,images/main/train/209485.jpg,-3.155693,-7.227161407470703
+SigLIP 2 Zero-shot,validation,peach,FN,1,train:161,images/main/train/SMB_IdentNr792.jpg,-10.511829,-7.227161407470703
+SigLIP 2 Zero-shot,validation,peach,FN,2,train:3764,images/main/train/166131.jpg,-10.210945,-7.227161407470703
+SigLIP 2 Zero-shot,validation,peach,FN,3,train:3631,images/main/train/165839.jpg,-8.9664135,-7.227161407470703
+SigLIP 2 Zero-shot,validation,grapes,FP,1,train:2886,images/main/train/0dc86fbe-2a91-da04-bead-b8eb27bb6820.jpg,-2.2294073,-6.111320495605469
+SigLIP 2 Zero-shot,validation,grapes,FP,2,train:742,images/main/train/209468.jpg,-3.557479,-6.111320495605469
+SigLIP 2 Zero-shot,validation,grapes,FP,3,train:679,images/main/train/d16ed237-681e-23c8-3575-108fa8a4abdf.jpg,-3.6359425,-6.111320495605469
+SigLIP 2 Zero-shot,validation,grapes,FN,1,train:161,images/main/train/SMB_IdentNr792.jpg,-9.902136,-6.111320495605469
+SigLIP 2 Zero-shot,validation,grapes,FN,2,train:612,images/main/train/161544.jpg,-8.907552,-6.111320495605469
+SigLIP 2 Zero-shot,validation,grapes,FN,3,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,-8.747321,-6.111320495605469
+SigLIP 2 Zero-shot,validation,lemon,FP,1,train:289,images/main/train/Joconde_ii_09acf8974c13a6a14418.jpg,-4.9120684,-8.854597091674805
+SigLIP 2 Zero-shot,validation,lemon,FP,2,train:2768,images/similar_scene/train/07a5e09d-adfb-37f1-308b-66c5989b2430.jpg,-5.286174,-8.854597091674805
+SigLIP 2 Zero-shot,validation,lemon,FP,3,train:2914,images/main/train/0ed42bc7-2608-d2d4-b924-b47701e2293d.jpg,-5.622466,-8.854597091674805
+SigLIP 2 Zero-shot,validation,lemon,FN,1,train:3204,images/main/train/8d00786a-91ac-8b9e-63f1-e7529906c08a.jpg,-11.522221,-8.854597091674805
+SigLIP 2 Zero-shot,validation,lemon,FN,2,train:3847,images/main/train/tmsfotook3190-okmedium-b8471d8b20a911f76d77bbeeb7643bafbe3f82a6.jpg,-10.921965,-8.854597091674805
+SigLIP 2 Zero-shot,validation,lemon,FN,3,train:540,images/generic_fruit/train/157289.jpg,-10.564943,-8.854597091674805
+SigLIP 2 Zero-shot,test,apple,FP,1,test:314,images/main/test/04926d17-464d-9ff3-49b8-63475f5c2cae.jpg,-2.9212437,-6.121161460876465
+SigLIP 2 Zero-shot,test,apple,FP,2,test:96,images/main/test/160532.jpg,-3.4044762,-6.121161460876465
+SigLIP 2 Zero-shot,test,apple,FP,3,test:330,images/main/test/0956ff94-2f73-b8b3-4282-f8e1b161c57d.jpg,-3.699541,-6.121161460876465
+SigLIP 2 Zero-shot,test,apple,FN,1,test:379,images/main/test/165239.jpg,-10.481824,-6.121161460876465
+SigLIP 2 Zero-shot,test,apple,FN,2,test:89,images/main/test/209604.jpg,-10.45299,-6.121161460876465
+SigLIP 2 Zero-shot,test,apple,FN,3,test:76,images/main/test/f464d639-efc2-4828-3f92-9baa765cce56.jpg,-9.977814,-6.121161460876465
+SigLIP 2 Zero-shot,test,pear,FP,1,test:92,images/main/test/166284.jpg,-3.0546885,-6.514192581176758
+SigLIP 2 Zero-shot,test,pear,FP,2,test:253,images/main/test/61ae97a7-303d-1cf8-546b-5bd25a9fce06.jpg,-4.2005568,-6.514192581176758
+SigLIP 2 Zero-shot,test,pear,FP,3,test:95,images/main/test/160534.jpg,-4.4253683,-6.514192581176758
+SigLIP 2 Zero-shot,test,pear,FN,1,test:89,images/main/test/209604.jpg,-9.580847,-6.514192581176758
+SigLIP 2 Zero-shot,test,pear,FN,2,test:333,images/main/test/0a297114-321a-4438-050c-79c271c13bd5.jpg,-7.8169384,-6.514192581176758
+SigLIP 2 Zero-shot,test,pear,FN,3,test:97,images/main/test/160052.jpg,-6.903867,-6.514192581176758
+SigLIP 2 Zero-shot,test,peach,FP,1,test:96,images/main/test/160532.jpg,-3.5664444,-7.227161407470703
+SigLIP 2 Zero-shot,test,peach,FP,2,test:90,images/main/test/208964.jpg,-3.7136374,-7.227161407470703
+SigLIP 2 Zero-shot,test,peach,FP,3,test:387,images/main/test/165906.jpg,-4.880969,-7.227161407470703
+SigLIP 2 Zero-shot,test,peach,FN,1,test:382,images/main/test/165879.jpg,-8.632509,-7.227161407470703
+SigLIP 2 Zero-shot,test,peach,FN,2,test:392,images/main/test/166095.jpg,-7.8842106,-7.227161407470703
+SigLIP 2 Zero-shot,test,peach,FN,3,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,-7.293502,-7.227161407470703
+SigLIP 2 Zero-shot,test,grapes,FP,1,test:85,images/other_fruit/test/583aab3c-68af-5b85-3c7c-f950950753e3.jpg,-1.9520044,-6.111320495605469
+SigLIP 2 Zero-shot,test,grapes,FP,2,test:13,images/other_fruit/test/SMB_IdentNr60.2.jpg,-3.943264,-6.111320495605469
+SigLIP 2 Zero-shot,test,grapes,FP,3,test:90,images/main/test/208964.jpg,-4.2717743,-6.111320495605469
+SigLIP 2 Zero-shot,test,grapes,FN,1,test:146,images/main/test/c6cdda68-fc47-cc46-6a43-520861ebec2e.jpg,-9.433628,-6.111320495605469
+SigLIP 2 Zero-shot,test,grapes,FN,2,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,-8.540423,-6.111320495605469
+SigLIP 2 Zero-shot,test,grapes,FN,3,test:326,images/main/test/07460138-114c-3631-b54e-b9708621c949.jpg,-7.6532383,-6.111320495605469
+SigLIP 2 Zero-shot,test,lemon,FP,1,test:2,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-gerupften-ente.jpg,-4.574869,-8.854597091674805
+SigLIP 2 Zero-shot,test,lemon,FP,2,test:96,images/main/test/160532.jpg,-4.850692,-8.854597091674805
+SigLIP 2 Zero-shot,test,lemon,FP,3,test:329,images/generic_fruit/test/09536d01-4876-d77e-07bc-739ac8e0f32f.jpg,-6.013816,-8.854597091674805
+SigLIP 2 Zero-shot,test,lemon,FN,1,test:288,images/main/test/c3ab8a26-f5d1-bdd3-d696-2349aefa250d.jpg,-11.247556,-8.854597091674805
+SigLIP 2 Zero-shot,test,lemon,FN,2,test:89,images/main/test/209604.jpg,-10.379948,-8.854597091674805
+SigLIP 2 Zero-shot,test,lemon,FN,3,test:368,images/main/test/c573a66f-2ce7-87ec-abbf-60bb4f984943.jpg,-9.713318,-8.854597091674805
+SigLIP 2 Linear Probe,validation,apple,FP,1,train:3847,images/main/train/tmsfotook3190-okmedium-b8471d8b20a911f76d77bbeeb7643bafbe3f82a6.jpg,0.550712,-0.9336099624633789
+SigLIP 2 Linear Probe,validation,apple,FP,2,train:770,images/other_fruit/train/160443.jpg,0.26892093,-0.9336099624633789
+SigLIP 2 Linear Probe,validation,apple,FP,3,train:612,images/main/train/161544.jpg,0.23595837,-0.9336099624633789
+SigLIP 2 Linear Probe,validation,apple,FN,1,train:2886,images/main/train/0dc86fbe-2a91-da04-bead-b8eb27bb6820.jpg,-2.5194356,-0.9336099624633789
+SigLIP 2 Linear Probe,validation,apple,FN,2,train:3770,images/main/train/166142.jpg,-2.4279354,-0.9336099624633789
+SigLIP 2 Linear Probe,validation,apple,FN,3,train:3676,images/main/train/165914.jpg,-1.9266279,-0.9336099624633789
+SigLIP 2 Linear Probe,validation,pear,FP,1,train:770,images/other_fruit/train/160443.jpg,0.15842938,-1.1149343252182007
+SigLIP 2 Linear Probe,validation,pear,FP,2,train:735,images/main/train/209726.jpg,0.1423535,-1.1149343252182007
+SigLIP 2 Linear Probe,validation,pear,FP,3,train:780,images/main/train/160001.jpg,0.04967174,-1.1149343252182007
+SigLIP 2 Linear Probe,validation,pear,FN,1,train:741,images/main/train/209485.jpg,-2.2007043,-1.1149343252182007
+SigLIP 2 Linear Probe,validation,pear,FN,2,train:711,images/main/train/40092253-19e3-3b59-cbc6-a0257b5d3004.jpg,-1.9660915,-1.1149343252182007
+SigLIP 2 Linear Probe,validation,pear,FN,3,train:2660,images/main/train/043910cb-bae1-4951-aa2b-2005f6e9cb46.jpg,-1.9171944,-1.1149343252182007
+SigLIP 2 Linear Probe,validation,peach,FP,1,train:3642,images/main/train/165858.jpg,0.9363075,-0.6501501798629761
+SigLIP 2 Linear Probe,validation,peach,FP,2,train:3411,images/main/train/fa6eb78b-edb8-1b7b-4216-918dcfe92f2e.jpg,0.8993587,-0.6501501798629761
+SigLIP 2 Linear Probe,validation,peach,FP,3,train:3136,images/main/train/6b9d3b44-cfa1-3db7-c0f9-fa4564c045fa.jpg,0.73472255,-0.6501501798629761
+SigLIP 2 Linear Probe,validation,peach,FN,1,train:745,images/main/train/208854.jpg,-2.598282,-0.6501501798629761
+SigLIP 2 Linear Probe,validation,peach,FN,2,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,-2.2110462,-0.6501501798629761
+SigLIP 2 Linear Probe,validation,peach,FN,3,train:748,images/main/train/18a5f26b-cb43-3cb0-2b66-b263cf1225bf.jpg,-1.9146116,-0.6501501798629761
+SigLIP 2 Linear Probe,validation,grapes,FP,1,train:2886,images/main/train/0dc86fbe-2a91-da04-bead-b8eb27bb6820.jpg,1.9490173,0.0674055814743042
+SigLIP 2 Linear Probe,validation,grapes,FP,2,train:770,images/other_fruit/train/160443.jpg,1.7463253,0.0674055814743042
+SigLIP 2 Linear Probe,validation,grapes,FP,3,train:3597,images/main/train/165794.jpg,1.1539798,0.0674055814743042
+SigLIP 2 Linear Probe,validation,grapes,FN,1,train:3719,images/main/train/165979.jpg,-0.9104339,0.0674055814743042
+SigLIP 2 Linear Probe,validation,grapes,FN,2,train:3858,images/main/train/tmsfotook1393-ok-jt20181024medium-833f315a8809515a96457ae2dccb7a3d02b189e7.jpg,-0.60140264,0.0674055814743042
+SigLIP 2 Linear Probe,validation,grapes,FN,3,train:161,images/main/train/SMB_IdentNr792.jpg,-0.42871535,0.0674055814743042
+SigLIP 2 Linear Probe,validation,lemon,FP,1,train:1837,images/other_fruit/train/2cd5186e-62f4-0a22-7d83-6ab2d2763881.jpg,1.081207,-0.8079215884208679
+SigLIP 2 Linear Probe,validation,lemon,FP,2,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,1.0669339,-0.8079215884208679
+SigLIP 2 Linear Probe,validation,lemon,FP,3,train:15,images/main/train/STAEDEL_stillleben-mit-obst-und-zuckerwerk.jpg,0.43794525,-0.8079215884208679
+SigLIP 2 Linear Probe,validation,lemon,FN,1,train:731,images/main/train/210054.jpg,-2.604676,-0.8079215884208679
+SigLIP 2 Linear Probe,validation,lemon,FN,2,train:735,images/main/train/209726.jpg,-2.1701653,-0.8079215884208679
+SigLIP 2 Linear Probe,validation,lemon,FN,3,train:3204,images/main/train/8d00786a-91ac-8b9e-63f1-e7529906c08a.jpg,-1.8343785,-0.8079215884208679
+SigLIP 2 Linear Probe,test,apple,FP,1,test:333,images/main/test/0a297114-321a-4438-050c-79c271c13bd5.jpg,1.1303887,-0.9336099624633789
+SigLIP 2 Linear Probe,test,apple,FP,2,test:188,images/other_fruit/test/ebe54694-5a41-f8e4-acde-f5e0fc2cfa03.jpg,0.5675881,-0.9336099624633789
+SigLIP 2 Linear Probe,test,apple,FP,3,test:387,images/main/test/165906.jpg,0.31999132,-0.9336099624633789
+SigLIP 2 Linear Probe,test,apple,FN,1,test:382,images/main/test/165879.jpg,-1.9788857,-0.9336099624633789
+SigLIP 2 Linear Probe,test,apple,FN,2,test:97,images/main/test/160052.jpg,-1.6100088,-0.9336099624633789
+SigLIP 2 Linear Probe,test,apple,FN,3,test:398,images/main/test/163550.jpg,-1.2975891,-0.9336099624633789
+SigLIP 2 Linear Probe,test,pear,FP,1,test:393,images/main/test/166114.jpg,0.25150385,-1.1149343252182007
+SigLIP 2 Linear Probe,test,pear,FP,2,test:18,images/main/test/SMB_IdentNr1786.jpg,0.22232914,-1.1149343252182007
+SigLIP 2 Linear Probe,test,pear,FP,3,test:398,images/main/test/163550.jpg,0.14660317,-1.1149343252182007
+SigLIP 2 Linear Probe,test,pear,FN,1,test:333,images/main/test/0a297114-321a-4438-050c-79c271c13bd5.jpg,-1.6764139,-1.1149343252182007
+SigLIP 2 Linear Probe,test,pear,FN,2,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,-1.4615035,-1.1149343252182007
+SigLIP 2 Linear Probe,test,pear,FN,3,test:56,images/main/test/207983.jpg,-1.2512852,-1.1149343252182007
+SigLIP 2 Linear Probe,test,peach,FP,1,test:400,images/main/test/209651.jpg,1.817456,-0.6501501798629761
+SigLIP 2 Linear Probe,test,peach,FP,2,test:3,images/main/test/STAEDEL_stillleben-mit-fruechten-und-einer-chinesischen-porzellansch.jpg,1.424063,-0.6501501798629761
+SigLIP 2 Linear Probe,test,peach,FP,3,test:79,images/main/test/b838152c-e767-3887-63e6-fdccd086ea9e.jpg,0.7752146,-0.6501501798629761
+SigLIP 2 Linear Probe,test,peach,FN,1,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,-1.3313978,-0.6501501798629761
+SigLIP 2 Linear Probe,test,peach,FN,2,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,-1.3074555,-0.6501501798629761
+SigLIP 2 Linear Probe,test,peach,FN,3,test:58,images/main/test/157222.jpg,-1.111694,-0.6501501798629761
+SigLIP 2 Linear Probe,test,grapes,FP,1,test:385,images/main/test/165903.jpg,1.7578814,0.0674055814743042
+SigLIP 2 Linear Probe,test,grapes,FP,2,test:392,images/main/test/166095.jpg,1.4794319,0.0674055814743042
+SigLIP 2 Linear Probe,test,grapes,FP,3,test:89,images/main/test/209604.jpg,0.9321165,0.0674055814743042
+SigLIP 2 Linear Probe,test,grapes,FN,1,test:94,images/generic_fruit/test/160942.jpg,-1.8681687,0.0674055814743042
+SigLIP 2 Linear Probe,test,grapes,FN,2,test:306,images/main/test/fe1c44c1-1f17-b94c-9835-b16dfeaafd75.jpg,-1.4917121,0.0674055814743042
+SigLIP 2 Linear Probe,test,grapes,FN,3,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,-1.4164288,0.0674055814743042
+SigLIP 2 Linear Probe,test,lemon,FP,1,test:330,images/main/test/0956ff94-2f73-b8b3-4282-f8e1b161c57d.jpg,0.48937786,-0.8079215884208679
+SigLIP 2 Linear Probe,test,lemon,FP,2,test:77,images/main/test/d12ccda0-b125-1c46-0b06-f8c50a863b34.jpg,0.25767595,-0.8079215884208679
+SigLIP 2 Linear Probe,test,lemon,FP,3,test:328,images/main/test/094c9481-9b7b-9ca0-1edd-2dc8f7c8399a.jpg,0.14806563,-0.8079215884208679
+SigLIP 2 Linear Probe,test,lemon,FN,1,test:288,images/main/test/c3ab8a26-f5d1-bdd3-d696-2349aefa250d.jpg,-2.7193472,-0.8079215884208679
+SigLIP 2 Linear Probe,test,lemon,FN,2,test:314,images/main/test/04926d17-464d-9ff3-49b8-63475f5c2cae.jpg,-2.6230795,-0.8079215884208679
+SigLIP 2 Linear Probe,test,lemon,FN,3,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,-2.5402567,-0.8079215884208679
+DINOv3 Linear Probe,validation,apple,FP,1,train:2641,images/main/train/039d0098-2689-e1af-d9ef-65d838587bb5.jpg,1.0322045,-0.6278113722801208
+DINOv3 Linear Probe,validation,apple,FP,2,train:2842,images/generic_fruit/train/0a263dd3-a1e4-9dfd-2bbb-ea00eeb7017b.jpg,0.51616895,-0.6278113722801208
+DINOv3 Linear Probe,validation,apple,FP,3,train:2332,images/main/train/b89010a6-dc76-b0c2-c264-5bff65b68c4a.jpg,0.4090979,-0.6278113722801208
+DINOv3 Linear Probe,validation,apple,FN,1,train:2886,images/main/train/0dc86fbe-2a91-da04-bead-b8eb27bb6820.jpg,-3.0970802,-0.6278113722801208
+DINOv3 Linear Probe,validation,apple,FN,2,train:3156,images/main/train/77614936-b662-f376-4e7e-d5f922f6e490.jpg,-2.1823742,-0.6278113722801208
+DINOv3 Linear Probe,validation,apple,FN,3,train:202,images/main/train/SMB_IdentNrA I 102.jpg,-1.7936869,-0.6278113722801208
+DINOv3 Linear Probe,validation,pear,FP,1,train:780,images/main/train/160001.jpg,-0.14463611,-0.9704218506813049
+DINOv3 Linear Probe,validation,pear,FP,2,train:528,images/main/train/159435.jpg,-0.17071372,-0.9704218506813049
+DINOv3 Linear Probe,validation,pear,FP,3,train:742,images/main/train/209468.jpg,-0.34844202,-0.9704218506813049
+DINOv3 Linear Probe,validation,pear,FN,1,train:15,images/main/train/STAEDEL_stillleben-mit-obst-und-zuckerwerk.jpg,-2.2357433,-0.9704218506813049
+DINOv3 Linear Probe,validation,pear,FN,2,train:741,images/main/train/209485.jpg,-1.8139789,-0.9704218506813049
+DINOv3 Linear Probe,validation,pear,FN,3,train:103,images/main/train/SMB_IdentNr948A.jpg,-1.6565604,-0.9704218506813049
+DINOv3 Linear Probe,validation,peach,FP,1,train:3642,images/main/train/165858.jpg,1.4467528,-0.36757344007492065
+DINOv3 Linear Probe,validation,peach,FP,2,train:3735,images/generic_fruit/train/166096.jpg,0.82404673,-0.36757344007492065
+DINOv3 Linear Probe,validation,peach,FP,3,train:3732,images/main/train/166092.jpg,0.81449056,-0.36757344007492065
+DINOv3 Linear Probe,validation,peach,FN,1,train:745,images/main/train/208854.jpg,-2.007997,-0.36757344007492065
+DINOv3 Linear Probe,validation,peach,FN,2,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,-1.7702129,-0.36757344007492065
+DINOv3 Linear Probe,validation,peach,FN,3,train:161,images/main/train/SMB_IdentNr792.jpg,-1.4457483,-0.36757344007492065
+DINOv3 Linear Probe,validation,grapes,FP,1,train:3597,images/main/train/165794.jpg,1.5762014,0.05302160978317261
+DINOv3 Linear Probe,validation,grapes,FP,2,train:3369,images/main/train/d19e1492-3eae-6a71-4907-2e599a35634c.jpg,1.389993,0.05302160978317261
+DINOv3 Linear Probe,validation,grapes,FP,3,train:796,images/main/train/0b68e74a-a803-ea90-d1a2-a34b077f1242.jpg,0.8860118,0.05302160978317261
+DINOv3 Linear Probe,validation,grapes,FN,1,train:3794,images/main/train/166174.jpg,-1.8362378,0.05302160978317261
+DINOv3 Linear Probe,validation,grapes,FN,2,train:3804,images/main/train/166189.jpg,-1.2170796,0.05302160978317261
+DINOv3 Linear Probe,validation,grapes,FN,3,train:612,images/main/train/161544.jpg,-0.9794686,0.05302160978317261
+DINOv3 Linear Probe,validation,lemon,FP,1,train:15,images/main/train/STAEDEL_stillleben-mit-obst-und-zuckerwerk.jpg,0.7970488,-0.6427696943283081
+DINOv3 Linear Probe,validation,lemon,FP,2,train:688,images/main/train/b01862f0-4b20-e65a-6796-a605d568738a.jpg,0.73534983,-0.6427696943283081
+DINOv3 Linear Probe,validation,lemon,FP,3,train:1837,images/other_fruit/train/2cd5186e-62f4-0a22-7d83-6ab2d2763881.jpg,0.36654907,-0.6427696943283081
+DINOv3 Linear Probe,validation,lemon,FN,1,train:731,images/main/train/210054.jpg,-2.6323204,-0.6427696943283081
+DINOv3 Linear Probe,validation,lemon,FN,2,train:742,images/main/train/209468.jpg,-2.3095546,-0.6427696943283081
+DINOv3 Linear Probe,validation,lemon,FN,3,train:3204,images/main/train/8d00786a-91ac-8b9e-63f1-e7529906c08a.jpg,-2.140389,-0.6427696943283081
+DINOv3 Linear Probe,test,apple,FP,1,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,0.8131664,-0.6278113722801208
+DINOv3 Linear Probe,test,apple,FP,2,test:333,images/main/test/0a297114-321a-4438-050c-79c271c13bd5.jpg,0.5018087,-0.6278113722801208
+DINOv3 Linear Probe,test,apple,FP,3,test:85,images/other_fruit/test/583aab3c-68af-5b85-3c7c-f950950753e3.jpg,0.4727494,-0.6278113722801208
+DINOv3 Linear Probe,test,apple,FN,1,test:308,images/main/test/02f3cf54-af87-7a03-e5fd-36be0e4c0acc.jpg,-1.3889207,-0.6278113722801208
+DINOv3 Linear Probe,test,apple,FN,2,test:382,images/main/test/165879.jpg,-1.0603417,-0.6278113722801208
+DINOv3 Linear Probe,test,apple,FN,3,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,-1.0177501,-0.6278113722801208
+DINOv3 Linear Probe,test,pear,FP,1,test:18,images/main/test/SMB_IdentNr1786.jpg,0.47830743,-0.9704218506813049
+DINOv3 Linear Probe,test,pear,FP,2,test:398,images/main/test/163550.jpg,0.07585141,-0.9704218506813049
+DINOv3 Linear Probe,test,pear,FP,3,test:392,images/main/test/166095.jpg,0.06818342,-0.9704218506813049
+DINOv3 Linear Probe,test,pear,FN,1,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,-1.7940297,-0.9704218506813049
+DINOv3 Linear Probe,test,pear,FN,2,test:97,images/main/test/160052.jpg,-1.331754,-0.9704218506813049
+DINOv3 Linear Probe,test,pear,FN,3,test:387,images/main/test/165906.jpg,-1.3217947,-0.9704218506813049
+DINOv3 Linear Probe,test,peach,FP,1,test:400,images/main/test/209651.jpg,1.5685883,-0.36757344007492065
+DINOv3 Linear Probe,test,peach,FP,2,test:89,images/main/test/209604.jpg,0.49611956,-0.36757344007492065
+DINOv3 Linear Probe,test,peach,FP,3,test:340,images/other_fruit/test/0e84722b-fd75-c2f3-b9cb-a296a0b97c44.jpg,0.2610681,-0.36757344007492065
+DINOv3 Linear Probe,test,peach,FN,1,test:246,images/main/test/366e9576-9ac3-7aee-75af-a9337bbd87a1.jpg,-1.420937,-0.36757344007492065
+DINOv3 Linear Probe,test,peach,FN,2,test:380,images/main/test/165824.jpg,-1.2811327,-0.36757344007492065
+DINOv3 Linear Probe,test,peach,FN,3,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,-1.2798908,-0.36757344007492065
+DINOv3 Linear Probe,test,grapes,FP,1,test:392,images/main/test/166095.jpg,2.1313376,0.05302160978317261
+DINOv3 Linear Probe,test,grapes,FP,2,test:181,images/generic_fruit/test/e50a5317-94ba-9abc-73d5-d5ce3f643c23.jpg,1.5785363,0.05302160978317261
+DINOv3 Linear Probe,test,grapes,FP,3,test:385,images/main/test/165903.jpg,1.2393522,0.05302160978317261
+DINOv3 Linear Probe,test,grapes,FN,1,test:74,images/main/test/42eca9fd-9b8c-419d-e8fe-3fb99c05f055.jpg,-2.7010853,0.05302160978317261
+DINOv3 Linear Probe,test,grapes,FN,2,test:306,images/main/test/fe1c44c1-1f17-b94c-9835-b16dfeaafd75.jpg,-1.1845934,0.05302160978317261
+DINOv3 Linear Probe,test,grapes,FN,3,test:82,images/main/test/7cb982c9-f24e-c34e-6082-5668193c4725.jpg,-0.6575951,0.05302160978317261
+DINOv3 Linear Probe,test,lemon,FP,1,test:328,images/main/test/094c9481-9b7b-9ca0-1edd-2dc8f7c8399a.jpg,0.53707373,-0.6427696943283081
+DINOv3 Linear Probe,test,lemon,FP,2,test:77,images/main/test/d12ccda0-b125-1c46-0b06-f8c50a863b34.jpg,0.27204418,-0.6427696943283081
+DINOv3 Linear Probe,test,lemon,FP,3,test:13,images/other_fruit/test/SMB_IdentNr60.2.jpg,0.065785855,-0.6427696943283081
+DINOv3 Linear Probe,test,lemon,FN,1,test:332,images/main/test/09e2b375-e00d-552c-f43c-c6925b5fe081.jpg,-2.2537432,-0.6427696943283081
+DINOv3 Linear Probe,test,lemon,FN,2,test:338,images/main/test/0e42b48d-cf0e-750d-1c12-912228d25636.jpg,-1.5903813,-0.6427696943283081
+DINOv3 Linear Probe,test,lemon,FN,3,test:314,images/main/test/04926d17-464d-9ff3-49b8-63475f5c2cae.jpg,-1.5237616,-0.6427696943283081

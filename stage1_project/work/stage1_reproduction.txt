@@ -1,0 +1,23 @@
+CSCI 2470 | Stage 1 clean-image baselines
+
+Run the following commands from the project repository root after extracting
+the 691 original images and generating labels_reviewed.json. Set stage1_bundle
+to the path of this unpacked results folder.
+
+python -m pip install -r "$stage1_bundle/requirements-stage1.txt"
+python "$stage1_bundle/make_stage1_splits.py"
+python "$stage1_bundle/run_stage1.py" --model clip --method both --output-dir stage1_results
+python "$stage1_bundle/run_stage1.py" --model siglip2 --method both --output-dir stage1_results
+python "$stage1_bundle/run_stage1.py" --model dinov3 --method linear --output-dir stage1_results
+
+The default dataset directory is data/processed/fruit_691. The pinned model
+revisions are in run_stage1.py and each result's metrics.json. The original
+run used PyTorch MPS. Optionally set --device cpu or --device cuda. No images
+are bundled.
+
+CLIP and SigLIP 2 use independent image/text logits in the zero-shot runs.
+For each linear probe, the frozen features are L2-normalized. A single linear
+layer is trained with BCEWithLogitsLoss. Weight decay and training epochs
+are selected by validation mAP, then class thresholds by validation F1.
+Test mAP uses the continuous logits. The .pt files contain the learned
+linear head weights and biases.

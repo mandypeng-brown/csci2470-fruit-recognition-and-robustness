@@ -1,0 +1,18 @@
+Stage 1 frozen baseline tuning
+
+Set bundle to the unpacked archive path and dataset to the local
+data/processed/fruit_691 directory. The dataset must contain the original
+images and the exact stage1/splits.csv from this bundle.
+
+python -m pip install -r "$bundle/requirements-stage1.txt"
+python "$bundle/tune_stage1.py" --model clip --dataset "$dataset" --baseline-dir "$bundle/stage1" --output-dir tuned_results
+python "$bundle/tune_stage1.py" --model siglip2 --dataset "$dataset" --baseline-dir "$bundle/stage1" --output-dir tuned_results
+python "$bundle/tune_stage1.py" --model dinov3 --dataset "$dataset" --baseline-dir "$bundle/stage1" --output-dir tuned_results
+
+Each linear probe search compares the existing head to 12 L2-regularized
+logistic heads with six C values and two class-weighting choices. The
+zero-shot search compares four prompt templates and one mean of prompt
+score percentiles. The percentile references are fit on Validation.
+Validation mAP selects the configuration. Validation per-class F1 selects
+decision thresholds. Test metrics are computed for the selected candidate.
+Model checkpoints are pinned in run_stage1.py. The original run used MPS.

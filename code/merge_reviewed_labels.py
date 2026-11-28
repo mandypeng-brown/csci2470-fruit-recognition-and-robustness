@@ -13,6 +13,7 @@ REVIEW_FILES = {
     "Yitong": "Yitong.json",
     "Yumeng": "review.json",
 }
+CONFIRMED_PEAR_IDS = {"test:392", "test:18", "test:339", "test:324", "test:319"}
 DUPLICATE_DECISIONS = {
     ("test:1", "train:2689"): {"apple"},
     ("train:19", "train:2619"): {"lemon"},
@@ -53,6 +54,9 @@ def merge_labels(project):
     if originals.keys() != reviews.keys():
         raise ValueError(f"Missing reviews: {sorted(originals.keys() - reviews.keys())}")
 
+    if not CONFIRMED_PEAR_IDS <= originals.keys():
+        raise ValueError("Missing image from the confirmed pear corrections")
+
     decisions = {}
     for keys, positives in DUPLICATE_DECISIONS.items():
         if not positives <= set(classes):
@@ -66,6 +70,9 @@ def merge_labels(project):
     for row in source["records"]:
         key = row["key"]
         reviewer, reviewed = reviews[key]
+        if key in CONFIRMED_PEAR_IDS:
+            reviewed = reviewed.copy()
+            reviewed[classes.index("pear")] = 1
         final = decisions.get(key, reviewed)
         records.append({
             **row,
@@ -75,7 +82,7 @@ def merge_labels(project):
             "labels": [fruit for fruit, value in zip(classes, final, strict=True) if value],
             "targets": final,
         })
-    return {**source, "records": records}, len(decisions)
+    return {**source, "records": records}, len(set(decisions) | CONFIRMED_PEAR_IDS)
 
 
 def main():

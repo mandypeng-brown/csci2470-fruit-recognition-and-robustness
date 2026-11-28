@@ -1,0 +1,59 @@
+{
+  "checkpoint": "timm/vit_small_patch16_dinov3.lvd1689m",
+  "checkpoint_revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+  "split_sha256": "221d7ae5c66741ae984c71d4e0b3bb777190545057cb0da05dcf16d50f0c0058",
+  "seed": 42,
+  "device": "cpu",
+  "preprocessing": "letterbox",
+  "input_size": 256,
+  "padding_rgb": [
+    127,
+    127,
+    127
+  ],
+  "method": "linear_probe",
+  "train_images": 494,
+  "feature_normalization": "L2",
+  "hyperparameters": {
+    "weight_decay": 0.0,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "validation_mAP": 0.6331108480541926
+  },
+  "validation_images": 120,
+  "test_images": 77,
+  "mAP": 0.5624448844164869,
+  "macro_f1": 0.5710829966671653,
+  "classes": {
+    "apple": {
+      "ap": 0.4549714040447438,
+      "f1": 0.5633802816901409,
+      "threshold": -1.086897373199463,
+      "test_positives": 22
+    },
+    "pear": {
+      "ap": 0.26754360451728876,
+      "f1": 0.2608695652173913,
+      "threshold": -0.690633237361908,
+      "test_positives": 9
+    },
+    "peach": {
+      "ap": 0.7460567379434242,
+      "f1": 0.7297297297297297,
+      "threshold": -0.8976702094078064,
+      "test_positives": 30
+    },
+    "grapes": {
+      "ap": 0.8290330678579508,
+      "f1": 0.7105263157894737,
+      "threshold": 0.10241395235061646,
+      "test_positives": 42
+    },
+    "lemon": {
+      "ap": 0.5146196077190266,
+      "f1": 0.5909090909090909,
+      "threshold": -0.5470693111419678,
+      "test_positives": 21
+    }
+  }
+}
