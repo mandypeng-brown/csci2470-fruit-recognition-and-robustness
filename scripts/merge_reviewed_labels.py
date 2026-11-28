@@ -34,7 +34,7 @@ def merge_labels(project):
         raise ValueError("Duplicate image IDs in original labels")
     reviews = {}
     for reviewer, filename in REVIEW_FILES.items():
-        review = read_json(project / "stage1_project/docs/reviews" / filename)
+        review = read_json(project / "data/reviews" / filename)
         if review["class_order"] != classes:
             raise ValueError(f"Incompatible class order: {filename}")
         if reviewer != "Ruoyu" and review.get("reviewer") != reviewer:
@@ -93,7 +93,7 @@ def main():
     project = args.project_root.resolve()
     dataset = project / "data/processed/fruit_691"
     output = (args.output or dataset / "labels_reviewed.json").resolve()
-    inputs = [dataset / "labels.json", *(project / "stage1_project/docs/reviews" / f for f in REVIEW_FILES.values())]
+    inputs = [dataset / "labels.json", *(project / "data/reviews" / f for f in REVIEW_FILES.values())]
     if output in {path.resolve() for path in inputs}:
         parser.error("Output must be separate from the source and review JSON files")
     data, override_count = merge_labels(project)

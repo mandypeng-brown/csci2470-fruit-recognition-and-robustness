@@ -10,10 +10,10 @@ The reviewed dataset contains 691 paintings across five fruit classes. The fixed
 
 | To find | Open |
 |---|---|
-| Current scores for all six configurations | [Test results](stage1_project/outputs/stage1_updated_pear/README.md) |
-| All five fruit predictions for each painting | [SigLIP 2 Linear test predictions](stage1_project/outputs/stage1_updated_pear/siglip2_linear/test_predictions.csv) |
+| Current scores for all six configurations | [Test results](results/stage1/README.md) |
+| All five fruit predictions for each painting | [SigLIP 2 Linear test predictions](results/stage1/siglip2/linear/test_predictions.csv) |
 | Final labels and image assignments | [Reviewed JSON](data/processed/fruit_691/labels_reviewed.json) · [Split CSV](data/processed/fruit_691/stage1/splits.csv) |
-| Model code, reproduction instructions and earlier experiments | [Stage 1 project guide](stage1_project/README.md) |
+| Model code, reproduction instructions and earlier experiments | [Stage 1 project guide](docs/stage1.md) |
 
 ## Overview
 
@@ -70,9 +70,10 @@ The experimental design is subject to further refinement.
 
 | Directory | Purpose |
 |---|---|
-| [code](code/) | Dataset download, extraction, review merging and split generation |
-| [data/processed/fruit_691](data/processed/fruit_691/) | Current reviewed labels and fixed split |
-| [stage1_project](stage1_project/) | Model code, predictions, trained heads, experiment reports and [review documentation](stage1_project/docs/) |
+| [scripts](scripts) | Dataset download, extraction, review merging and split generation |
+| [data/processed/fruit_691](data/processed/fruit_691) | Current reviewed labels and fixed split |
+| [results](results/stage1) | Predictions, trained heads and experiment reports |
+| [docs](docs) | Project documentation and review galleries |
 
 ## Setup
 
@@ -91,7 +92,7 @@ On Windows, activate the environment with `.venv\Scripts\activate`.
 ### Download ODOR
 
 ```bash
-python code/data_download.py
+python scripts/data_download.py
 ```
 
 This downloads the dataset card and four Parquet files containing the
@@ -100,7 +101,7 @@ original images and annotations to `data/raw/odor/`.
 ### Extract the review candidates
 
 ```bash
-python code/data_extract_complete.py
+python scripts/data_extract_complete.py
 ```
 
 This extracts 691 full images and writes `labels.json` under
@@ -118,7 +119,7 @@ are not final cross-validation splits.
 To separately extract only the 586 primary candidates, optionally run:
 
 ```bash
-python code/data_extract.py
+python scripts/data_extract.py
 ```
 
 This optional command writes to `data/processed/fruit_586/`. It is not
@@ -140,7 +141,7 @@ data/
       labels.json
 ```
 
-See [Data preparation](stage1_project/docs/data_preparation.md) for the preparation record.
+See [Data preparation](docs/data_preparation.md) for the preparation record.
 The reviewed JSON and split files are tracked. Run the scripts locally to obtain the original images. Reproduction assumes the same source dataset version.
 
 ### Merge the four manual reviews
@@ -148,10 +149,10 @@ The reviewed JSON and split files are tracked. Run the scripts locally to obtain
 After extracting the 691 review candidates, run:
 
 ```bash
-python code/merge_reviewed_labels.py
+python scripts/merge_reviewed_labels.py
 ```
 
-The script joins the four JSON files in `stage1_project/docs/reviews/` by image `key`,
+The script joins the four JSON files in `data/reviews/` by image `key`,
 checks that each image has exactly one review, and applies the team's
 label decisions for four groups of similar images and five confirmed pear corrections. It writes
 `data/processed/fruit_691/labels_reviewed.json`.

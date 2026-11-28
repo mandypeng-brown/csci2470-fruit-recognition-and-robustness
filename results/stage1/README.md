@@ -4,12 +4,12 @@
 
 | 模型 | Zero-shot | Linear probe |
 |---|---|---|
-| CLIP | [指标与逐图预测](clip_zero_shot/) | [指标、分类头与逐图预测](clip_linear/) |
-| SigLIP 2 | [指标与逐图预测](siglip2_zero_shot/) | [主基线](siglip2_linear/) |
-| DINOv3 | 纯视觉编码器 | [原始分类头](dinov3_linear/) · [调参版](tuned/dinov3_linear/) |
+| CLIP | [指标与逐图预测](clip/zero_shot) | [指标、分类头与逐图预测](clip/linear) |
+| SigLIP 2 | [指标与逐图预测](siglip2/zero_shot) | [主基线](siglip2/linear) |
+| DINOv3 | 纯视觉编码器 | [原始分类头](dinov3/linear) · [调参版](dinov3/linear_tuned) |
 
 ## 如何查看一张图
 
 在模型目录中打开 `test_predictions.csv` 或 `validation_predictions.csv`，按图片 `key` 找到对应行。每种水果都有人工标签（`label_`）、模型分数（`score_`）和最终判断（`prediction_`）。0 表示无，1 表示有。各类阈值见同目录的 `metrics.json`。
 
-[当前审核标签](../../../data/processed/fruit_691/labels_reviewed.json) · [Stage 1 运行说明和历史实验](../../README.md)
+[当前审核标签](../../data/processed/fruit_691/labels_reviewed.json) · [Stage 1 运行说明和历史实验](../../docs/stage1.md)
