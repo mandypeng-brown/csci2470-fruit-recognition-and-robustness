@@ -72,9 +72,7 @@ The experimental design is subject to further refinement.
 |---|---|
 | [code](code/) | Dataset download, extraction, review merging and split generation |
 | [data/processed/fruit_691](data/processed/fruit_691/) | Current reviewed labels and fixed split |
-| [docs](docs/) | Data preparation record and individual reviews |
-| [stage1_project](stage1_project/) | Model code, predictions, trained heads and experiment reports |
-| [src](src/) | Reserved source directory |
+| [stage1_project](stage1_project/) | Model code, predictions, trained heads, experiment reports and [review documentation](stage1_project/docs/) |
 
 ## Setup
 
@@ -142,7 +140,7 @@ data/
       labels.json
 ```
 
-See [Data preparation](docs/data_preparation.md) for the preparation record.
+See [Data preparation](stage1_project/docs/data_preparation.md) for the preparation record.
 The reviewed JSON and split files are tracked. Run the scripts locally to obtain the original images. Reproduction assumes the same source dataset version.
 
 ### Merge the four manual reviews
@@ -153,7 +151,7 @@ After extracting the 691 review candidates, run:
 python code/merge_reviewed_labels.py
 ```
 
-The script joins the four JSON files in `docs/reviews/` by image `key`,
+The script joins the four JSON files in `stage1_project/docs/reviews/` by image `key`,
 checks that each image has exactly one review, and applies the team's
 label decisions for four groups of similar images and five confirmed pear corrections. It writes
 `data/processed/fruit_691/labels_reviewed.json`.

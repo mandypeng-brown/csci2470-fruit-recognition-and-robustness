@@ -1,7 +1,7 @@
 from detail_duplicates import root,rows,sheet
 import json,subprocess,numpy as np
 from PIL import Image,ImageOps
-doc=json.loads(subprocess.check_output(['git','-C',str(root.parents[2]),'show','origin/main:docs/reviews/Xinxin_uncertain_replaced.json']))
+doc=json.loads(subprocess.check_output(['git','-C',str(root.parents[2]),'show','origin/main:stage1_project/docs/reviews/Xinxin_uncertain_replaced.json']))
 ids=[r['key'] for r in doc['records']]
 def vec(key):
  out=[]
