@@ -1,0 +1,26 @@
+{
+  "model": "timm/vit_small_patch16_dinov3.lvd1689m",
+  "cache_key": "85650b586bea809fbb2f07b2603c189a9154d23eb35feb9ac0646e67a9cb97dc",
+  "classes": [
+    "apple",
+    "pear",
+    "peach",
+    "grapes",
+    "lemon"
+  ],
+  "thresholds": [
+    -1.146122932434082,
+    -1.146218180656433,
+    -0.7780851125717163,
+    -0.5757673978805542,
+    -0.9262910485267639
+  ],
+  "hyperparameters": {
+    "weight_decay": 0.1,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "validation_mAP": 0.5623910763334525
+  },
+  "calibration": "inner_validation",
+  "feature_normalization": "L2"
+}

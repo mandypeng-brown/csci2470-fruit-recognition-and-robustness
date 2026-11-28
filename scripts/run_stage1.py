@@ -24,7 +24,7 @@ REVISIONS = {
 }
 CLIP_WEIGHTS_REVISION = "c237dc49a33fc61debc9276459120b7eac67e7ef"
 INPUT_SIZE = {"clip": 224, "siglip2": 224, "dinov3": 256}
-PADDING_RGB = (127, 127, 127)
+from canvas import PADDING_RGB, make_canvas
 CLASSES = ("apple", "pear", "peach", "grapes", "lemon")
 PROMPTS = tuple(f"this is a painting containing {fruit}." for fruit in (
     "apples", "pears", "peaches", "grapes", "lemons"
@@ -50,10 +50,7 @@ def load_split(dataset):
 
 
 def letterbox(image, size):
-    resized = ImageOps.contain(image, (size, size), method=Image.Resampling.BICUBIC)
-    canvas = Image.new("RGB", (size, size), PADDING_RGB)
-    canvas.paste(resized, ((size - resized.width) // 2, (size - resized.height) // 2))
-    return canvas
+    return make_canvas(image, size)
 
 
 @torch.inference_mode()

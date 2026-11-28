@@ -36,3 +36,21 @@ HF_HUB_CACHE="$PWD/scripts/archive/work/stage1-models" python scripts/run_stage1
 | 查阅团队逐图复核记录 | [会议复核页](review_gallery/水果标签会议复核.html) · [逐图审核明细](review_gallery/水果标签逐图审核明细.txt) |
 
 历史辅助脚本的工作目录为 `scripts/archive/`。其中部分脚本使用实验时的本机路径，复用时请先核对输入和输出位置。
+
+## 全数据分组五折（OOF）
+
+从仓库根目录运行。需要当前审核标签和完整的 691 张原图。首次运行下载固定版本的模型权重。
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/make_grouped_folds.py
+python scripts/run_grouped_oof.py
+```
+
+[五折汇总](../results/stage1/grouped_oof/summary.csv) · [折与角色](../results/stage1/grouped_oof/folds.csv) · [运行校验](../results/stage1/grouped_oof/verification.json)
+
+每个编码器按其原生输入尺寸制作无牌灰边画布，等比例保留整画。三个编码器各编码一次，缓存保存在 `checkpoints/grouped_oof/`。缓存键包含权重版本、提示词、画布实现、输入尺寸及有序原图摘要。每个模型目录的 `predictions.csv` 包含 691 行折外预测。每个 `fold_N/settings.json` 记录该折的校准范围、五类阈值及所选超参数。
+
+已知的八组雷同或疑似雷同作品绑定，其余图片各自成组。内外层均按梨分层，在预设的种子候选中按样本量和五类阳性数的均衡度选择划分。每个外折运行对每张图记录一个角色。两个 zero-shot 基线固定提示词，在整个外层训练折选逐类 F1 阈值。三个 linear probe 在内层训练集拟合 L2 归一化的线性头，在内层验证集按 mAP 选训练轮数和权重衰减，再按各类 F1 选阈值。列名以 `_sd` 结尾的是五折样本标准差。
+
+Stage 2 使用同一图片的外折编号、该折分类头及阈值。画布函数的 blank 和 text 条件共享画作位置和牌面大小。比较错误牌与空白牌时记录配对转变的分子和分母，置信区间按原作组有放回抽样，保留组内图片及配对条件，再在每次抽样上重算变化量。当前结果只包含无牌条件。

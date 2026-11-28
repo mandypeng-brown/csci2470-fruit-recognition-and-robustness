@@ -1,9 +1,20 @@
 numpy
 pandas
 matplotlib
-pillow
+pillow>=10.1
 datasets
-huggingface_hub
+huggingface_hub>=0.34,<1
 pyarrow
 jupyter
 ipykernel
+
+# Stage 1 frozen vision encoders and evaluation
+torch>=2.6
+torchvision
+transformers==4.57.6
+timm==1.0.31
+scikit-learn>=1.5
+scipy
+safetensors
+sentencepiece
+protobuf

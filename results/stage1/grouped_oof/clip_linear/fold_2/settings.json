@@ -1,0 +1,26 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "cache_key": "0b872935b8430a74c6bd53bcb8b7ace38195e59ea2faad37b540ac98cb1a8a83",
+  "classes": [
+    "apple",
+    "pear",
+    "peach",
+    "grapes",
+    "lemon"
+  ],
+  "thresholds": [
+    -0.8549453020095825,
+    -1.677747130393982,
+    -0.652991771697998,
+    -0.9426502585411072,
+    -0.6822119951248169
+  ],
+  "hyperparameters": {
+    "weight_decay": 0.1,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "validation_mAP": 0.5789303481281518
+  },
+  "calibration": "inner_validation",
+  "feature_normalization": "L2"
+}

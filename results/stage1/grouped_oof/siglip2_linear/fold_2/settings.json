@@ -1,0 +1,26 @@
+{
+  "model": "google/siglip2-base-patch16-224",
+  "cache_key": "b542209a5993a1cf5e91cf2d38d01ecdeac1393e599bf321b5854ac6f02e0f17",
+  "classes": [
+    "apple",
+    "pear",
+    "peach",
+    "grapes",
+    "lemon"
+  ],
+  "thresholds": [
+    -0.8503704071044922,
+    -1.2074854373931885,
+    -0.6306988000869751,
+    -0.20318394899368286,
+    -0.28622257709503174
+  ],
+  "hyperparameters": {
+    "weight_decay": 0.01,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "validation_mAP": 0.6798684575781083
+  },
+  "calibration": "inner_validation",
+  "feature_normalization": "L2"
+}

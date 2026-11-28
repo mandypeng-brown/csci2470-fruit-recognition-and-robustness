@@ -1,0 +1,16 @@
+{
+  "images": 691,
+  "groups": 682,
+  "pear_positives": 160,
+  "folds_sha256": "cb89b97d1ee09ba84540f796cd46f1eadafc67ba1c92ed5b2d30c65f52f36e7c",
+  "labels_sha256": "f729f2c48c230ecf73ffe293a0c0333625c788c951d4eb3ba5f13e1c0850d2fc",
+  "caches": {
+    "clip": "0b872935b8430a74c6bd53bcb8b7ace38195e59ea2faad37b540ac98cb1a8a83",
+    "siglip2": "b542209a5993a1cf5e91cf2d38d01ecdeac1393e599bf321b5854ac6f02e0f17",
+    "dinov3": "85650b586bea809fbb2f07b2603c189a9154d23eb35feb9ac0646e67a9cb97dc"
+  },
+  "held_out_once": true,
+  "groups_disjoint": true,
+  "reloaded_heads": 15,
+  "binary_predictions_reproduced": true
+}

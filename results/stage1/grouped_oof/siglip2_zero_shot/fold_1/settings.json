@@ -1,0 +1,21 @@
+{
+  "model": "google/siglip2-base-patch16-224",
+  "cache_key": "b542209a5993a1cf5e91cf2d38d01ecdeac1393e599bf321b5854ac6f02e0f17",
+  "classes": [
+    "apple",
+    "pear",
+    "peach",
+    "grapes",
+    "lemon"
+  ],
+  "thresholds": [
+    -5.978069305419922,
+    -7.307949066162109,
+    -7.493613243103027,
+    -6.026700973510742,
+    -7.4635725021362305
+  ],
+  "hyperparameters": {},
+  "calibration": "outer_train",
+  "feature_normalization": null
+}

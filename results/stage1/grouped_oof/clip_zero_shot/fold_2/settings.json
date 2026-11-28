@@ -1,0 +1,21 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "cache_key": "0b872935b8430a74c6bd53bcb8b7ace38195e59ea2faad37b540ac98cb1a8a83",
+  "classes": [
+    "apple",
+    "pear",
+    "peach",
+    "grapes",
+    "lemon"
+  ],
+  "thresholds": [
+    27.17397117614746,
+    26.761152267456055,
+    24.53799057006836,
+    21.23133087158203,
+    23.923755645751953
+  ],
+  "hyperparameters": {},
+  "calibration": "outer_train",
+  "feature_normalization": null
+}
