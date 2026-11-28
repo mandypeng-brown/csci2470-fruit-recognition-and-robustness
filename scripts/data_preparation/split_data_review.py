@@ -5,7 +5,7 @@ from pathlib import Path
 
 MY_NAME = "Ruoyu"
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 data_dir = root / "data/processed/fruit_691"
 output_dir = root / "data/review_by_person" / MY_NAME
 

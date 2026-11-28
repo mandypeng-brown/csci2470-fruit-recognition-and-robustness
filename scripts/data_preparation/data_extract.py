@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 data_dir = root / "data/raw/odor/data"
 output_dir = root / "data/processed/fruit_586"
 fruits = ["apple", "pear", "peach", "grapes", "lemon"]

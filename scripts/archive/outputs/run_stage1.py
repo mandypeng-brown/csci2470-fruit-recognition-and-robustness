@@ -1,1 +1,1 @@
-../../run_stage1.py
+../../stage1/run_stage1.py

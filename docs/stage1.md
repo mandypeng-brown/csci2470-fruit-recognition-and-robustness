@@ -1,5 +1,7 @@
 # Stage 1 项目文件索引
 
+脚本按用途整理在 `scripts/data_preparation/` 与 `scripts/stage1/`。Stage 1 的主流程和共用模块在同一层，补充实验位于 `scripts/stage1/experiments/`。运行命令仍从仓库根目录执行，数据和结果目录保持原位。
+
 ## 当前数据和结果
 
 训练和评估统一使用下表中的人工复核标签。691 张画作按固定划分分为训练集 494 张、验证集 120 张、测试集 77 张。最近确认的 5 张有梨图均在测试集，修正后测试集共有 14 张有梨图。
@@ -16,12 +18,12 @@
 
 ## 运行实验
 
-[基线脚本](../scripts/run_stage1.py) · [超参数搜索](../scripts/tune_stage1.py) · [分组五折](../scripts/grouped_probe_cv.py) · [依赖版本](../scripts/archive/work/requirements-stage1.txt)
+[基线脚本](../scripts/stage1/run_stage1.py) · [超参数搜索](../scripts/stage1/experiments/tune_stage1.py) · [当前全数据分组五折](../scripts/stage1/run_grouped_oof.py) · [历史分类头五折比较](../scripts/stage1/experiments/grouped_probe_cv.py) · [依赖版本](../scripts/archive/work/requirements-stage1.txt)
 
 先按仓库说明准备原图，再在仓库根目录使用已安装上述依赖的 Python 环境运行以下命令，可复跑 SigLIP 2 的两条基线。预训练权重首次运行时按脚本指定的版本下载到本地缓存。结果写入单独的 rerun_siglip2 目录。
 
 ```sh
-HF_HUB_CACHE="$PWD/scripts/archive/work/stage1-models" python scripts/run_stage1.py --dataset data/processed/fruit_691 --output-dir results/rerun_siglip2 --model siglip2 --method both
+HF_HUB_CACHE="$PWD/scripts/archive/work/stage1-models" python scripts/stage1/run_stage1.py --dataset data/processed/fruit_691 --output-dir results/rerun_siglip2 --model siglip2 --method both
 ```
 
 ## 历史实验和人工看图材料
@@ -43,8 +45,8 @@ HF_HUB_CACHE="$PWD/scripts/archive/work/stage1-models" python scripts/run_stage1
 
 ```sh
 python -m pip install -r requirements.txt
-python scripts/make_grouped_folds.py
-python scripts/run_grouped_oof.py
+python scripts/stage1/make_grouped_folds.py
+python scripts/stage1/run_grouped_oof.py
 ```
 
 [五折汇总](../results/summary.csv) · [折与角色](../results/stage1/grouped_oof/folds.csv) · [运行校验](../results/stage1/grouped_oof/verification.json)

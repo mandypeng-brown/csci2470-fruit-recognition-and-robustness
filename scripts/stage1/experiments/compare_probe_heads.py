@@ -4,6 +4,8 @@ import sys
 from argparse import Namespace
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from run_stage1 import (CLASSES, choose_thresholds, encode, load_split, report)
 import numpy as np
 import torch
@@ -12,7 +14,7 @@ from sklearn.metrics import average_precision_score
 dataset, out = map(Path, sys.argv[1:])
 torch.set_num_threads(4)
 rows, labels, checksum = load_split(dataset)
-baseline = Path(__file__).resolve().parents[1] / "results/stage1/experiments/stage1/siglip2_linear"
+baseline = Path(__file__).resolve().parents[3] / "results/stage1/experiments/stage1/siglip2_linear"
 config = json.loads((baseline / "metrics.json").read_text())
 assert checksum == config["split_sha256"]
 args = Namespace(dataset=dataset, model="siglip2", method="linear", batch_size=16)

@@ -1,1 +1,1 @@
-../../finetune_siglip2_last_block.py
+../../stage1/experiments/finetune_siglip2_last_block.py

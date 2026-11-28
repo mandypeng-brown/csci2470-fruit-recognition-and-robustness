@@ -1,1 +1,1 @@
-../../merge_reviewed_labels.py
+../../data_preparation/merge_reviewed_labels.py

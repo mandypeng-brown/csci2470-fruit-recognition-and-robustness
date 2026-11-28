@@ -1,1 +1,1 @@
-../../make_stage1_splits.py
+../../stage1/make_stage1_splits.py

@@ -1,1 +1,1 @@
-../../tune_siglip2_probe.py
+../../stage1/experiments/tune_siglip2_probe.py

@@ -71,7 +71,9 @@ The experimental design is subject to further refinement.
 
 | Directory | Purpose |
 |---|---|
-| [scripts](scripts) | Dataset download, extraction, review merging and split generation |
+| [scripts/data_preparation](scripts/data_preparation) | Dataset download, extraction and review merging |
+| [scripts/stage1](scripts/stage1) | Stage 1 baselines, grouped evaluation and supplementary experiments |
+| [scripts/archive](scripts/archive) | Historical scripts and supporting artifacts |
 | [data/processed/fruit_691](data/processed/fruit_691) | Current reviewed labels and fixed split |
 | [results](results/stage1) | Predictions, trained heads and experiment reports |
 | [docs](docs) | Project documentation and review galleries |
@@ -93,7 +95,7 @@ On Windows, activate the environment with `.venv\Scripts\activate`.
 ### Download ODOR
 
 ```bash
-python scripts/data_download.py
+python scripts/data_preparation/data_download.py
 ```
 
 This downloads the dataset card and four Parquet files containing the
@@ -102,7 +104,7 @@ original images and annotations to `data/raw/odor/`.
 ### Extract the review candidates
 
 ```bash
-python scripts/data_extract_complete.py
+python scripts/data_preparation/data_extract_complete.py
 ```
 
 This extracts 691 full images and writes `labels.json` under
@@ -120,7 +122,7 @@ are not final cross-validation splits.
 To separately extract only the 586 primary candidates, optionally run:
 
 ```bash
-python scripts/data_extract.py
+python scripts/data_preparation/data_extract.py
 ```
 
 This optional command writes to `data/processed/fruit_586/`. It is not
@@ -150,7 +152,7 @@ The reviewed JSON and split files are tracked. Run the scripts locally to obtain
 After extracting the 691 review candidates, run:
 
 ```bash
-python scripts/merge_reviewed_labels.py
+python scripts/data_preparation/merge_reviewed_labels.py
 ```
 
 The script joins the four JSON files in `data/reviews/` by image `key`,
