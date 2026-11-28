@@ -1,12 +1,19 @@
-# csci2470-fruit-recognition-and-robustness
-CSCI 2470 Final Project: Fruit recognition and robustness to typographic attacks in historical artworks.
+# Fruit Recognition in Historical Artworks
 
+CSCI 2470 · Brown University · Fall 2026
 
-# Fruit Recognition in Historical Artworks:
-# Robustness to Typographic Attacks
+We study fruit recognition in historical artworks and robustness to typographic attacks.
 
-CSCI 2470: Deep Learning — Fall 2026  
-Brown University
+## Stage 1 · Start here
+
+The reviewed dataset contains 691 paintings across five fruit classes. The fixed split has 494 training, 120 validation and 77 test images.
+
+| To find | Open |
+|---|---|
+| Current scores for all six configurations | [Test results](stage1_project/outputs/stage1_updated_pear/README.md) |
+| All five fruit predictions for each painting | [SigLIP 2 Linear test predictions](stage1_project/outputs/stage1_updated_pear/siglip2_linear/test_predictions.csv) |
+| Final labels and image assignments | [Reviewed JSON](data/processed/fruit_691/labels_reviewed.json) · [Split CSV](data/processed/fruit_691/stage1/splits.csv) |
+| Model code, reproduction instructions and earlier experiments | [Stage 1 project guide](stage1_project/README.md) |
 
 ## Overview
 
@@ -37,19 +44,16 @@ object-level annotations.
 Dataset:
 https://huggingface.co/datasets/biglam/odor-olfactory-artwork-detection
 
-We plan to select fruit categories and construct
-image-level multilabel annotations.
-
-The dataset is not included in this repository.
+Reviewed image-level labels are included. Download and extract the original images using the setup instructions below.
 
 ## Models and Methods
 
-Models under consideration:
+Stage 1 encoders:
 - CLIP
 - SigLIP 2
 - DINOv3
 
-Planned methods:
+Methods across the project:
 - Zero-shot classification
 - Standard linear probing
 - Text-augmented linear probing
@@ -64,11 +68,13 @@ The experimental design is subject to further refinement.
 
 ## Repository Structure
 
-- `notebooks/`: Exploratory analysis and experiments
-- `code/`: Dataset download and extraction scripts
-- `data/`: Local datasets and processed files
-- `outputs/`: Local experiment outputs
-- `docs/`: Project documentation and presentation materials
+| Directory | Purpose |
+|---|---|
+| [code](code/) | Dataset download, extraction, review merging and split generation |
+| [data/processed/fruit_691](data/processed/fruit_691/) | Current reviewed labels and fixed split |
+| [docs](docs/) | Data preparation record and individual reviews |
+| [stage1_project](stage1_project/) | Model code, predictions, trained heads and experiment reports |
+| [src](src/) | Reserved source directory |
 
 ## Setup
 
@@ -107,8 +113,7 @@ This extracts 691 full images and writes `labels.json` under
 - `other_fruit`: 30 sampled images with other fruit annotations.
 - `similar_scene`: 20 sampled vegetable or similar still-life images.
 
-The target classes are apple, pear, peach, grapes, and lemon. All images
-require manual verification; the extra 50 images are negative candidates,
+The target classes are apple, pear, peach, grapes, and lemon. All 691 images have been manually reviewed; the extra 50 images are negative candidates,
 not confirmed negatives. Source train/test assignments are preserved and
 are not final cross-validation splits.
 
@@ -138,8 +143,7 @@ data/
 ```
 
 See [Data preparation](docs/data_preparation.md) for the preparation record.
-The `data/` directory is excluded from Git; collaborators should run the
-scripts locally. Reproduction assumes the same source dataset version.
+The reviewed JSON and split files are tracked. Run the scripts locally to obtain the original images. Reproduction assumes the same source dataset version.
 
 ### Merge the four manual reviews
 
@@ -151,17 +155,16 @@ python code/merge_reviewed_labels.py
 
 The script joins the four JSON files in `docs/reviews/` by image `key`,
 checks that each image has exactly one review, and applies the team's
-label decisions for four groups of similar images. It writes
+label decisions for four groups of similar images and five confirmed pear corrections. It writes
 `data/processed/fruit_691/labels_reviewed.json`.
 
 Use `targets` for the final binary labels in `class_order`. The output
-also includes `original_targets`, `reviewed_labels` (the individual
-review before the team decisions), and `reviewed_by`. Image paths remain
+also includes `original_targets`, `reviewed_labels`, and `reviewed_by`. Image paths remain
 relative to `data/processed/fruit_691/`.
 
 ## Project Status
 
-Current phase: Dataset exploration and experimental design.
+Stage 1 clean-image baselines have been evaluated on the fixed test split.
 
 ## Team
 
