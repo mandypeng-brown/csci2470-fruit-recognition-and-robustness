@@ -189,7 +189,8 @@ def main():
         methods = ("linear",) if name == "dinov3" else ("zero_shot", "linear")
         for method in methods:
             summaries.append(evaluate(args, rows, y, groups, roles, x, z, key, method))
-    write_csv(args.output / "summary.csv", summaries)
+    summary_dir = OUT.parents[1] if args.output.resolve() == OUT.resolve() else args.output
+    write_csv(summary_dir / "summary.csv", summaries)
     dump(
         args.output / "verification.json",
         dict(

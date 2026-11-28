@@ -10,7 +10,8 @@ The reviewed dataset contains 691 paintings across five fruit classes. The fixed
 
 | To find | Open |
 |---|---|
-| Current scores for all six configurations | [Test results](results/stage1/README.md) |
+| Grouped five-fold scores across 691 paintings | [Main results](results/summary.csv) |
+| Fixed-split scores for six configurations | [Test results](results/stage1/README.md) |
 | All five fruit predictions for each painting | [SigLIP 2 Linear test predictions](results/stage1/siglip2/linear/test_predictions.csv) |
 | Final labels and image assignments | [Reviewed JSON](data/processed/fruit_691/labels_reviewed.json) · [Split CSV](data/processed/fruit_691/stage1/splits.csv) |
 | Model code, reproduction instructions and earlier experiments | [Stage 1 project guide](docs/stage1.md) |

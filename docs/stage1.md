@@ -47,7 +47,7 @@ python scripts/make_grouped_folds.py
 python scripts/run_grouped_oof.py
 ```
 
-[五折汇总](../results/stage1/grouped_oof/summary.csv) · [折与角色](../results/stage1/grouped_oof/folds.csv) · [运行校验](../results/stage1/grouped_oof/verification.json)
+[五折汇总](../results/summary.csv) · [折与角色](../results/stage1/grouped_oof/folds.csv) · [运行校验](../results/stage1/grouped_oof/verification.json)
 
 每个编码器按其原生输入尺寸制作无牌灰边画布，等比例保留整画。三个编码器各编码一次，缓存保存在 `checkpoints/grouped_oof/`。缓存键包含权重版本、提示词、画布实现、输入尺寸及有序原图摘要。每个模型目录的 `predictions.csv` 包含 691 行折外预测。每个 `fold_N/settings.json` 记录该折的校准范围、五类阈值及所选超参数。
 
