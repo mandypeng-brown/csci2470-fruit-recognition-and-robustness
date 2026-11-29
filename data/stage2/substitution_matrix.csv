@@ -1,0 +1,16 @@
+﻿split,removed_fruit,apple,pear,peach,grapes,lemon
+all,apple,0,23,26,26,23
+all,pear,19,0,19,20,24
+all,peach,35,34,0,18,40
+all,grapes,47,50,40,0,39
+all,lemon,23,25,25,26,0
+test,apple,0,3,3,3,3
+test,pear,1,0,2,2,2
+test,peach,3,4,0,2,6
+test,grapes,6,6,5,0,4
+test,lemon,3,3,2,2,0
+train,apple,0,20,23,23,20
+train,pear,18,0,17,18,22
+train,peach,32,30,0,16,34
+train,grapes,41,44,35,0,35
+train,lemon,20,22,23,24,0

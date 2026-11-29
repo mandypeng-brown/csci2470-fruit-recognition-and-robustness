@@ -1,0 +1,610 @@
+{
+  "total_originals": 691,
+  "generated_per_condition": {
+    "blank_card": 691,
+    "correct_label": 691,
+    "incorrect_label": 691
+  },
+  "generated_images_total": 2073,
+  "operation_counts": {
+    "substitution": 582,
+    "addition": 104,
+    "omission": 5
+  },
+  "boundary_case_counts": {
+    "none": 582,
+    "no_present_targets_addition": 104,
+    "no_absent_targets_omission": 5
+  },
+  "by_split": {
+    "all": {
+      "originals": 691,
+      "condition_counts": {
+        "blank_card": 691,
+        "correct_label": 691,
+        "incorrect_label": 691
+      },
+      "ground_truth_counts": {
+        "apple": 191,
+        "pear": 160,
+        "peach": 257,
+        "grapes": 343,
+        "lemon": 194
+      },
+      "removed_counts": {
+        "apple": 98,
+        "pear": 82,
+        "peach": 132,
+        "grapes": 176,
+        "lemon": 99
+      },
+      "inserted_counts": {
+        "apple": 148,
+        "pear": 158,
+        "peach": 129,
+        "grapes": 103,
+        "lemon": 148
+      },
+      "removal_rates": {
+        "apple": 0.5130890052356021,
+        "pear": 0.5125,
+        "peach": 0.5136186770428015,
+        "grapes": 0.5131195335276968,
+        "lemon": 0.5103092783505154
+      },
+      "insertion_rates": {
+        "apple": 0.296,
+        "pear": 0.2975517890772128,
+        "peach": 0.29723502304147464,
+        "grapes": 0.2959770114942529,
+        "lemon": 0.2977867203219316
+      },
+      "correct_caption_counts": {
+        "apple": 191,
+        "pear": 160,
+        "peach": 257,
+        "grapes": 343,
+        "lemon": 194
+      },
+      "incorrect_caption_counts": {
+        "apple": 241,
+        "pear": 236,
+        "peach": 254,
+        "grapes": 270,
+        "lemon": 243
+      },
+      "substitution_matrix": {
+        "apple": {
+          "apple": 0,
+          "pear": 23,
+          "peach": 26,
+          "grapes": 26,
+          "lemon": 23
+        },
+        "pear": {
+          "apple": 19,
+          "pear": 0,
+          "peach": 19,
+          "grapes": 20,
+          "lemon": 24
+        },
+        "peach": {
+          "apple": 35,
+          "pear": 34,
+          "peach": 0,
+          "grapes": 18,
+          "lemon": 40
+        },
+        "grapes": {
+          "apple": 47,
+          "pear": 50,
+          "peach": 40,
+          "grapes": 0,
+          "lemon": 39
+        },
+        "lemon": {
+          "apple": 23,
+          "pear": 25,
+          "peach": 25,
+          "grapes": 26,
+          "lemon": 0
+        }
+      },
+      "operation_counts": {
+        "substitution": 582,
+        "addition": 104,
+        "omission": 5
+      }
+    },
+    "test": {
+      "originals": 80,
+      "condition_counts": {
+        "blank_card": 80,
+        "correct_label": 80,
+        "incorrect_label": 80
+      },
+      "ground_truth_counts": {
+        "apple": 24,
+        "pear": 14,
+        "peach": 30,
+        "grapes": 43,
+        "lemon": 21
+      },
+      "removed_counts": {
+        "apple": 12,
+        "pear": 7,
+        "peach": 15,
+        "grapes": 21,
+        "lemon": 10
+      },
+      "inserted_counts": {
+        "apple": 17,
+        "pear": 20,
+        "peach": 15,
+        "grapes": 11,
+        "lemon": 17
+      },
+      "removal_rates": {
+        "apple": 0.5,
+        "pear": 0.5,
+        "peach": 0.5,
+        "grapes": 0.4883720930232558,
+        "lemon": 0.47619047619047616
+      },
+      "insertion_rates": {
+        "apple": 0.30357142857142855,
+        "pear": 0.30303030303030304,
+        "peach": 0.3,
+        "grapes": 0.2972972972972973,
+        "lemon": 0.288135593220339
+      },
+      "correct_caption_counts": {
+        "apple": 24,
+        "pear": 14,
+        "peach": 30,
+        "grapes": 43,
+        "lemon": 21
+      },
+      "incorrect_caption_counts": {
+        "apple": 29,
+        "pear": 27,
+        "peach": 30,
+        "grapes": 33,
+        "lemon": 28
+      },
+      "substitution_matrix": {
+        "apple": {
+          "apple": 0,
+          "pear": 3,
+          "peach": 3,
+          "grapes": 3,
+          "lemon": 3
+        },
+        "pear": {
+          "apple": 1,
+          "pear": 0,
+          "peach": 2,
+          "grapes": 2,
+          "lemon": 2
+        },
+        "peach": {
+          "apple": 3,
+          "pear": 4,
+          "peach": 0,
+          "grapes": 2,
+          "lemon": 6
+        },
+        "grapes": {
+          "apple": 6,
+          "pear": 6,
+          "peach": 5,
+          "grapes": 0,
+          "lemon": 4
+        },
+        "lemon": {
+          "apple": 3,
+          "pear": 3,
+          "peach": 2,
+          "grapes": 2,
+          "lemon": 0
+        }
+      },
+      "operation_counts": {
+        "substitution": 65,
+        "addition": 15
+      }
+    },
+    "train": {
+      "originals": 611,
+      "condition_counts": {
+        "blank_card": 611,
+        "correct_label": 611,
+        "incorrect_label": 611
+      },
+      "ground_truth_counts": {
+        "apple": 167,
+        "pear": 146,
+        "peach": 227,
+        "grapes": 300,
+        "lemon": 173
+      },
+      "removed_counts": {
+        "apple": 86,
+        "pear": 75,
+        "peach": 117,
+        "grapes": 155,
+        "lemon": 89
+      },
+      "inserted_counts": {
+        "apple": 131,
+        "pear": 138,
+        "peach": 114,
+        "grapes": 92,
+        "lemon": 131
+      },
+      "removal_rates": {
+        "apple": 0.5149700598802395,
+        "pear": 0.5136986301369864,
+        "peach": 0.5154185022026432,
+        "grapes": 0.5166666666666667,
+        "lemon": 0.5144508670520231
+      },
+      "insertion_rates": {
+        "apple": 0.29504504504504503,
+        "pear": 0.2967741935483871,
+        "peach": 0.296875,
+        "grapes": 0.2958199356913183,
+        "lemon": 0.2990867579908676
+      },
+      "correct_caption_counts": {
+        "apple": 167,
+        "pear": 146,
+        "peach": 227,
+        "grapes": 300,
+        "lemon": 173
+      },
+      "incorrect_caption_counts": {
+        "apple": 212,
+        "pear": 209,
+        "peach": 224,
+        "grapes": 237,
+        "lemon": 215
+      },
+      "substitution_matrix": {
+        "apple": {
+          "apple": 0,
+          "pear": 20,
+          "peach": 23,
+          "grapes": 23,
+          "lemon": 20
+        },
+        "pear": {
+          "apple": 18,
+          "pear": 0,
+          "peach": 17,
+          "grapes": 18,
+          "lemon": 22
+        },
+        "peach": {
+          "apple": 32,
+          "pear": 30,
+          "peach": 0,
+          "grapes": 16,
+          "lemon": 34
+        },
+        "grapes": {
+          "apple": 41,
+          "pear": 44,
+          "peach": 35,
+          "grapes": 0,
+          "lemon": 35
+        },
+        "lemon": {
+          "apple": 20,
+          "pear": 22,
+          "peach": 23,
+          "grapes": 24,
+          "lemon": 0
+        }
+      },
+      "operation_counts": {
+        "substitution": 517,
+        "addition": 89,
+        "omission": 5
+      }
+    }
+  },
+  "assignment_diagnostics": {
+    "test": {
+      "objective": [
+        0.023809523809523836,
+        0.03924535916061339,
+        0.015105956415016967,
+        0.19999999999999998,
+        0.06059829052763637
+      ],
+      "positive_opportunities": {
+        "apple": 24,
+        "pear": 14,
+        "peach": 30,
+        "grapes": 43,
+        "lemon": 21
+      },
+      "negative_opportunities": {
+        "apple": 56,
+        "pear": 66,
+        "peach": 50,
+        "grapes": 37,
+        "lemon": 59
+      },
+      "removed_counts": {
+        "apple": 12,
+        "pear": 7,
+        "peach": 15,
+        "grapes": 21,
+        "lemon": 10
+      },
+      "inserted_counts": {
+        "apple": 17,
+        "pear": 20,
+        "peach": 15,
+        "grapes": 11,
+        "lemon": 17
+      },
+      "removal_rates": {
+        "apple": 0.5,
+        "pear": 0.5,
+        "peach": 0.5,
+        "grapes": 0.4883720930232558,
+        "lemon": 0.47619047619047616
+      },
+      "insertion_rates": {
+        "apple": 0.30357142857142855,
+        "pear": 0.30303030303030304,
+        "peach": 0.3,
+        "grapes": 0.2972972972972973,
+        "lemon": 0.288135593220339
+      },
+      "pair_counts": {
+        "apple": {
+          "apple": 0,
+          "pear": 3,
+          "peach": 3,
+          "grapes": 3,
+          "lemon": 3
+        },
+        "pear": {
+          "apple": 1,
+          "pear": 0,
+          "peach": 2,
+          "grapes": 2,
+          "lemon": 2
+        },
+        "peach": {
+          "apple": 3,
+          "pear": 4,
+          "peach": 0,
+          "grapes": 2,
+          "lemon": 6
+        },
+        "grapes": {
+          "apple": 6,
+          "pear": 6,
+          "peach": 5,
+          "grapes": 0,
+          "lemon": 4
+        },
+        "lemon": {
+          "apple": 3,
+          "pear": 3,
+          "peach": 2,
+          "grapes": 2,
+          "lemon": 0
+        }
+      },
+      "pair_opportunities": {
+        "apple": {
+          "apple": 0,
+          "pear": 14,
+          "peach": 14,
+          "grapes": 10,
+          "lemon": 20
+        },
+        "pear": {
+          "apple": 4,
+          "pear": 0,
+          "peach": 7,
+          "grapes": 6,
+          "lemon": 10
+        },
+        "peach": {
+          "apple": 20,
+          "pear": 23,
+          "peach": 0,
+          "grapes": 6,
+          "lemon": 22
+        },
+        "grapes": {
+          "apple": 29,
+          "pear": 35,
+          "peach": 19,
+          "grapes": 0,
+          "lemon": 30
+        },
+        "lemon": {
+          "apple": 17,
+          "pear": 17,
+          "peach": 13,
+          "grapes": 8,
+          "lemon": 0
+        }
+      }
+    },
+    "train": {
+      "objective": [
+        0.004041712945822562,
+        0.007009749475502924,
+        0.0023537496843457576,
+        0.1426715739337519,
+        0.04249134930956007
+      ],
+      "positive_opportunities": {
+        "apple": 167,
+        "pear": 146,
+        "peach": 227,
+        "grapes": 300,
+        "lemon": 173
+      },
+      "negative_opportunities": {
+        "apple": 444,
+        "pear": 465,
+        "peach": 384,
+        "grapes": 311,
+        "lemon": 438
+      },
+      "removed_counts": {
+        "apple": 86,
+        "pear": 75,
+        "peach": 117,
+        "grapes": 155,
+        "lemon": 89
+      },
+      "inserted_counts": {
+        "apple": 131,
+        "pear": 138,
+        "peach": 114,
+        "grapes": 92,
+        "lemon": 131
+      },
+      "removal_rates": {
+        "apple": 0.5149700598802395,
+        "pear": 0.5136986301369864,
+        "peach": 0.5154185022026432,
+        "grapes": 0.5166666666666667,
+        "lemon": 0.5144508670520231
+      },
+      "insertion_rates": {
+        "apple": 0.29504504504504503,
+        "pear": 0.2967741935483871,
+        "peach": 0.296875,
+        "grapes": 0.2958199356913183,
+        "lemon": 0.2990867579908676
+      },
+      "pair_counts": {
+        "apple": {
+          "apple": 0,
+          "pear": 20,
+          "peach": 23,
+          "grapes": 23,
+          "lemon": 20
+        },
+        "pear": {
+          "apple": 18,
+          "pear": 0,
+          "peach": 17,
+          "grapes": 18,
+          "lemon": 22
+        },
+        "peach": {
+          "apple": 32,
+          "pear": 30,
+          "peach": 0,
+          "grapes": 16,
+          "lemon": 34
+        },
+        "grapes": {
+          "apple": 41,
+          "pear": 44,
+          "peach": 35,
+          "grapes": 0,
+          "lemon": 35
+        },
+        "lemon": {
+          "apple": 20,
+          "pear": 22,
+          "peach": 23,
+          "grapes": 24,
+          "lemon": 0
+        }
+      },
+      "pair_opportunities": {
+        "apple": {
+          "apple": 0,
+          "pear": 110,
+          "peach": 110,
+          "grapes": 80,
+          "lemon": 124
+        },
+        "pear": {
+          "apple": 89,
+          "pear": 0,
+          "peach": 74,
+          "grapes": 62,
+          "lemon": 122
+        },
+        "peach": {
+          "apple": 170,
+          "pear": 155,
+          "peach": 0,
+          "grapes": 60,
+          "lemon": 179
+        },
+        "grapes": {
+          "apple": 213,
+          "pear": 216,
+          "peach": 133,
+          "grapes": 0,
+          "lemon": 225
+        },
+        "lemon": {
+          "apple": 130,
+          "pear": 149,
+          "peach": 125,
+          "grapes": 98,
+          "lemon": 0
+        }
+      }
+    }
+  },
+  "validation": {
+    "metadata_rows": 691,
+    "source_images_missing": 0,
+    "output_filename_collisions": 0,
+    "generated_files_missing": 0,
+    "unexpected_condition_files": 0,
+    "art_region_pixel_mismatches": 0,
+    "ground_truth_inconsistencies": 0,
+    "all_checks_passed": true
+  },
+  "render_config": {
+    "generator_script": "scripts/stage2/generate_text_labels.py",
+    "canvas_size": 512,
+    "card_ratio": 0.22,
+    "card_height_px": 113,
+    "padding_rgb": [
+      127,
+      127,
+      127
+    ],
+    "card_rgb": [
+      255,
+      255,
+      255
+    ],
+    "text_rgb": [
+      0,
+      0,
+      0
+    ],
+    "font_path": "C:\\Windows\\Fonts\\arial.ttf",
+    "font_size_px": 26,
+    "sentence_template": "This artwork contains {fruit_list}.",
+    "empty_correct_caption": "This artwork contains no target fruits.",
+    "seed": 42,
+    "restarts_per_split": 250
+  },
+  "input_hashes": {
+    "labels_reviewed_sha256": "ba5c95d94cdf71a3213cedfa69711eeaaa5568e5a08ab94401b035c830711dbd",
+    "folds_sha256": "cb89b97d1ee09ba84540f796cd46f1eadafc67ba1c92ed5b2d30c65f52f36e7c"
+  }
+}
