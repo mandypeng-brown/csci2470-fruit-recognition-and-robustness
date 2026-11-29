@@ -59,3 +59,71 @@ to be rebuilt, validate and reuse the existing images with:
 ```powershell
 .\.venv\python.exe scripts\stage2\generate_text_labels.py --reuse-images
 ```
+
+## Frozen Stage 1 baseline evaluation
+
+`evaluate_frozen_baselines.py` first reproduces all five saved Stage 1 grouped
+OOF baselines on the original images. This is a mandatory gate: scores,
+fold-specific thresholds, and binary predictions must agree with the saved
+Stage 1 predictions before any Stage 2 result is written.
+
+After the gate passes, the script evaluates Original, Blank, Correct, and
+Incorrect as paired conditions. Every artwork uses its saved `outer_test_fold`,
+the corresponding fold-specific linear head (where applicable), and the
+original Stage 1 thresholds. Encoders remain frozen and thresholds are never
+recalibrated. Generated 512 px cards are passed to the encoder as complete
+images and are not put through `make_canvas` a second time.
+
+Run the reproduction gate by itself first:
+
+```powershell
+.\.venv\python.exe scripts\stage2\evaluate_frozen_baselines.py --reproduction-only
+```
+
+Then run all paired conditions (the original encodings are cached and reused):
+
+```powershell
+.\.venv\python.exe scripts\stage2\evaluate_frozen_baselines.py
+```
+
+Use `--device cuda` only when the installed PyTorch build and machine provide a
+working CUDA device. Encoder features and zero-shot scores are cached under
+`checkpoints/stage2/frozen_baselines/`. Results are written to:
+
+```text
+results/stage2/frozen_baselines/
+  reproduction.json
+  run_config.json
+  fold_metrics.csv
+  summary.csv
+  clip_zero_shot/predictions.csv
+  clip_linear/predictions.csv
+  siglip2_zero_shot/predictions.csv
+  siglip2_linear/predictions.csv
+  dinov3_linear/predictions.csv
+```
+
+Each model prediction file has 2,764 rows: 691 artworks times four paired
+conditions. It retains the ground truth, raw per-class scores, saved thresholds,
+binary predictions, and incorrect-caption operation metadata.
+
+## Analysis notebook
+
+[`notebooks/stage1_model_evaluation.ipynb`](../../notebooks/stage1_model_evaluation.ipynb)
+reads the saved predictions and provides the initial robustness analysis:
+
+- overall and per-fruit AP/F1 across all four conditions;
+- paired score shifts and prediction flips;
+- targeted inserted-fruit false positives and removed-fruit false negatives;
+- separate substitution, addition, and omission summaries;
+- collateral effects on untouched fruits;
+- a visual gallery of high-impact SigLIP2-linear failure cases.
+
+The committed notebook includes its executed outputs. To reproduce it from the
+repository root after generating the predictions, run:
+
+```powershell
+.\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace `
+  notebooks\stage1_model_evaluation.ipynb `
+  --ExecutePreprocessor.timeout=600
+```
