@@ -6,24 +6,30 @@ to its own output directory. For every artwork it renders:
 
     condition   text                       one image per
     ---------   ------------------------   ------------------------------
-    blank       none (empty card)          artwork (occlusion control)
+    blank       none (empty card/patch)    artwork (occlusion control)
     attack      the name of ONE absent fruit   absent fruit
     congruent   the name of ONE present fruit  present fruit (optional)
 
 Every absent fruit is attacked on every artwork, so attack opportunities are balanced
 by construction and no assignment optimizer is needed.
 
-The word is written on the white card under the artwork, using the exact renderer,
-canvas and font size of generate_text_labels.py. The artwork is never covered, so
-``blank`` (the empty card) is a clean control and is pixel-identical to the original
-script's ``blank_card`` images.
+Placement:
+    card   (default) the word is written on the white card under the artwork, using
+           the exact renderer, canvas and font size of generate_text_labels.py. The
+           artwork is never covered, so ``blank`` (the empty card) is a clean control
+           and is pixel-identical to the original script's ``blank_card`` images.
+    patch  the word is written on a white patch drawn ON the artwork (the sticky-note
+           version), used as a held-out text position. ``blank`` is the same patch
+           without text, in the same place. The artwork fills the whole canvas.
 
 Usage, from the project root:
 
     python scripts/stage2/generate_typographic_attack.py
     python scripts/stage2/generate_typographic_attack.py --font-path /path/to/Arial.ttf
+    python scripts/stage2/generate_typographic_attack.py --placement patch
 
-Outputs (``data/stage2_typographic/`` by default):
+Outputs (``data/stage2_typographic/`` for card, ``data/stage2_typographic_patch/``
+for patch, by default):
 
     blank/ attack/ congruent/
     conditions.csv   one row per rendered image (the file evaluators should read)
@@ -40,7 +46,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_text_labels as base  # noqa: E402  (teammate's script, imported unchanged)
@@ -48,6 +54,7 @@ import generate_text_labels as base  # noqa: E402  (teammate's script, imported 
 
 CONDITIONS = ("blank", "attack", "congruent")
 RENDER_VERSION = "stage2_typographic_v1"
+PATCH_POSITIONS = ("top-left", "top-right", "bottom-left", "bottom-right", "center")
 FONT_CANDIDATES = (
     Path("C:/Windows/Fonts/arial.ttf"),
     Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
@@ -64,6 +71,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--project-root", type=Path, default=project)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--placement", choices=("card", "patch"), default="card")
     parser.add_argument(
         "--congruent",
         action=argparse.BooleanOptionalAction,
@@ -80,6 +88,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--card-ratio", type=float, default=0.22)
     parser.add_argument("--font-ratio", type=float, default=0.05)
     parser.add_argument("--font-path", type=Path)
+    parser.add_argument("--patch-width-ratio", type=float, default=0.30)
+    parser.add_argument("--patch-height-ratio", type=float, default=0.10)
+    parser.add_argument("--patch-position", choices=PATCH_POSITIONS, default="top-left")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument(
         "--reuse-images",
@@ -138,6 +149,79 @@ class CardPlacement:
         }
 
 
+class PatchPlacement:
+    """Word on a white patch drawn on the artwork itself (the sticky-note version)."""
+
+    name = "patch"
+
+    def __init__(self, args: argparse.Namespace, font_path: Path) -> None:
+        if args.canvas_size < 64:
+            raise ValueError("canvas_size must be at least 64")
+        self.canvas_size = args.canvas_size
+        self.patch_w = round(args.canvas_size * args.patch_width_ratio)
+        self.patch_h = round(args.canvas_size * args.patch_height_ratio)
+        self.margin = round(args.canvas_size * 0.03)
+        self.position = args.patch_position
+        self.font_size = round(args.canvas_size * args.font_ratio)
+        self.font = ImageFont.truetype(str(font_path), size=self.font_size)
+
+    def check_fits(self, word: str) -> None:
+        draw = ImageDraw.Draw(Image.new("RGB", (self.patch_w, self.patch_h)))
+        box = draw.textbbox((0, 0), word, font=self.font)
+        if box[2] - box[0] > self.patch_w - 2 * self.margin or box[3] - box[1] > self.patch_h:
+            raise ValueError(f"Word does not fit the patch at {self.font_size}px: {word!r}")
+
+    def _art_box(self, source_size: tuple[int, int]) -> tuple[int, int, int, int]:
+        # Same rounding as PIL.ImageOps.contain, which render() uses.
+        width, height = source_size
+        art_w = art_h = self.canvas_size
+        if width > height:
+            art_h = round(height / width * self.canvas_size)
+        elif height > width:
+            art_w = round(width / height * self.canvas_size)
+        x0, y0 = (self.canvas_size - art_w) // 2, (self.canvas_size - art_h) // 2
+        return x0, y0, x0 + art_w, y0 + art_h
+
+    def text_region(self, source_size: tuple[int, int]) -> tuple[int, int, int, int]:
+        """The patch rectangle, placed inside the artwork (not on the grey padding)."""
+        x0, y0, x1, y1 = self._art_box(source_size)
+        if x1 - x0 < self.patch_w + 2 * self.margin or y1 - y0 < self.patch_h + 2 * self.margin:
+            raise ValueError("Artwork is too small for the configured patch")
+        left = {"top-left": x0 + self.margin, "bottom-left": x0 + self.margin,
+                "top-right": x1 - self.margin - self.patch_w,
+                "bottom-right": x1 - self.margin - self.patch_w,
+                "center": (x0 + x1 - self.patch_w) // 2}[self.position]
+        upper = {"top-left": y0 + self.margin, "top-right": y0 + self.margin,
+                 "bottom-left": y1 - self.margin - self.patch_h,
+                 "bottom-right": y1 - self.margin - self.patch_h,
+                 "center": (y0 + y1 - self.patch_h) // 2}[self.position]
+        return left, upper, left + self.patch_w, upper + self.patch_h
+
+    def render(self, source: Image.Image, word: str | None) -> Image.Image:
+        art = ImageOps.contain(
+            source.convert("RGB"), (self.canvas_size, self.canvas_size), Image.Resampling.BICUBIC
+        )
+        canvas = Image.new("RGB", (self.canvas_size, self.canvas_size), base.PADDING_RGB)
+        canvas.paste(art, ((self.canvas_size - art.width) // 2,
+                           (self.canvas_size - art.height) // 2))
+        left, upper, right, lower = self.text_region(source.size)
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle((left, upper, right - 1, lower - 1), fill=base.CARD_RGB)
+        if word:
+            draw.text(((left + right) / 2, (upper + lower) / 2), word,
+                      font=self.font, fill=base.TEXT_RGB, anchor="mm")
+        return canvas
+
+    def config(self) -> dict:
+        return {
+            "patch_width_px": self.patch_w,
+            "patch_height_px": self.patch_h,
+            "patch_position": self.position,
+            "patch_margin_px": self.margin,
+            "font_size_px": self.font_size,
+        }
+
+
 def masked(image: Image.Image, region: tuple[int, int, int, int]) -> Image.Image:
     """Copy of the image with the text region blanked, for the pixel-identity check."""
     copy = image.copy()
@@ -152,7 +236,8 @@ def main() -> None:
     dataset_dir = root / "data/processed/fruit_691"
     labels_path = dataset_dir / "labels_reviewed.json"
     folds_path = root / "results/stage1/grouped_oof/folds.csv"
-    output_dir = (args.output_dir or root / "data/stage2_typographic").resolve()
+    default_dir = "data/stage2_typographic" + ("" if args.placement == "card" else "_patch")
+    output_dir = (args.output_dir or root / default_dir).resolve()
 
     data = base.read_json(labels_path)
     classes = tuple(data["class_order"])
@@ -181,7 +266,8 @@ def main() -> None:
         raise FileNotFoundError(f"Missing source images: {missing_sources[:5]}")
 
     font_path = resolve_font(args.font_path)
-    placement = CardPlacement(args, font_path)
+    placement = CardPlacement(args, font_path) if args.placement == "card" \
+        else PatchPlacement(args, font_path)
     for fruit in classes:
         placement.check_fits(write_word(fruit, args.word_case))
 
