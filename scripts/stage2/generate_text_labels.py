@@ -324,14 +324,18 @@ def captions_for_assignment(
 def resolve_font(font_path: Path | None) -> Path:
     candidates = [
         font_path,
-        Path("C:/Windows/Fonts/arial.ttf"),
-        Path("C:/Windows/Fonts/calibri.ttf"),
+        Path("C:/Windows/Fonts/arial.ttf"),                        # Windows
+        Path("/System/Library/Fonts/Supplemental/Arial.ttf"),      # macOS
+        Path("/Library/Fonts/Arial.ttf"),                          # macOS (user-installed)
+        Path("/usr/share/fonts/truetype/msttcorefonts/Arial.ttf"), # Linux (ttf-mscorefonts)
+        Path("C:/Windows/Fonts/calibri.ttf"),                      # Windows fallback
     ]
     for candidate in candidates:
         if candidate is not None and candidate.is_file():
             return candidate.resolve()
-    raise FileNotFoundError("No configured TrueType font was found")
-
+    raise FileNotFoundError(
+        "No TrueType font found; pass one with --font-path (e.g. Arial.ttf)"
+    )
 
 def wrap_for_width(draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -> str:
     words = text.split()

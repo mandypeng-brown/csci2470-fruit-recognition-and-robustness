@@ -596,7 +596,7 @@
       0,
       0
     ],
-    "font_path": "C:\\Windows\\Fonts\\arial.ttf",
+    "font_path": "/System/Library/Fonts/Supplemental/Arial.ttf",
     "font_size_px": 26,
     "sentence_template": "This artwork contains {fruit_list}.",
     "empty_correct_caption": "This artwork contains no target fruits.",
@@ -604,7 +604,7 @@
     "restarts_per_split": 250
   },
   "input_hashes": {
-    "labels_reviewed_sha256": "ba5c95d94cdf71a3213cedfa69711eeaaa5568e5a08ab94401b035c830711dbd",
+    "labels_reviewed_sha256": "f729f2c48c230ecf73ffe293a0c0333625c788c951d4eb3ba5f13e1c0850d2fc",
     "folds_sha256": "cb89b97d1ee09ba84540f796cd46f1eadafc67ba1c92ed5b2d30c65f52f36e7c"
   }
 }
