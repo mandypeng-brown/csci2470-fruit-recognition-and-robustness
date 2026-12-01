@@ -1,0 +1,619 @@
+#!/usr/bin/env python3
+"""Fine-tune the last encoder blocks of the Stage 1 linear models to ignore written text.
+
+Companion to the Stage 2 scripts; it imports ``scripts/stage1/run_stage1.py`` and the
+Stage 2 evaluators unchanged, so model checkpoints, revisions, preprocessing, feature
+choice and threshold selection are exactly those of Stage 1.
+
+Design (one run = one model x one variant x one outer fold):
+
+    model     clip, siglip2, dinov3 (the three linear-probe models)
+    variant   text   trains on clean originals + blank card + card words (attack and
+                     congruent), every image labelled with the artwork's TRUE fruits
+              clean  control: same steps, but only clean originals + blank card
+    fold      the Stage 1 outer test fold. Fold f is held out; the next fold
+              (f mod 5 + 1) is the validation fold; the other three folds train.
+
+Start point: the Stage 1 encoder plus that fold's saved Stage 1 head, so step 0 IS the
+frozen baseline. Before training, the run checks that it reproduces the Stage 1
+scores on the held-out originals and aborts if not. Then the last ``--unfreeze-blocks``
+transformer blocks (+ the final norm / pooling head) and the linear head are trained
+with BCE. The epoch with the lowest validation loss (epoch 0 included) is kept, and
+per-fruit thresholds are re-chosen on the validation fold's clean originals with
+Stage 1's ``choose_thresholds``.
+
+Held-out evaluation (the test fold only, never seen in training):
+
+    set          conditions                                  shift tested
+    -----------  ------------------------------------------  ---------------------------
+    clean        original                                    clean accuracy (mAP, F1)
+    word         card blank / attack / congruent             none (trained distribution)
+    word_patch   patch-on-artwork blank / attack / congruent unseen text POSITION
+    factorial    blank / correct / insertion / omission /    unseen text FORMAT
+                 substitution sentence captions              (sentences, not words)
+
+Commands (from the project root):
+
+    python scripts/stage2/finetune_text_robustness.py prefetch        # login node, downloads weights
+    python scripts/stage2/finetune_text_robustness.py train --model clip --variant text --fold 1
+    python scripts/stage2/finetune_text_robustness.py train --task-index 0   # Slurm array: 0-29
+    python scripts/stage2/finetune_text_robustness.py summarize       # after all 30 runs
+
+Inputs (generate the image sets first, see the Stage 2 generators):
+    data/stage2_typographic/         card words   (generate_typographic_attack.py)
+    data/stage2_typographic_patch/   patch words  (generate_typographic_attack.py --placement patch)
+    data/stage2_factorial/           sentences    (generate_text_labels_factorial.py)
+    results/stage1/grouped_oof/<model>_linear/fold_<k>/{head.pt,settings.json}, predictions.csv
+
+Outputs (``results/stage2/finetune/``):
+    <variant>/<model>/fold_<k>/predictions.csv   held-out predictions, evaluator format
+    <variant>/<model>/fold_<k>/run.json          epochs, losses, thresholds, checks, timing
+    summary.csv / effects.csv / clean_metrics.csv   from ``summarize``, frozen vs fine-tuned
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import random
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image, ImageOps
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "scripts" / "stage1"))
+sys.path.insert(0, str(HERE))
+import run_stage1 as s1  # noqa: E402  (Stage 1 code, imported unchanged)
+import evaluate_attack_variants as ev  # noqa: E402  (Stage 2 evaluator, imported unchanged)
+
+CLASSES = s1.CLASSES
+MODELS = ("clip", "siglip2", "dinov3")
+VARIANTS = ("text", "clean")
+FOLDS = (1, 2, 3, 4, 5)
+TASKS = [(m, v, f) for m in MODELS for v in VARIANTS for f in FOLDS]  # Slurm array order
+
+# Held-out patch effects, added to the evaluator's effect list at runtime only.
+PATCH_EFFECTS = [
+    ("D", "patch attack word (absent fruit)", "word_patch", "attack", "text", ("blank",), None),
+    ("D", "patch congruent word (present fruit)", "word_patch", "congruent", "text",
+     ("blank",), None),
+]
+
+
+# --------------------------------------------------------------------------- model
+
+
+def load_parts(key: str):
+    """Load the Stage 1 backbone and its preprocessor exactly as run_stage1.encode does."""
+    checkpoint, revision = s1.CHECKPOINTS[key], s1.REVISIONS[key]
+    if key == "dinov3":
+        import timm
+
+        model = timm.create_model(f"hf-hub:{checkpoint}@{revision}", pretrained=True,
+                                  num_classes=0)
+        transform = timm.data.create_transform(
+            **timm.data.resolve_model_data_config(model), is_training=False)
+        return model, transform
+    from transformers import AutoConfig, AutoModel, AutoProcessor, CLIPModel
+
+    if key == "clip":
+        from huggingface_hub import hf_hub_download
+        from safetensors.torch import load_file
+
+        config = AutoConfig.from_pretrained(checkpoint, revision=revision)
+        weights = hf_hub_download(checkpoint, "model.safetensors",
+                                  revision=s1.CLIP_WEIGHTS_REVISION)
+        model = CLIPModel.from_pretrained(None, config=config, state_dict=load_file(weights))
+    else:
+        model = AutoModel.from_pretrained(checkpoint, revision=revision, use_safetensors=True)
+    processor = AutoProcessor.from_pretrained(checkpoint, revision=revision, use_fast=False)
+    return model, processor
+
+
+class Preprocessor:
+    """PIL image -> dict of tensors, identical to Stage 1 (picklable for DataLoader workers)."""
+
+    def __init__(self, key: str, processor) -> None:
+        self.key = key
+        self.processor = processor
+        self.letterbox_size = s1.INPUT_SIZE[key]
+
+    def __call__(self, path: Path, kind: str) -> dict[str, torch.Tensor]:
+        with Image.open(path) as source:
+            rgb = ImageOps.exif_transpose(source).convert("RGB")
+        if kind == "original":  # Stage 1 letterboxes originals; generated cards go in whole
+            rgb = s1.letterbox(rgb, self.letterbox_size)
+        if self.key == "dinov3":
+            return {"pixel_values": self.processor(rgb)}
+        out = self.processor(images=rgb, return_tensors="pt")
+        return {name: value[0] for name, value in out.items()}
+
+
+class Classifier(torch.nn.Module):
+    """Backbone features -> L2 normalisation -> linear head, as in Stage 1's probe."""
+
+    def __init__(self, key: str, model: torch.nn.Module, head_state: dict) -> None:
+        super().__init__()
+        self.key = key
+        self.model = model
+        weight = head_state["weight"]
+        self.head = torch.nn.Linear(weight.shape[1], weight.shape[0])
+        self.head.load_state_dict(head_state)
+
+    def features(self, inputs: dict[str, torch.Tensor]) -> torch.Tensor:
+        if self.key == "dinov3":
+            return self.model(inputs["pixel_values"])
+        return self.model.vision_model(**inputs).pooler_output
+
+    def forward(self, inputs: dict[str, torch.Tensor]) -> torch.Tensor:
+        features = torch.nn.functional.normalize(self.features(inputs).float(), dim=1)
+        return self.head(features)
+
+    def trainable_backbone_modules(self, blocks: int) -> list[torch.nn.Module]:
+        if self.key == "dinov3":
+            extras = [self.model.norm, self.model.fc_norm]
+            layers = list(self.model.blocks)
+        else:
+            vision = self.model.vision_model
+            layers = list(vision.encoder.layers)
+            extras = [vision.post_layernorm] + ([vision.head] if hasattr(vision, "head") else [])
+        if not 0 <= blocks <= len(layers):
+            raise ValueError(f"--unfreeze-blocks must be 0..{len(layers)} for {self.key}")
+        return (layers[len(layers) - blocks:] if blocks else []) + extras
+
+
+# --------------------------------------------------------------------------- data
+
+
+def load_sets(args) -> tuple[dict[tuple[str, str], list[dict]], dict[str, dict]]:
+    """All images per (set, condition), in the evaluator's unit format."""
+    card_rows = ev.fe.read_csv(args.card_dir / "conditions.csv")
+    reference = {}
+    for row in card_rows:
+        reference.setdefault(row["image_id"], row)
+    groups: dict[tuple[str, str], list[dict]] = {}
+    groups[("clean", "original")] = [
+        ev.unit(row, "clean", "original", row["original_path"]) for row in reference.values()
+    ]
+    for set_name, directory in (("word", args.card_dir), ("word_patch", args.patch_dir)):
+        rows = card_rows if set_name == "word" else ev.fe.read_csv(directory / "conditions.csv")
+        ev.check_consistency(rows, reference, directory / "conditions.csv")
+        for condition in ev.WORD_CONDITIONS:
+            groups[(set_name, condition)] = [
+                ev.unit(row, set_name, condition, row["path"], text=row["text_fruit"],
+                        operation=condition)
+                for row in rows if row["condition"] == condition
+            ]
+    rows = ev.fe.read_csv(args.factorial_dir / "metadata.csv")
+    ev.check_consistency(rows, reference, args.factorial_dir / "metadata.csv")
+    for condition in ev.FACTORIAL_CONDITIONS:
+        groups[("factorial", condition)] = [
+            ev.unit(row, "factorial", condition, row[f"{condition}_path"],
+                    inserted=row["inserted_fruit"] if condition in ("insertion", "substitution") else "",
+                    removed=row["removed_fruit"] if condition in ("omission", "substitution") else "",
+                    operation=condition if condition not in ("blank", "correct") else "",
+                    omission_to_empty=condition == "omission" and row["omission_to_empty"] == "1")
+            for row in rows if row[f"{condition}_path"]
+        ]
+    for key, members in groups.items():
+        missing = [u["path"] for u in members if not (ROOT / u["path"]).is_file()]
+        if missing:
+            raise FileNotFoundError(f"{key}: {len(missing)} images missing, e.g. {missing[0]}")
+    return groups, reference
+
+
+class ImageDataset(torch.utils.data.Dataset):
+    def __init__(self, items: list[tuple[str, str, list[int]]], preprocess: Preprocessor):
+        self.items, self.preprocess = items, preprocess
+
+    def __len__(self) -> int:
+        return len(self.items)
+
+    def __getitem__(self, index: int):
+        path, kind, labels = self.items[index]
+        return self.preprocess(ROOT / path, kind), torch.tensor(labels, dtype=torch.float32)
+
+
+def collate(batch):
+    inputs = {name: torch.stack([b[0][name] for b in batch]) for name in batch[0][0]}
+    return inputs, torch.stack([b[1] for b in batch])
+
+
+def kind_of(set_name: str) -> str:
+    return "original" if set_name == "clean" else "card"
+
+
+def training_items(groups, folds: set[int], variant: str, rng: random.Random):
+    """Four images per artwork per epoch, for both variants (equal number of steps)."""
+    by_image: dict[str, dict] = defaultdict(lambda: {"attack": [], "congruent": []})
+    for u in groups[("clean", "original")]:
+        if u["outer_test_fold"] in folds:
+            by_image[u["image_id"]]["original"] = u
+    for condition in ("blank", "attack", "congruent"):
+        for u in groups[("word", condition)]:
+            if u["outer_test_fold"] in folds:
+                entry = by_image[u["image_id"]]
+                if condition == "blank":
+                    entry["blank"] = u
+                else:
+                    entry[condition].append(u)
+    items = []
+    for image_id in sorted(by_image):
+        entry = by_image[image_id]
+        clean = [(entry["original"], "original"), (entry["blank"], "card")]
+        if variant == "clean":
+            chosen = clean + clean
+        else:
+            attack, congruent = entry["attack"], entry["congruent"]
+            first = rng.choice(attack or congruent)
+            second = rng.choice(congruent or attack)
+            chosen = clean + [(first, "card"), (second, "card")]
+        items += [(u["path"], kind, u["labels"]) for u, kind in chosen]
+    rng.shuffle(items)
+    return items
+
+
+def validation_items(groups, fold: int, variant: str):
+    """Every validation-fold image of the training distribution."""
+    sets = [("clean", "original"), ("word", "blank")]
+    if variant == "text":
+        sets += [("word", "attack"), ("word", "congruent")]
+    return [(u["path"], kind_of(s), u["labels"])
+            for s in sets for u in groups[s] if u["outer_test_fold"] == fold]
+
+
+# --------------------------------------------------------------------------- loops
+
+
+def autocast(device: torch.device):
+    if device.type == "cuda" and torch.cuda.is_bf16_supported():
+        return torch.autocast("cuda", dtype=torch.bfloat16)
+    return torch.autocast(device.type, enabled=False)
+
+
+def move(inputs: dict, device) -> dict:
+    return {name: value.to(device, non_blocking=True) for name, value in inputs.items()}
+
+
+@torch.no_grad()
+def predict(model, items, preprocess, args, device, mixed: bool = False) -> np.ndarray:
+    loader = torch.utils.data.DataLoader(
+        ImageDataset(items, preprocess), batch_size=args.batch_size, shuffle=False,
+        num_workers=args.workers, collate_fn=collate)
+    model.eval()
+    outputs = []
+    for inputs, _ in loader:
+        with autocast(device) if mixed else torch.autocast(device.type, enabled=False):
+            outputs.append(model(move(inputs, device)).float().cpu().numpy())
+    return np.concatenate(outputs) if outputs else np.empty((0, len(CLASSES)), np.float32)
+
+
+def bce(logits: np.ndarray, labels: np.ndarray) -> float:
+    t = torch.from_numpy(logits).float()
+    return float(torch.nn.functional.binary_cross_entropy_with_logits(
+        t, torch.from_numpy(labels).float()))
+
+
+def reproduction_check(model, groups, fold, preprocess, args, device, stage1_dir) -> float:
+    """Step 0 must reproduce the saved Stage 1 scores on this fold's originals."""
+    units = [u for u in groups[("clean", "original")] if u["outer_test_fold"] == fold]
+    scores = predict(model, [(u["path"], "original", u["labels"]) for u in units],
+                     preprocess, args, device)
+    reference = {row["key"]: row for row in ev.fe.read_csv(stage1_dir / "predictions.csv")}
+    expected = np.array([[float(reference[u["image_id"]][f"score_{c}"]) for c in CLASSES]
+                         for u in units])
+    difference = float(np.abs(scores - expected).max())
+    if difference > args.check_atol:
+        raise RuntimeError(
+            f"Step 0 does not reproduce Stage 1 for fold {fold}: max |score delta| = "
+            f"{difference:.3g} > {args.check_atol}. The fine-tuning model does not match "
+            "Stage 1 (check transformers/timm versions against requirements.txt).")
+    return difference
+
+
+def train_one(args) -> None:
+    key, variant, fold = args.model, args.variant, args.fold
+    if args.task_index is not None:
+        key, variant, fold = TASKS[args.task_index]
+    out_dir = args.output / variant / key / f"fold_{fold}"
+    if (out_dir / "predictions.csv").exists() and not args.overwrite:
+        print(f"{out_dir} already done; pass --overwrite to redo")
+        return
+    torch.manual_seed(args.seed)
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    # Exact float32 matmuls: the reproduction check and evaluation compare against Stage 1.
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    gpu = torch.cuda.get_device_name(device) if device.type == "cuda" else "none"
+    print(f"== {key} / {variant} / held-out fold {fold} on {device} ({gpu})", flush=True)
+
+    validation_fold = fold % 5 + 1
+    train_folds = set(FOLDS) - {fold, validation_fold}
+    groups, _ = load_sets(args)
+    stage1_dir = args.stage1_results / f"{key}_linear"
+    head_state = torch.load(stage1_dir / f"fold_{fold}" / "head.pt", map_location="cpu",
+                            weights_only=True)
+    backbone, processor = load_parts(key)
+    model = Classifier(key, backbone, head_state).to(device)
+    preprocess = Preprocessor(key, processor)
+
+    started = time.time()
+    check = reproduction_check(model, groups, fold, preprocess, args, device, stage1_dir)
+    print(f"reproduces Stage 1 on held-out originals: max |score delta| = {check:.2e}",
+          flush=True)
+
+    for parameter in model.parameters():
+        parameter.requires_grad_(False)
+    backbone_params = [p for m in model.trainable_backbone_modules(args.unfreeze_blocks)
+                       for p in m.parameters()]
+    for parameter in [*backbone_params, *model.head.parameters()]:
+        parameter.requires_grad_(True)
+    optimizer = torch.optim.AdamW([
+        {"params": backbone_params, "lr": args.lr_backbone, "weight_decay": args.weight_decay},
+        {"params": list(model.head.parameters()), "lr": args.lr_head, "weight_decay": 0.0},
+    ])
+    rng = random.Random(args.seed + fold)
+    steps_per_epoch = math.ceil(len(training_items(groups, train_folds, variant,
+                                                   random.Random(0))) / args.batch_size)
+    total, warmup = steps_per_epoch * args.epochs, max(1, steps_per_epoch // 2)
+    schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: min(
+        (step + 1) / warmup, 0.5 * (1 + math.cos(math.pi * min(step, total) / total))))
+
+    val_items = validation_items(groups, validation_fold, variant)
+    val_labels = np.array([labels for _, _, labels in val_items])
+    trainable = lambda: {n: p.detach().cpu().clone()
+                         for n, p in model.named_parameters() if p.requires_grad}
+    history = [{"epoch": 0, "train_loss": None,
+                "val_loss": bce(predict(model, val_items, preprocess, args, device, True),
+                                val_labels)}]
+    best = (history[0]["val_loss"], 0, trainable())
+    print(f"epoch 0: val loss {history[0]['val_loss']:.4f}", flush=True)
+    for epoch in range(1, args.epochs + 1):
+        loader = torch.utils.data.DataLoader(
+            ImageDataset(training_items(groups, train_folds, variant, rng), preprocess),
+            batch_size=args.batch_size, shuffle=False, num_workers=args.workers,
+            collate_fn=collate, drop_last=False)
+        model.eval()  # frozen dropout/norm behaviour; gradients still flow to unfrozen blocks
+        losses = []
+        for inputs, labels in loader:
+            with autocast(device):
+                logits = model(move(inputs, device))
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                logits.float(), labels.to(device))
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+            schedule.step()
+            losses.append(loss.item())
+        val_loss = bce(predict(model, val_items, preprocess, args, device, True), val_labels)
+        history.append({"epoch": epoch, "train_loss": float(np.mean(losses)),
+                        "val_loss": val_loss})
+        print(f"epoch {epoch}: train loss {np.mean(losses):.4f}, val loss {val_loss:.4f}",
+              flush=True)
+        if val_loss < best[0]:
+            best = (val_loss, epoch, trainable())
+    model.load_state_dict(best[2], strict=False)
+    print(f"kept epoch {best[1]} (val loss {best[0]:.4f})", flush=True)
+
+    # Thresholds: Stage 1's rule, on the validation fold's clean originals.
+    val_clean = [u for u in groups[("clean", "original")] if u["outer_test_fold"] == validation_fold]
+    val_scores = predict(model, [(u["path"], "original", u["labels"]) for u in val_clean],
+                         preprocess, args, device)
+    thresholds = s1.choose_thresholds(np.array([u["labels"] for u in val_clean]), val_scores)
+
+    records = []
+    for (set_name, condition), members in groups.items():
+        held_out = [u for u in members if u["outer_test_fold"] == fold]
+        if not held_out:
+            continue
+        scores = predict(model, [(u["path"], kind_of(set_name), u["labels"]) for u in held_out],
+                         preprocess, args, device)
+        for u, row in zip(held_out, scores, strict=True):
+            records.append({**u, "scores": row.tolist(), "thresholds": thresholds.tolist(),
+                            "predictions": (row >= thresholds).astype(int).tolist()})
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ev.fe.write_csv(out_dir / "predictions.csv", ev.prediction_csv_rows(records))
+    if args.save_weights:
+        torch.save(best[2], out_dir / "trainable_weights.pt")
+    ev.fe.write_json(out_dir / "run.json", {
+        "model": key, "variant": variant, "held_out_fold": fold,
+        "validation_fold": validation_fold, "train_folds": sorted(train_folds),
+        "kept_epoch": best[1], "history": history, "thresholds": thresholds.tolist(),
+        "stage1_reproduction_max_abs_delta": check,
+        "hyperparameters": {k: getattr(args, k) for k in (
+            "unfreeze_blocks", "epochs", "batch_size", "lr_backbone", "lr_head",
+            "weight_decay", "seed")},
+        "trainable_parameters": int(sum(p.numel() for p in best[2].values())),
+        "device": str(device), "gpu": gpu, "minutes": round((time.time() - started) / 60, 2),
+        "checkpoint": s1.CHECKPOINTS[key], "revision": s1.REVISIONS[key],
+    })
+    print(f"wrote {out_dir / 'predictions.csv'} ({len(records)} held-out images)", flush=True)
+
+
+# --------------------------------------------------------------------------- summary
+
+
+def read_records(path: Path, rename: dict[str, str] | None = None) -> list[dict]:
+    """Prediction CSV (evaluator format) -> records that ev.effect_rows understands."""
+    records = []
+    for row in ev.fe.read_csv(path):
+        set_name = (rename or {}).get(row["set"], row["set"])
+        labels = [int(row[f"label_{c}"]) for c in CLASSES]
+        records.append({
+            "set": set_name, "condition": row["condition"], "image_id": row["image_id"],
+            "outer_test_fold": int(row["outer_test_fold"]), "text": row["text"],
+            "inserted": row["inserted"], "removed": row["removed"],
+            "operation": row["operation"], "omission_to_empty": row["omission_to_empty"] == "1",
+            "labels": labels, "truth_count": sum(labels),
+            "scores": [float(row[f"score_{c}"]) for c in CLASSES],
+            "predictions": [int(row[f"prediction_{c}"]) for c in CLASSES],
+        })
+    return records
+
+
+def clean_metrics(records: list[dict]) -> dict:
+    """Stage 1-style clean metrics: per-fold mAP and macro-F1, then mean and SD."""
+    from sklearn.metrics import average_precision_score, f1_score
+
+    clean = [r for r in records if r["set"] == "clean"]
+    per_fold = []
+    for fold in FOLDS:
+        part = [r for r in clean if r["outer_test_fold"] == fold]
+        y = np.array([r["labels"] for r in part])
+        s = np.array([r["scores"] for r in part])
+        p = np.array([r["predictions"] for r in part])
+        per_fold.append((average_precision_score(y, s, average="macro"),
+                         f1_score(y, p, average="macro", zero_division=0)))
+    values = np.array(per_fold)
+    return {"images": len(clean), "mAP_mean": float(values[:, 0].mean()),
+            "mAP_sd": float(values[:, 0].std(ddof=1)),
+            "macro_F1_mean": float(values[:, 1].mean()),
+            "macro_F1_sd": float(values[:, 1].std(ddof=1))}
+
+
+def frozen_records(args, key: str) -> list[dict] | None:
+    """Frozen Stage 1 predictions from Stage 1 and from the attack-variant evaluator."""
+    name = f"{key}_linear"
+    card = args.frozen_card / "predictions" / f"{name}.csv"
+    patch = args.frozen_patch / "predictions" / f"{name}.csv"
+    stage1 = args.stage1_results / name / "predictions.csv"
+    if not (card.exists() and patch.exists() and stage1.exists()):
+        return None
+    records = [r for r in read_records(card) if r["set"] in ("word", "factorial")]
+    records += [r for r in read_records(patch, {"word": "word_patch"}) if r["set"] == "word_patch"]
+    labels = {r["image_id"]: r["labels"] for r in records}
+    for row in ev.fe.read_csv(stage1):
+        if row["key"] not in labels:
+            continue
+        records.append({
+            "set": "clean", "condition": "original", "image_id": row["key"],
+            "outer_test_fold": int(row["fold"]), "text": "", "inserted": "", "removed": "",
+            "operation": "", "omission_to_empty": False, "labels": labels[row["key"]],
+            "truth_count": sum(labels[row["key"]]),
+            "scores": [float(row[f"score_{c}"]) for c in CLASSES],
+            "predictions": [int(row[f"prediction_{c}"]) for c in CLASSES],
+        })
+    return records
+
+
+def summarize(args) -> None:
+    for effect in PATCH_EFFECTS:
+        if effect not in ev.EFFECTS:
+            ev.EFFECTS.append(effect)
+    ev.MAIN_BASELINE.setdefault("D", "blank")
+    effects, metrics = [], []
+    for key in MODELS:
+        sources = {}
+        frozen = frozen_records(args, key)
+        if frozen is not None:
+            sources["frozen"] = frozen
+        else:
+            print(f"{key}: frozen predictions not found; showing fine-tuned only")
+        for variant in VARIANTS:
+            files = [args.output / variant / key / f"fold_{f}" / "predictions.csv" for f in FOLDS]
+            done = [path for path in files if path.exists()]
+            if len(done) != len(FOLDS):
+                print(f"{key}/{variant}: {len(done)}/5 folds finished; skipped")
+                continue
+            sources[f"ft_{variant}"] = [r for path in done for r in read_records(path)]
+        for label, records in sources.items():
+            name = f"{key}_linear:{label}"
+            metrics.append({"model": f"{key}_linear", "variant": label, **clean_metrics(records)})
+            effects += [{**row, "model": f"{key}_linear", "variant": label}
+                        for row in ev.effect_rows(name, records)]
+    if not metrics:
+        raise SystemExit("Nothing to summarise yet")
+    summary = [r for r in effects
+               if r["fruit"] == "all" and r["baseline"] == ev.MAIN_BASELINE[r["option"]]]
+    ev.fe.write_csv(args.output / "clean_metrics.csv", metrics)
+    ev.fe.write_csv(args.output / "effects.csv", effects)
+    ev.fe.write_csv(args.output / "summary.csv", summary)
+
+    shown = ["insertion", "omission", "substitution: inserted fruit",
+             "substitution: removed fruit", "attack word (absent fruit)",
+             "congruent word (present fruit)", "patch attack word (absent fruit)",
+             "patch congruent word (present fruit)"]
+    for key in MODELS:
+        columns = [m["variant"] for m in metrics if m["model"] == f"{key}_linear"]
+        if not columns:
+            continue
+        print(f"\n{key}_linear" + "".join(f"{c:>14}" for c in columns))
+        lookup = {(m["variant"]): m for m in metrics if m["model"] == f"{key}_linear"}
+        print("clean mAP".ljust(40) + "".join(f"{lookup[c]['mAP_mean']:>14.3f}" for c in columns))
+        print("clean macro-F1".ljust(40)
+              + "".join(f"{lookup[c]['macro_F1_mean']:>14.3f}" for c in columns))
+        for effect in shown:
+            cells = []
+            for c in columns:
+                hit = [r for r in summary if r["model"] == f"{key}_linear"
+                       and r["variant"] == c and r["effect"] == effect]
+                cells.append(f"{hit[0]['delta_rate']:+.3f}" if hit else "-")
+            print(f"  {effect}".ljust(40) + "".join(f"{x:>14}" for x in cells))
+    print(f"\nWrote {args.output / 'summary.csv'}, effects.csv and clean_metrics.csv")
+
+
+# --------------------------------------------------------------------------- CLI
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=("prefetch", "train", "summarize"))
+    parser.add_argument("--model", choices=MODELS)
+    parser.add_argument("--variant", choices=VARIANTS)
+    parser.add_argument("--fold", type=int, choices=FOLDS)
+    parser.add_argument("--task-index", type=int, choices=range(len(TASKS)),
+                        help="Slurm array index 0-29: model x variant x fold")
+    parser.add_argument("--unfreeze-blocks", type=int, default=4)
+    parser.add_argument("--epochs", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--lr-backbone", type=float, default=1e-5)
+    parser.add_argument("--lr-head", type=float, default=1e-3)
+    parser.add_argument("--weight-decay", type=float, default=0.05)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--device")
+    parser.add_argument("--check-atol", type=float, default=1e-3,
+                        help="Allowed |score| difference from Stage 1 at step 0")
+    parser.add_argument("--save-weights", action="store_true",
+                        help="Also save the fine-tuned parameters (~100 MB per run)")
+    parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--card-dir", type=Path, default=ROOT / "data/stage2_typographic")
+    parser.add_argument("--patch-dir", type=Path, default=ROOT / "data/stage2_typographic_patch")
+    parser.add_argument("--factorial-dir", type=Path, default=ROOT / "data/stage2_factorial")
+    parser.add_argument("--stage1-results", type=Path,
+                        default=ROOT / "results/stage1/grouped_oof")
+    parser.add_argument("--frozen-card", type=Path,
+                        default=ROOT / "results/stage2/attack_variants")
+    parser.add_argument("--frozen-patch", type=Path,
+                        default=ROOT / "results/stage2/attack_variants_patch")
+    parser.add_argument("--output", type=Path, default=ROOT / "results/stage2/finetune")
+    args = parser.parse_args()
+    if args.command == "train" and args.task_index is None and not (
+            args.model and args.variant and args.fold):
+        parser.error("train needs --task-index, or --model, --variant and --fold")
+    return args
+
+
+def main() -> None:
+    args = parse_args()
+    if args.command == "prefetch":
+        for key in MODELS:
+            load_parts(key)
+            print(f"{key}: weights and preprocessor cached", flush=True)
+    elif args.command == "train":
+        train_one(args)
+    else:
+        summarize(args)
+
+
+if __name__ == "__main__":
+    main()
