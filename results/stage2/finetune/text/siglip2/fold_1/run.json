@@ -1,0 +1,82 @@
+{
+  "model": "siglip2",
+  "variant": "text",
+  "held_out_fold": 1,
+  "validation_fold": 2,
+  "train_folds": [
+    3,
+    4,
+    5
+  ],
+  "kept_epoch": 1,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val_loss": 0.45388710498809814
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.38404831003684264,
+      "val_loss": 0.4037981331348419
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.22014539402264816,
+      "val_loss": 0.40629029273986816
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.10132310274415292,
+      "val_loss": 0.42960208654403687
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.05110780672671703,
+      "val_loss": 0.4668336808681488
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.03218211111827539,
+      "val_loss": 0.47228148579597473
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.024867802356871273,
+      "val_loss": 0.4784313142299652
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.021982146570315726,
+      "val_loss": 0.483293354511261
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.02114284711961563,
+      "val_loss": 0.4843157231807709
+    }
+  ],
+  "thresholds": [
+    -0.14842069149017334,
+    -1.2929158210754395,
+    0.3748975992202759,
+    -0.4923342764377594,
+    -0.7369461059570312
+  ],
+  "stage1_reproduction_max_abs_delta": 2.6450115966802912e-05,
+  "hyperparameters": {
+    "unfreeze_blocks": 4,
+    "epochs": 8,
+    "batch_size": 32,
+    "lr_backbone": 1e-05,
+    "lr_head": 0.001,
+    "weight_decay": 0.05,
+    "seed": 42
+  },
+  "trainable_parameters": 35443973,
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A5500",
+  "minutes": 1.65,
+  "checkpoint": "google/siglip2-base-patch16-224",
+  "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+}

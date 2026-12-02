@@ -1,0 +1,24 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9923196
+##  Job Name : stage2-finetune
+##  Nodelist : gpu2606
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Wed Dec  2 04:07:35 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA RTX A5000, 23028 MiB
+== dinov3 / clean / held-out fold 1 on cuda (NVIDIA RTX A5000)
+reproduces Stage 1 on held-out originals: max |score delta| = 4.82e-05
+epoch 0: val loss 0.4662, val mAP 0.6964
+epoch 1: train loss 0.4702, val loss 0.4647, val mAP 0.6957
+epoch 2: train loss 0.4623, val loss 0.4612, val mAP 0.6993
+epoch 3: train loss 0.4554, val loss 0.4596, val mAP 0.7013
+epoch 4: train loss 0.4499, val loss 0.4582, val mAP 0.7023
+epoch 5: train loss 0.4463, val loss 0.4571, val mAP 0.7035
+epoch 6: train loss 0.4440, val loss 0.4567, val mAP 0.7036
+epoch 7: train loss 0.4427, val loss 0.4565, val mAP 0.7037
+epoch 8: train loss 0.4425, val loss 0.4564, val mAP 0.7042
+kept epoch 8 by loss (val loss 0.4564, val mAP 0.7042)
+wrote /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/results/stage2/finetune/clean/dinov3/fold_1/predictions.csv (2456 held-out images)

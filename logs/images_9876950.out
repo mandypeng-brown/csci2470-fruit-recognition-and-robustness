@@ -1,0 +1,10 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9876950
+##  Job Name : stage2-images
+##  Nodelist : node1819
+##      CPUs : 1
+##  Mem/Node : 16384 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Tue Dec  1 15:52:17 EST 2026
+###############################################################################
+/var/spool/slurmd/job9876950/slurm_script: line 11: /users/rdeng5/envs/csci2470/bin/activate: No such file or directory

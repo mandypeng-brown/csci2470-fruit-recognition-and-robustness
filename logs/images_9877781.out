@@ -1,0 +1,18 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9877781
+##  Job Name : stage2-images
+##  Nodelist : node1819
+##      CPUs : 1
+##  Mem/Node : 16384 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Tue Dec  1 16:07:40 EST 2026
+###############################################################################
+Traceback (most recent call last):
+  File "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/scripts/stage2/generate_text_labels.py", line 787, in <module>
+    main()
+  File "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/scripts/stage2/generate_text_labels.py", line 554, in main
+    font_path = resolve_font(args.font_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/scripts/stage2/generate_text_labels.py", line 336, in resolve_font
+    raise FileNotFoundError(
+FileNotFoundError: No TrueType font found; pass one with --font-path (e.g. Arial.ttf)

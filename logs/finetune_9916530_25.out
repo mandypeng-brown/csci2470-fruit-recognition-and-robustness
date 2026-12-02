@@ -1,0 +1,32 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9926806
+##  Job Name : stage2-finetune
+##  Nodelist : gpu2258
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Wed Dec  2 05:39:35 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA RTX A5000, 23028 MiB
+== dinov3 / clean / held-out fold 1 on cuda (NVIDIA RTX A5000)
+reproduces Stage 1 on held-out originals: max |score delta| = 4.82e-05
+epoch 0: val loss 0.4662, val mAP 0.6964
+epoch 0.5: train loss 0.4694, val loss 0.4658, val mAP 0.6967
+epoch 1: train loss 0.4710, val loss 0.4647, val mAP 0.6958
+epoch 1.5: train loss 0.4672, val loss 0.4630, val mAP 0.6974
+epoch 2: train loss 0.4575, val loss 0.4612, val mAP 0.6991
+epoch 2.5: train loss 0.4626, val loss 0.4604, val mAP 0.7001
+epoch 3: train loss 0.4482, val loss 0.4597, val mAP 0.7014
+epoch 3.5: train loss 0.4528, val loss 0.4579, val mAP 0.7013
+epoch 4: train loss 0.4471, val loss 0.4582, val mAP 0.7025
+epoch 4.5: train loss 0.4417, val loss 0.4574, val mAP 0.7035
+epoch 5: train loss 0.4508, val loss 0.4571, val mAP 0.7038
+epoch 5.5: train loss 0.4505, val loss 0.4570, val mAP 0.7035
+epoch 6: train loss 0.4375, val loss 0.4568, val mAP 0.7035
+epoch 6.5: train loss 0.4482, val loss 0.4566, val mAP 0.7039
+epoch 7: train loss 0.4371, val loss 0.4564, val mAP 0.7043
+epoch 7.5: train loss 0.4441, val loss 0.4565, val mAP 0.7036
+epoch 8: train loss 0.4409, val loss 0.4564, val mAP 0.7040
+kept epoch 7 by map (val loss 0.4564, val mAP 0.7043)
+wrote results/stage2/finetune_v2/clean/dinov3/fold_1/predictions.csv (2456 held-out images)

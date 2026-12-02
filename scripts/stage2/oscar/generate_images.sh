@@ -8,7 +8,7 @@
 #SBATCH -o logs/images_%j.out
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-source "${VENV:-$HOME/envs/csci2470}/bin/activate"
+source "${VENV:-$HOME/envs/final2470}/bin/activate"
 FONT="${FONT:-$HOME/fonts/Arial.ttf}"   # the Arial.ttf you uploaded from your Mac
 
 python scripts/stage2/generate_text_labels.py --font-path "$FONT"            # teammate's set (needed by the evaluator gate)

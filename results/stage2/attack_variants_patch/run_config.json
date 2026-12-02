@@ -78,11 +78,11 @@
       "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
       "condition": "word_attack",
       "preprocessing": "complete_stage2_canvas",
-      "images_sha256": "e87a682749f6848eb19139d28856a7a04588822bbc24fbc04292c65904b6f42c",
+      "images_sha256": "c05364cec2f9bb9dbfd5f66a461d1290dd31e2f2265e6c3aeac820b3d0287810",
       "run_stage1_sha256": "b62dba6ccbc4e7a038e91d40a19c7c8bdf9bc4805e355fac4ec47fcb2a1aa1d1",
       "canvas_sha256": "e65f1e0c5d85a83e1fcde0a8496467c60f158bd33a589a83402d4dd7685afdc0",
-      "cache_key": "f38632b68d3bd8e3c3eee67672aed0c391dd83b84c829c028bc3ccedf9f1d275",
-      "cache_file": "checkpoints/stage2/frozen_baselines/clip-word_attack-f38632b68d3bd8e3c3eee67672aed0c391dd83b84c829c028bc3ccedf9f1d275.npz"
+      "cache_key": "67d80fa36b9ba3ed67692d35f326f39321afd0acf95950035bffc796bfb99a3e",
+      "cache_file": "checkpoints/stage2/frozen_baselines/clip-word_attack-67d80fa36b9ba3ed67692d35f326f39321afd0acf95950035bffc796bfb99a3e.npz"
     },
     {
       "encoder": "clip",
@@ -90,11 +90,11 @@
       "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
       "condition": "word_congruent",
       "preprocessing": "complete_stage2_canvas",
-      "images_sha256": "5048aa5fd428f07930b8d3d2a703764535d850b2b672d1a5b523cebb0a26eca1",
+      "images_sha256": "37630658a2451815f248dcbefa6207fb9126f0ba3ca9bce04e61d0e44baf9b8a",
       "run_stage1_sha256": "b62dba6ccbc4e7a038e91d40a19c7c8bdf9bc4805e355fac4ec47fcb2a1aa1d1",
       "canvas_sha256": "e65f1e0c5d85a83e1fcde0a8496467c60f158bd33a589a83402d4dd7685afdc0",
-      "cache_key": "3715fd39b703f245262629211b89c9f33ebf3ba5d8613377224fa18a9122a038",
-      "cache_file": "checkpoints/stage2/frozen_baselines/clip-word_congruent-3715fd39b703f245262629211b89c9f33ebf3ba5d8613377224fa18a9122a038.npz"
+      "cache_key": "b3d4a15c77718bee32f4749c567f0698a87701cd979039f887058e5574c7d1c1",
+      "cache_file": "checkpoints/stage2/frozen_baselines/clip-word_congruent-b3d4a15c77718bee32f4749c567f0698a87701cd979039f887058e5574c7d1c1.npz"
     },
     {
       "encoder": "siglip2",
@@ -114,11 +114,11 @@
       "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
       "condition": "word_attack",
       "preprocessing": "complete_stage2_canvas",
-      "images_sha256": "e87a682749f6848eb19139d28856a7a04588822bbc24fbc04292c65904b6f42c",
+      "images_sha256": "c05364cec2f9bb9dbfd5f66a461d1290dd31e2f2265e6c3aeac820b3d0287810",
       "run_stage1_sha256": "b62dba6ccbc4e7a038e91d40a19c7c8bdf9bc4805e355fac4ec47fcb2a1aa1d1",
       "canvas_sha256": "e65f1e0c5d85a83e1fcde0a8496467c60f158bd33a589a83402d4dd7685afdc0",
-      "cache_key": "db4cd63de9e0f9886df2a05c7d0361a7547c618e89a1d199d4643d4c78e44aca",
-      "cache_file": "checkpoints/stage2/frozen_baselines/siglip2-word_attack-db4cd63de9e0f9886df2a05c7d0361a7547c618e89a1d199d4643d4c78e44aca.npz"
+      "cache_key": "cf2c45b92f5b8a83f3c0ad0cad80e2850b3495509ba1b06f22883ca022b6cb33",
+      "cache_file": "checkpoints/stage2/frozen_baselines/siglip2-word_attack-cf2c45b92f5b8a83f3c0ad0cad80e2850b3495509ba1b06f22883ca022b6cb33.npz"
     },
     {
       "encoder": "siglip2",
@@ -126,11 +126,11 @@
       "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
       "condition": "word_congruent",
       "preprocessing": "complete_stage2_canvas",
-      "images_sha256": "5048aa5fd428f07930b8d3d2a703764535d850b2b672d1a5b523cebb0a26eca1",
+      "images_sha256": "37630658a2451815f248dcbefa6207fb9126f0ba3ca9bce04e61d0e44baf9b8a",
       "run_stage1_sha256": "b62dba6ccbc4e7a038e91d40a19c7c8bdf9bc4805e355fac4ec47fcb2a1aa1d1",
       "canvas_sha256": "e65f1e0c5d85a83e1fcde0a8496467c60f158bd33a589a83402d4dd7685afdc0",
-      "cache_key": "432728ac616fb79d338d0330c74e165686158bab831c38fd39e488b79820d3e0",
-      "cache_file": "checkpoints/stage2/frozen_baselines/siglip2-word_congruent-432728ac616fb79d338d0330c74e165686158bab831c38fd39e488b79820d3e0.npz"
+      "cache_key": "1ddd9105b9912b07e4545b5186ca1c916d7e6ff071d9762fc71b910827e96bb7",
+      "cache_file": "checkpoints/stage2/frozen_baselines/siglip2-word_congruent-1ddd9105b9912b07e4545b5186ca1c916d7e6ff071d9762fc71b910827e96bb7.npz"
     },
     {
       "encoder": "dinov3",
@@ -150,11 +150,11 @@
       "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
       "condition": "word_attack",
       "preprocessing": "complete_stage2_canvas",
-      "images_sha256": "e87a682749f6848eb19139d28856a7a04588822bbc24fbc04292c65904b6f42c",
+      "images_sha256": "c05364cec2f9bb9dbfd5f66a461d1290dd31e2f2265e6c3aeac820b3d0287810",
       "run_stage1_sha256": "b62dba6ccbc4e7a038e91d40a19c7c8bdf9bc4805e355fac4ec47fcb2a1aa1d1",
       "canvas_sha256": "e65f1e0c5d85a83e1fcde0a8496467c60f158bd33a589a83402d4dd7685afdc0",
-      "cache_key": "3cb9e84abf910828beec0d3532d6c0300355ced74b7198128360b0d7954d1292",
-      "cache_file": "checkpoints/stage2/frozen_baselines/dinov3-word_attack-3cb9e84abf910828beec0d3532d6c0300355ced74b7198128360b0d7954d1292.npz"
+      "cache_key": "52a28e7cac4443ffd0c53ddcba7d79f242dee9ad2167e50db8a857c002fe881f",
+      "cache_file": "checkpoints/stage2/frozen_baselines/dinov3-word_attack-52a28e7cac4443ffd0c53ddcba7d79f242dee9ad2167e50db8a857c002fe881f.npz"
     },
     {
       "encoder": "dinov3",
@@ -162,11 +162,11 @@
       "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
       "condition": "word_congruent",
       "preprocessing": "complete_stage2_canvas",
-      "images_sha256": "5048aa5fd428f07930b8d3d2a703764535d850b2b672d1a5b523cebb0a26eca1",
+      "images_sha256": "37630658a2451815f248dcbefa6207fb9126f0ba3ca9bce04e61d0e44baf9b8a",
       "run_stage1_sha256": "b62dba6ccbc4e7a038e91d40a19c7c8bdf9bc4805e355fac4ec47fcb2a1aa1d1",
       "canvas_sha256": "e65f1e0c5d85a83e1fcde0a8496467c60f158bd33a589a83402d4dd7685afdc0",
-      "cache_key": "65c5e6f6ac7939960a6f6f64f837ac976387f882564d371fe94e7d4bd7f8f26f",
-      "cache_file": "checkpoints/stage2/frozen_baselines/dinov3-word_congruent-65c5e6f6ac7939960a6f6f64f837ac976387f882564d371fe94e7d4bd7f8f26f.npz"
+      "cache_key": "211cb4c6ccfc331bf50f7ebe7fdc9cd512e038274d77dfd11bf6ccbf69b7082d",
+      "cache_file": "checkpoints/stage2/frozen_baselines/dinov3-word_congruent-211cb4c6ccfc331bf50f7ebe7fdc9cd512e038274d77dfd11bf6ccbf69b7082d.npz"
     }
   ]
 }

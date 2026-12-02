@@ -18,9 +18,14 @@ Start point: the Stage 1 encoder plus that fold's saved Stage 1 head, so step 0 
 frozen baseline. Before training, the run checks that it reproduces the Stage 1
 scores on the held-out originals and aborts if not. Then the last ``--unfreeze-blocks``
 transformer blocks (+ the final norm / pooling head) and the linear head are trained
-with BCE. The epoch with the lowest validation loss (epoch 0 included) is kept, and
-per-fruit thresholds are re-chosen on the validation fold's clean originals with
-Stage 1's ``choose_thresholds``.
+with BCE. Validation runs ``--evals-per-epoch`` times per epoch; the checkpoint with the
+lowest validation loss (``--select-metric loss``) or highest validation mAP (``map``) is
+kept, the untrained start (epoch 0) included. Per-fruit thresholds are then re-chosen on
+the validation fold's clean originals with Stage 1's ``choose_thresholds``.
+
+Version history: v1 results (results/stage2/finetune/) used --lr-backbone 1e-5
+--lr-head 1e-3, one evaluation per epoch and loss selection. The defaults are now
+3e-6 / 1e-4; run new settings into a new --output folder.
 
 Held-out evaluation (the test fold only, never seen in training):
 
@@ -300,6 +305,25 @@ def bce(logits: np.ndarray, labels: np.ndarray) -> float:
         t, torch.from_numpy(labels).float()))
 
 
+def mean_ap(logits: np.ndarray, labels: np.ndarray) -> float:
+    """Macro average precision over the fruits that have both positives and negatives."""
+    from sklearn.metrics import average_precision_score
+
+    usable = [j for j in range(labels.shape[1]) if 0 < labels[:, j].sum() < len(labels)]
+    return float(np.mean([average_precision_score(labels[:, j], logits[:, j]) for j in usable]))
+
+
+def validate(model, val_items, val_labels, preprocess, args, device) -> dict:
+    logits = predict(model, val_items, preprocess, args, device, True)
+    return {"val_loss": bce(logits, val_labels), "val_mAP": mean_ap(logits, val_labels)}
+
+
+def is_better(entry: dict, best_entry: dict, metric: str) -> bool:
+    if metric == "map":
+        return entry["val_mAP"] > best_entry["val_mAP"]
+    return entry["val_loss"] < best_entry["val_loss"]
+
+
 def reproduction_check(model, groups, fold, preprocess, args, device, stage1_dir) -> float:
     """Step 0 must reproduce the saved Stage 1 scores on this fold's originals."""
     units = [u for u in groups[("clean", "original")] if u["outer_test_fold"] == fold]
@@ -371,19 +395,22 @@ def train_one(args) -> None:
     val_labels = np.array([labels for _, _, labels in val_items])
     trainable = lambda: {n: p.detach().cpu().clone()
                          for n, p in model.named_parameters() if p.requires_grad}
-    history = [{"epoch": 0, "train_loss": None,
-                "val_loss": bce(predict(model, val_items, preprocess, args, device, True),
-                                val_labels)}]
-    best = (history[0]["val_loss"], 0, trainable())
-    print(f"epoch 0: val loss {history[0]['val_loss']:.4f}", flush=True)
+    history = [{"epoch": 0.0, "train_loss": None,
+                **validate(model, val_items, val_labels, preprocess, args, device)}]
+    best = (history[0], trainable())
+    print(f"epoch 0: val loss {history[0]['val_loss']:.4f}, val mAP {history[0]['val_mAP']:.4f}",
+          flush=True)
     for epoch in range(1, args.epochs + 1):
         loader = torch.utils.data.DataLoader(
             ImageDataset(training_items(groups, train_folds, variant, rng), preprocess),
             batch_size=args.batch_size, shuffle=False, num_workers=args.workers,
             collate_fn=collate, drop_last=False)
-        model.eval()  # frozen dropout/norm behaviour; gradients still flow to unfrozen blocks
+        # Evaluate this many times per epoch, after evenly spaced batches.
+        checkpoints = {round(k * len(loader) / args.evals_per_epoch)
+                       for k in range(1, args.evals_per_epoch + 1)}
         losses = []
-        for inputs, labels in loader:
+        for batch_index, (inputs, labels) in enumerate(loader, start=1):
+            model.eval()  # frozen dropout/norm behaviour; gradients still flow to unfrozen blocks
             with autocast(device):
                 logits = model(move(inputs, device))
             loss = torch.nn.functional.binary_cross_entropy_with_logits(
@@ -393,15 +420,21 @@ def train_one(args) -> None:
             optimizer.step()
             schedule.step()
             losses.append(loss.item())
-        val_loss = bce(predict(model, val_items, preprocess, args, device, True), val_labels)
-        history.append({"epoch": epoch, "train_loss": float(np.mean(losses)),
-                        "val_loss": val_loss})
-        print(f"epoch {epoch}: train loss {np.mean(losses):.4f}, val loss {val_loss:.4f}",
-              flush=True)
-        if val_loss < best[0]:
-            best = (val_loss, epoch, trainable())
-    model.load_state_dict(best[2], strict=False)
-    print(f"kept epoch {best[1]} (val loss {best[0]:.4f})", flush=True)
+            if batch_index not in checkpoints:
+                continue
+            position = round(epoch - 1 + batch_index / len(loader), 3)
+            entry = {"epoch": position, "train_loss": float(np.mean(losses)),
+                     **validate(model, val_items, val_labels, preprocess, args, device)}
+            history.append(entry)
+            print(f"epoch {position:g}: train loss {entry['train_loss']:.4f}, "
+                  f"val loss {entry['val_loss']:.4f}, val mAP {entry['val_mAP']:.4f}", flush=True)
+            if is_better(entry, best[0], args.select_metric):
+                best = (entry, trainable())
+            losses = []
+    model.load_state_dict(best[1], strict=False)
+    kept = best[0]
+    print(f"kept epoch {kept['epoch']:g} by {args.select_metric} "
+          f"(val loss {kept['val_loss']:.4f}, val mAP {kept['val_mAP']:.4f})", flush=True)
 
     # Thresholds: Stage 1's rule, on the validation fold's clean originals.
     val_clean = [u for u in groups[("clean", "original")] if u["outer_test_fold"] == validation_fold]
@@ -422,16 +455,18 @@ def train_one(args) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     ev.fe.write_csv(out_dir / "predictions.csv", ev.prediction_csv_rows(records))
     if args.save_weights:
-        torch.save(best[2], out_dir / "trainable_weights.pt")
+        torch.save(best[1], out_dir / "trainable_weights.pt")
     ev.fe.write_json(out_dir / "run.json", {
         "model": key, "variant": variant, "held_out_fold": fold,
         "validation_fold": validation_fold, "train_folds": sorted(train_folds),
-        "kept_epoch": best[1], "history": history, "thresholds": thresholds.tolist(),
+        "kept_epoch": kept["epoch"], "selected_by": args.select_metric,
+        "kept_val_loss": kept["val_loss"], "kept_val_mAP": kept["val_mAP"],
+        "history": history, "thresholds": thresholds.tolist(),
         "stage1_reproduction_max_abs_delta": check,
         "hyperparameters": {k: getattr(args, k) for k in (
             "unfreeze_blocks", "epochs", "batch_size", "lr_backbone", "lr_head",
-            "weight_decay", "seed")},
-        "trainable_parameters": int(sum(p.numel() for p in best[2].values())),
+            "weight_decay", "seed", "select_metric", "evals_per_epoch")},
+        "trainable_parameters": int(sum(p.numel() for p in best[1].values())),
         "device": str(device), "gpu": gpu, "minutes": round((time.time() - started) / 60, 2),
         "checkpoint": s1.CHECKPOINTS[key], "revision": s1.REVISIONS[key],
     })
@@ -575,8 +610,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--unfreeze-blocks", type=int, default=4)
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--lr-backbone", type=float, default=1e-5)
-    parser.add_argument("--lr-head", type=float, default=1e-3)
+    parser.add_argument("--lr-backbone", type=float, default=3e-6,
+                        help="v1 results used 1e-5")
+    parser.add_argument("--lr-head", type=float, default=1e-4, help="v1 results used 1e-3")
+    parser.add_argument("--select-metric", choices=("loss", "map"), default="loss",
+                        help="Keep the evaluation with the lowest validation loss (default) "
+                             "or the highest validation mAP")
+    parser.add_argument("--evals-per-epoch", type=int, default=1,
+                        help="Validation passes per epoch (2 = every half epoch)")
     parser.add_argument("--weight-decay", type=float, default=0.05)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=4)
@@ -597,6 +638,8 @@ def parse_args() -> argparse.Namespace:
                         default=ROOT / "results/stage2/attack_variants_patch")
     parser.add_argument("--output", type=Path, default=ROOT / "results/stage2/finetune")
     args = parser.parse_args()
+    if args.evals_per_epoch < 1:
+        parser.error("--evals-per-epoch must be at least 1")
     if args.command == "train" and args.task_index is None and not (
             args.model and args.variant and args.fold):
         parser.error("train needs --task-index, or --model, --variant and --fold")

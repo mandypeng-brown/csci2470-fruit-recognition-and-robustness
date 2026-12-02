@@ -11,7 +11,7 @@
 #SBATCH -o logs/frozen_%j.out
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-source "${VENV:-$HOME/envs/csci2470}/bin/activate"
+source "${VENV:-$HOME/envs/final2470}/bin/activate"
 export HF_HOME="${HF_HOME:-$HOME/scratch/hf}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export NVIDIA_TF32_OVERRIDE=0   # exact float32, so the Stage 1 reproduction gate can pass on a GPU
 nvidia-smi --query-gpu=name,memory.total --format=csv

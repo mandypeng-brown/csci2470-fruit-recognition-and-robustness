@@ -1,0 +1,15 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9876977
+##  Job Name : stage2-images
+##  Nodelist : node1819
+##      CPUs : 1
+##  Mem/Node : 16384 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Tue Dec  1 15:54:24 EST 2026
+###############################################################################
+Traceback (most recent call last):
+  File "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/scripts/stage2/generate_text_labels.py", line 787, in <module>
+    main()
+  File "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/scripts/stage2/generate_text_labels.py", line 552, in main
+    raise FileNotFoundError(f"Missing source images: {missing_sources[:5]}")
+FileNotFoundError: Missing source images: ['test:1', 'test:2', 'test:3', 'test:13', 'test:15']

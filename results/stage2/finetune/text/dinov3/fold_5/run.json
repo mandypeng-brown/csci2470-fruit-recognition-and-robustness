@@ -1,0 +1,96 @@
+{
+  "model": "dinov3",
+  "variant": "text",
+  "held_out_fold": 5,
+  "validation_fold": 1,
+  "train_folds": [
+    2,
+    3,
+    4
+  ],
+  "kept_epoch": 8.0,
+  "selected_by": "loss",
+  "kept_val_loss": 0.46081456542015076,
+  "kept_val_mAP": 0.6654057779564055,
+  "history": [
+    {
+      "epoch": 0.0,
+      "train_loss": null,
+      "val_loss": 0.47819215059280396,
+      "val_mAP": 0.6550603996446747
+    },
+    {
+      "epoch": 1.0,
+      "train_loss": 0.47416984404508883,
+      "val_loss": 0.4723082184791565,
+      "val_mAP": 0.6576447540702259
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.46562727024922,
+      "val_loss": 0.4683844745159149,
+      "val_mAP": 0.6594145763035302
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.4585964914697867,
+      "val_loss": 0.46496284008026123,
+      "val_mAP": 0.6627456085248874
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.45219063128416354,
+      "val_loss": 0.4628203809261322,
+      "val_mAP": 0.663967608077184
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.4483173587001287,
+      "val_loss": 0.46189790964126587,
+      "val_mAP": 0.6644860316479851
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.44590329493467623,
+      "val_loss": 0.46108514070510864,
+      "val_mAP": 0.6650349401454233
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.4442125375454242,
+      "val_loss": 0.46087387204170227,
+      "val_mAP": 0.6652509972449417
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.4442104250192642,
+      "val_loss": 0.46081456542015076,
+      "val_mAP": 0.6654057779564055
+    }
+  ],
+  "thresholds": [
+    -0.42840927839279175,
+    -0.6780315637588501,
+    -0.9414176344871521,
+    0.21919846534729004,
+    -0.47616344690322876
+  ],
+  "stage1_reproduction_max_abs_delta": 5.439584960931221e-05,
+  "hyperparameters": {
+    "unfreeze_blocks": 4,
+    "epochs": 8,
+    "batch_size": 32,
+    "lr_backbone": 3e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.05,
+    "seed": 42,
+    "select_metric": "loss",
+    "evals_per_epoch": 1
+  },
+  "trainable_parameters": 7099013,
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A5000",
+  "minutes": 1.55,
+  "checkpoint": "timm/vit_small_patch16_dinov3.lvd1689m",
+  "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0"
+}

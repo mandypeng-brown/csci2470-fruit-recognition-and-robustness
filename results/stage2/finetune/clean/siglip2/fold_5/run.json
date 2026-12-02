@@ -1,0 +1,96 @@
+{
+  "model": "siglip2",
+  "variant": "clean",
+  "held_out_fold": 5,
+  "validation_fold": 1,
+  "train_folds": [
+    2,
+    3,
+    4
+  ],
+  "kept_epoch": 4.0,
+  "selected_by": "loss",
+  "kept_val_loss": 0.35816484689712524,
+  "kept_val_mAP": 0.7744680796881256,
+  "history": [
+    {
+      "epoch": 0.0,
+      "train_loss": null,
+      "val_loss": 0.3935719132423401,
+      "val_mAP": 0.7708423426389522
+    },
+    {
+      "epoch": 1.0,
+      "train_loss": 0.38379885027041805,
+      "val_loss": 0.37220340967178345,
+      "val_mAP": 0.7767317615527232
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.31804823073057026,
+      "val_loss": 0.36255452036857605,
+      "val_mAP": 0.7783484087414069
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.2614862145139621,
+      "val_loss": 0.3610817790031433,
+      "val_mAP": 0.7751036891920513
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.21839030746083993,
+      "val_loss": 0.35816484689712524,
+      "val_mAP": 0.7744680796881256
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.1878380669424167,
+      "val_loss": 0.36129310727119446,
+      "val_mAP": 0.7698192373512415
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.16985420023019498,
+      "val_loss": 0.36017554998397827,
+      "val_mAP": 0.7683253001044583
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.1614158537525397,
+      "val_loss": 0.361742228269577,
+      "val_mAP": 0.767966339574672
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.15844805782231,
+      "val_loss": 0.36157551407814026,
+      "val_mAP": 0.76859740321697
+    }
+  ],
+  "thresholds": [
+    -0.20235981047153473,
+    -0.2856897711753845,
+    -0.6114413142204285,
+    0.31894969940185547,
+    0.12000873684883118
+  ],
+  "stage1_reproduction_max_abs_delta": 2.333023071310336e-05,
+  "hyperparameters": {
+    "unfreeze_blocks": 4,
+    "epochs": 8,
+    "batch_size": 32,
+    "lr_backbone": 3e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.05,
+    "seed": 42,
+    "select_metric": "loss",
+    "evals_per_epoch": 1
+  },
+  "trainable_parameters": 35443973,
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A5000",
+  "minutes": 1.37,
+  "checkpoint": "google/siglip2-base-patch16-224",
+  "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+}

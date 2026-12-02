@@ -18,7 +18,7 @@
     0,
     0
   ],
-  "font_path": "/System/Library/Fonts/Supplemental/Arial.ttf",
+  "font_path": "/oscar/home/rdeng5/fonts/Arial.ttf",
   "font_size_px": 26,
   "sentence_template": "This artwork contains {fruit_list}.",
   "empty_correct_caption": "This artwork contains no target fruits.",
