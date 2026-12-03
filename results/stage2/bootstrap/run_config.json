@@ -1,0 +1,16 @@
+{
+  "replicates": 2000,
+  "confidence": 0.95,
+  "seed": 20261202,
+  "resampling_unit": "group_id",
+  "groups": 682,
+  "artworks": 691,
+  "interval": "percentile",
+  "paired_differences": true,
+  "runs": [
+    "v1=results/stage2/finetune",
+    "v2=results/stage2/finetune_v2",
+    "v3=results/stage2/finetune_v3"
+  ],
+  "clean_metrics": "pooled over folds (point estimates can differ slightly from the per-fold means reported by finetune_text_robustness summarize)"
+}

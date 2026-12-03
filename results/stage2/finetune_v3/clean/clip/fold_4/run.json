@@ -1,0 +1,168 @@
+{
+  "model": "clip",
+  "variant": "clean",
+  "held_out_fold": 4,
+  "validation_fold": 5,
+  "train_folds": [
+    1,
+    2,
+    3
+  ],
+  "kept_epoch": 1.5,
+  "selected_by": "map",
+  "kept_val_loss": 0.512362003326416,
+  "kept_val_mAP": 0.6591785523498965,
+  "history": [
+    {
+      "epoch": 0.0,
+      "train_loss": null,
+      "val_loss": 0.5149903297424316,
+      "val_mAP": 0.6472525381473336
+    },
+    {
+      "epoch": 0.5,
+      "train_loss": 0.4797319918870926,
+      "train_consistency": null,
+      "val_loss": 0.5137127637863159,
+      "val_mAP": 0.6512749834288375
+    },
+    {
+      "epoch": 1.0,
+      "train_loss": 0.4301041593918434,
+      "train_consistency": null,
+      "val_loss": 0.5108631253242493,
+      "val_mAP": 0.6562820619861116
+    },
+    {
+      "epoch": 1.5,
+      "train_loss": 0.4033102347300603,
+      "train_consistency": null,
+      "val_loss": 0.512362003326416,
+      "val_mAP": 0.6591785523498965
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.3851728851978595,
+      "train_consistency": null,
+      "val_loss": 0.5152468681335449,
+      "val_mAP": 0.6570995962649399
+    },
+    {
+      "epoch": 2.5,
+      "train_loss": 0.3462298225898009,
+      "train_consistency": null,
+      "val_loss": 0.51833176612854,
+      "val_mAP": 0.6529262587766349
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.32490871732051557,
+      "train_consistency": null,
+      "val_loss": 0.5205860733985901,
+      "val_mAP": 0.6560771157702323
+    },
+    {
+      "epoch": 3.5,
+      "train_loss": 0.28874422151308793,
+      "train_consistency": null,
+      "val_loss": 0.5216104388237,
+      "val_mAP": 0.6550472248486832
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.28146577741091067,
+      "train_consistency": null,
+      "val_loss": 0.5273375511169434,
+      "val_mAP": 0.6511929408136187
+    },
+    {
+      "epoch": 4.5,
+      "train_loss": 0.25938654576356596,
+      "train_consistency": null,
+      "val_loss": 0.5320931077003479,
+      "val_mAP": 0.6503546374404126
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.2427395931803263,
+      "train_consistency": null,
+      "val_loss": 0.5291280746459961,
+      "val_mAP": 0.6474346963937816
+    },
+    {
+      "epoch": 5.5,
+      "train_loss": 0.23392989142582968,
+      "train_consistency": null,
+      "val_loss": 0.5320250391960144,
+      "val_mAP": 0.6476003345270659
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.22722892864392355,
+      "train_consistency": null,
+      "val_loss": 0.5351381897926331,
+      "val_mAP": 0.6460392589740868
+    },
+    {
+      "epoch": 6.5,
+      "train_loss": 0.22169744739165673,
+      "train_consistency": null,
+      "val_loss": 0.5344506502151489,
+      "val_mAP": 0.6457152838014258
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.21822672337293625,
+      "train_consistency": null,
+      "val_loss": 0.5353043079376221,
+      "val_mAP": 0.6453738154932793
+    },
+    {
+      "epoch": 7.5,
+      "train_loss": 0.2185412049293518,
+      "train_consistency": null,
+      "val_loss": 0.5356762409210205,
+      "val_mAP": 0.6451452764144825
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.2146725247685726,
+      "train_consistency": null,
+      "val_loss": 0.5358628630638123,
+      "val_mAP": 0.6453841350667446
+    }
+  ],
+  "thresholds": [
+    -1.6120187044143677,
+    -0.700330376625061,
+    -0.4506368041038513,
+    -0.9284080862998962,
+    0.16638629138469696
+  ],
+  "stage1_reproduction_max_abs_delta": 9.706558227406958e-06,
+  "hyperparameters": {
+    "unfreeze_blocks": 4,
+    "epochs": 8,
+    "batch_size": 32,
+    "lr_backbone": 3e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.05,
+    "seed": 42,
+    "select_metric": "map",
+    "evals_per_epoch": 2,
+    "consistency_weight": 1.0,
+    "augment_text": true,
+    "distractor_prob": 0.25,
+    "aug_font_min": 0.04,
+    "aug_font_max": 0.08
+  },
+  "consistency_active": false,
+  "augmentation_active": false,
+  "augmentation_fonts": [],
+  "trainable_parameters": 28356869,
+  "device": "cuda",
+  "gpu": "NVIDIA L40S",
+  "minutes": 1.22,
+  "checkpoint": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+}

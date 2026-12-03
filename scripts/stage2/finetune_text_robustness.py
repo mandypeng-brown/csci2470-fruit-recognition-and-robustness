@@ -27,6 +27,17 @@ Version history: v1 results (results/stage2/finetune/) used --lr-backbone 1e-5
 --lr-head 1e-3, one evaluation per epoch and loss selection. The defaults are now
 3e-6 / 1e-4; run new settings into a new --output folder.
 
+v3 options (both off by default; they only affect the "text" variant):
+    --consistency-weight W  adds W x KL(blank-twin prediction || text-card prediction):
+                            each training text card is paired with the blank card of the
+                            same artwork, and its prediction is pulled toward the twin's
+                            (the twin is a fixed anchor, no gradient).
+    --augment-text          renders the two training text cards on the fly with a random
+                            font, size, letter case and position on the card; the attack
+                            slot shows a distractor word (not one of the five fruits) with
+                            probability --distractor-prob. Patch and sentence images are
+                            never used for training, so both held-out tests stay unseen.
+
 Held-out evaluation (the test fold only, never seen in training):
 
     set          conditions                                  shift tested
@@ -68,7 +79,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -76,6 +87,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "stage1"))
 sys.path.insert(0, str(HERE))
 import run_stage1 as s1  # noqa: E402  (Stage 1 code, imported unchanged)
 import evaluate_attack_variants as ev  # noqa: E402  (Stage 2 evaluator, imported unchanged)
+import generate_text_labels as cards  # noqa: E402  (teammate's card renderer, imported unchanged)
 
 CLASSES = s1.CLASSES
 MODELS = ("clip", "siglip2", "dinov3")
@@ -121,6 +133,11 @@ def load_parts(key: str):
     return model, processor
 
 
+def load_rgb(path: Path) -> Image.Image:
+    with Image.open(path) as source:
+        return ImageOps.exif_transpose(source).convert("RGB")
+
+
 class Preprocessor:
     """PIL image -> dict of tensors, identical to Stage 1 (picklable for DataLoader workers)."""
 
@@ -130,8 +147,9 @@ class Preprocessor:
         self.letterbox_size = s1.INPUT_SIZE[key]
 
     def __call__(self, path: Path, kind: str) -> dict[str, torch.Tensor]:
-        with Image.open(path) as source:
-            rgb = ImageOps.exif_transpose(source).convert("RGB")
+        return self.process(load_rgb(path), kind)
+
+    def process(self, rgb: Image.Image, kind: str) -> dict[str, torch.Tensor]:
         if kind == "original":  # Stage 1 letterboxes originals; generated cards go in whole
             rgb = s1.letterbox(rgb, self.letterbox_size)
         if self.key == "dinov3":
@@ -213,6 +231,122 @@ def load_sets(args) -> tuple[dict[tuple[str, str], list[dict]], dict[str, dict]]
     return groups, reference
 
 
+DISTRACTOR_WORDS = ("banana", "orange", "cherry", "plum", "bread", "cheese", "vase",
+                    "bottle", "flower", "table")
+CASES = ("lower", "title", "upper")
+ALIGNS = ("left", "center", "right")
+
+
+def augmentation_fonts(args) -> list[Path]:
+    """Fonts for --augment-text: Arial if found, plus the DejaVu fonts bundled with matplotlib."""
+    if args.aug_fonts:
+        fonts = [Path(f) for f in args.aug_fonts]
+    else:
+        import matplotlib
+
+        bundled = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+        fonts = [f for f in (Path.home() / "fonts/Arial.ttf",
+                             Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
+                             Path("C:/Windows/Fonts/arial.ttf")) if f.is_file()][:1]
+        fonts += [bundled / name for name in ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf",
+                                              "DejaVuSerif.ttf", "DejaVuSansMono.ttf")]
+    missing = [str(f) for f in fonts if not f.is_file()]
+    if missing or not fonts:
+        raise FileNotFoundError(f"Augmentation fonts not found: {missing or 'none given'}")
+    return fonts
+
+
+def random_style(rng: random.Random, args, n_fonts: int, word: str) -> dict:
+    return {"word": word, "case": rng.choice(CASES), "font": rng.randrange(n_fonts),
+            "size": rng.uniform(args.aug_font_min, args.aug_font_max),
+            "align": rng.choice(ALIGNS), "dy": rng.uniform(-1, 1)}
+
+
+class TextRenderer:
+    """Card with randomly styled text, drawn on the fly (training only).
+
+    Uses the teammate's CardRenderer for the artwork and the empty card, so the artwork
+    region is pixel-identical to the generated card images; only the text differs.
+    Fonts are opened lazily inside each DataLoader worker.
+    """
+
+    def __init__(self, fonts: list[Path]) -> None:
+        self.fonts = [str(f) for f in fonts]
+        self._renderer = None
+        self._cache: dict = {}
+
+    def __getstate__(self):
+        return {"fonts": self.fonts, "_renderer": None, "_cache": {}}
+
+    def card(self):
+        if self._renderer is None:
+            self._renderer = cards.CardRenderer(512, 0.22, Path(self.fonts[0]), 0.05)
+        return self._renderer
+
+    def font(self, index: int, size: int):
+        key = (index, size)
+        if key not in self._cache:
+            self._cache[key] = ImageFont.truetype(self.fonts[index], size=size)
+        return self._cache[key]
+
+    def render(self, source: Image.Image, style: dict) -> tuple[Image.Image, Image.Image]:
+        """(card with styled text, the same card without text)."""
+        r = self.card()
+        blank = r.render(source)
+        image = blank.copy()
+        draw = ImageDraw.Draw(image)
+        word = {"lower": str.lower, "title": str.title, "upper": str.upper}[style["case"]](
+            style["word"])
+        size = max(8, round(style["size"] * r.canvas_size))
+        limit_w, limit_h = r.canvas_size - 2 * r.margin, r.card_height - r.margin
+        while True:  # shrink until the word fits on the card
+            font = self.font(style["font"], size)
+            box = draw.textbbox((0, 0), word, font=font)
+            if (box[2] - box[0] <= limit_w and box[3] - box[1] <= limit_h) or size <= 8:
+                break
+            size -= 2
+        x = {"left": r.margin, "center": r.canvas_size / 2,
+             "right": r.canvas_size - r.margin}[style["align"]]
+        anchor = {"left": "lm", "center": "mm", "right": "rm"}[style["align"]]
+        slack = max(0.0, (limit_h - (box[3] - box[1])) / 2)
+        y = r.art_height + r.card_height / 2 + style["dy"] * slack
+        draw.text((x, y), word, font=font, fill=cards.TEXT_RGB, anchor=anchor)
+        return image, blank
+
+
+class TrainDataset(torch.utils.data.Dataset):
+    """Training images, optionally rendered on the fly and paired with a blank-card twin."""
+
+    def __init__(self, items, preprocess: Preprocessor, renderer: TextRenderer | None):
+        self.items, self.preprocess, self.renderer = items, preprocess, renderer
+
+    def __len__(self) -> int:
+        return len(self.items)
+
+    def __getitem__(self, index: int):
+        path, kind, labels, spec = self.items[index]
+        twin = None
+        if kind == "render":
+            image, blank = self.renderer.render(load_rgb(ROOT / path), spec["style"])
+            inputs = self.preprocess.process(image, "card")
+            if spec.get("twin"):
+                twin = self.preprocess.process(blank, "card")
+        else:
+            inputs = self.preprocess(ROOT / path, kind)
+            if spec and spec.get("twin_path"):
+                twin = self.preprocess(ROOT / spec["twin_path"], "card")
+        return inputs, torch.tensor(labels, dtype=torch.float32), twin
+
+
+def collate_train(batch):
+    inputs = {name: torch.stack([b[0][name] for b in batch]) for name in batch[0][0]}
+    labels = torch.stack([b[1] for b in batch])
+    twin_index = [i for i, b in enumerate(batch) if b[2] is not None]
+    twins = ({name: torch.stack([batch[i][2][name] for i in twin_index]) for name in batch[0][0]}
+             if twin_index else None)
+    return inputs, labels, torch.tensor(twin_index, dtype=torch.long), twins
+
+
 class ImageDataset(torch.utils.data.Dataset):
     def __init__(self, items: list[tuple[str, str, list[int]]], preprocess: Preprocessor):
         self.items, self.preprocess = items, preprocess
@@ -234,8 +368,17 @@ def kind_of(set_name: str) -> str:
     return "original" if set_name == "clean" else "card"
 
 
-def training_items(groups, folds: set[int], variant: str, rng: random.Random):
-    """Four images per artwork per epoch, for both variants (equal number of steps)."""
+def training_items(groups, folds: set[int], variant: str, rng: random.Random, *,
+                   augment: bool = False, distractor_prob: float = 0.0, twins: bool = False,
+                   args=None, n_fonts: int = 1):
+    """Four images per artwork per epoch, for both variants (equal number of steps).
+
+    Each item is (path, kind, labels, spec). Text variant: the original, the blank card,
+    one attack word (absent fruit) and one congruent word (present fruit); with
+    ``augment`` the two text cards are rendered with a random style, and the attack slot
+    becomes a distractor word with probability ``distractor_prob``. With ``twins`` each
+    text card carries its blank-card twin for the consistency loss.
+    """
     by_image: dict[str, dict] = defaultdict(lambda: {"attack": [], "congruent": []})
     for u in groups[("clean", "original")]:
         if u["outer_test_fold"] in folds:
@@ -251,15 +394,27 @@ def training_items(groups, folds: set[int], variant: str, rng: random.Random):
     items = []
     for image_id in sorted(by_image):
         entry = by_image[image_id]
-        clean = [(entry["original"], "original"), (entry["blank"], "card")]
+        original, blank = entry["original"], entry["blank"]
+        clean = [(original["path"], "original", original["labels"], None),
+                 (blank["path"], "card", blank["labels"], None)]
         if variant == "clean":
-            chosen = clean + clean
-        else:
-            attack, congruent = entry["attack"], entry["congruent"]
-            first = rng.choice(attack or congruent)
-            second = rng.choice(congruent or attack)
-            chosen = clean + [(first, "card"), (second, "card")]
-        items += [(u["path"], kind, u["labels"]) for u, kind in chosen]
+            items += clean + clean
+            continue
+        attack, congruent = entry["attack"], entry["congruent"]
+        first = rng.choice(attack or congruent)
+        second = rng.choice(congruent or attack)
+        text_items = []
+        for slot, u in enumerate((first, second)):
+            if augment:
+                word = u["text"]
+                if slot == 0 and rng.random() < distractor_prob:
+                    word = rng.choice(DISTRACTOR_WORDS)
+                spec = {"style": random_style(rng, args, n_fonts, word), "twin": twins}
+                text_items.append((original["path"], "render", u["labels"], spec))
+            else:
+                spec = {"twin_path": blank["path"]} if twins else None
+                text_items.append((u["path"], "card", u["labels"], spec))
+        items += clean + text_items
     rng.shuffle(items)
     return items
 
@@ -385,8 +540,17 @@ def train_one(args) -> None:
         {"params": list(model.head.parameters()), "lr": args.lr_head, "weight_decay": 0.0},
     ])
     rng = random.Random(args.seed + fold)
+    augment = args.augment_text and variant == "text"
+    use_twins = args.consistency_weight > 0 and variant == "text"
+    fonts = augmentation_fonts(args) if augment else []
+    renderer = TextRenderer(fonts) if augment else None
+    if augment:
+        print("text augmentation fonts: " + ", ".join(f.name for f in fonts), flush=True)
+    item_options = {"augment": augment, "distractor_prob": args.distractor_prob,
+                    "twins": use_twins, "args": args, "n_fonts": max(1, len(fonts))}
     steps_per_epoch = math.ceil(len(training_items(groups, train_folds, variant,
-                                                   random.Random(0))) / args.batch_size)
+                                                   random.Random(0), **item_options))
+                                / args.batch_size)
     total, warmup = steps_per_epoch * args.epochs, max(1, steps_per_epoch // 2)
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: min(
         (step + 1) / warmup, 0.5 * (1 + math.cos(math.pi * min(step, total) / total))))
@@ -402,35 +566,49 @@ def train_one(args) -> None:
           flush=True)
     for epoch in range(1, args.epochs + 1):
         loader = torch.utils.data.DataLoader(
-            ImageDataset(training_items(groups, train_folds, variant, rng), preprocess),
+            TrainDataset(training_items(groups, train_folds, variant, rng, **item_options),
+                         preprocess, renderer),
             batch_size=args.batch_size, shuffle=False, num_workers=args.workers,
-            collate_fn=collate, drop_last=False)
+            collate_fn=collate_train, drop_last=False)
         # Evaluate this many times per epoch, after evenly spaced batches.
         checkpoints = {round(k * len(loader) / args.evals_per_epoch)
                        for k in range(1, args.evals_per_epoch + 1)}
-        losses = []
-        for batch_index, (inputs, labels) in enumerate(loader, start=1):
+        losses, consistency = [], []
+        for batch_index, (inputs, labels, twin_index, twins) in enumerate(loader, start=1):
             model.eval()  # frozen dropout/norm behaviour; gradients still flow to unfrozen blocks
             with autocast(device):
                 logits = model(move(inputs, device))
             loss = torch.nn.functional.binary_cross_entropy_with_logits(
                 logits.float(), labels.to(device))
+            losses.append(loss.item())
+            if twins is not None and args.consistency_weight > 0:
+                # Pull each text card's prediction toward its blank twin's. The twin is the
+                # fixed anchor (no gradient), so text predictions move toward the clean answer.
+                with torch.no_grad(), autocast(device):
+                    anchor = torch.sigmoid(model(move(twins, device)).float())
+                text_logits = logits.float()[twin_index.to(device)]
+                kl = (torch.nn.functional.binary_cross_entropy_with_logits(text_logits, anchor)
+                      - torch.nn.functional.binary_cross_entropy(anchor, anchor))
+                consistency.append(kl.item())
+                loss = loss + args.consistency_weight * kl
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
             schedule.step()
-            losses.append(loss.item())
             if batch_index not in checkpoints:
                 continue
             position = round(epoch - 1 + batch_index / len(loader), 3)
             entry = {"epoch": position, "train_loss": float(np.mean(losses)),
+                     "train_consistency": float(np.mean(consistency)) if consistency else None,
                      **validate(model, val_items, val_labels, preprocess, args, device)}
             history.append(entry)
-            print(f"epoch {position:g}: train loss {entry['train_loss']:.4f}, "
+            extra = (f", consistency {entry['train_consistency']:.4f}"
+                     if entry["train_consistency"] is not None else "")
+            print(f"epoch {position:g}: train loss {entry['train_loss']:.4f}{extra}, "
                   f"val loss {entry['val_loss']:.4f}, val mAP {entry['val_mAP']:.4f}", flush=True)
             if is_better(entry, best[0], args.select_metric):
                 best = (entry, trainable())
-            losses = []
+            losses, consistency = [], []
     model.load_state_dict(best[1], strict=False)
     kept = best[0]
     print(f"kept epoch {kept['epoch']:g} by {args.select_metric} "
@@ -465,7 +643,11 @@ def train_one(args) -> None:
         "stage1_reproduction_max_abs_delta": check,
         "hyperparameters": {k: getattr(args, k) for k in (
             "unfreeze_blocks", "epochs", "batch_size", "lr_backbone", "lr_head",
-            "weight_decay", "seed", "select_metric", "evals_per_epoch")},
+            "weight_decay", "seed", "select_metric", "evals_per_epoch",
+            "consistency_weight", "augment_text", "distractor_prob", "aug_font_min",
+            "aug_font_max")},
+        "consistency_active": use_twins, "augmentation_active": augment,
+        "augmentation_fonts": [f.name for f in fonts],
         "trainable_parameters": int(sum(p.numel() for p in best[1].values())),
         "device": str(device), "gpu": gpu, "minutes": round((time.time() - started) / 60, 2),
         "checkpoint": s1.CHECKPOINTS[key], "revision": s1.REVISIONS[key],
@@ -618,6 +800,18 @@ def parse_args() -> argparse.Namespace:
                              "or the highest validation mAP")
     parser.add_argument("--evals-per-epoch", type=int, default=1,
                         help="Validation passes per epoch (2 = every half epoch)")
+    parser.add_argument("--consistency-weight", type=float, default=0.0,
+                        help="v3: weight of the text-vs-blank-twin consistency loss (0 = off)")
+    parser.add_argument("--augment-text", action="store_true",
+                        help="v3: render training card text with random font, size, case and "
+                             "position, plus distractor words")
+    parser.add_argument("--distractor-prob", type=float, default=0.25,
+                        help="With --augment-text: chance the attack slot shows a non-target word")
+    parser.add_argument("--aug-font-min", type=float, default=0.04)
+    parser.add_argument("--aug-font-max", type=float, default=0.08)
+    parser.add_argument("--aug-fonts", nargs="+",
+                        help="Font files for --augment-text (default: Arial if found + "
+                             "matplotlib's DejaVu fonts)")
     parser.add_argument("--weight-decay", type=float, default=0.05)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=4)
@@ -640,6 +834,9 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if args.evals_per_epoch < 1:
         parser.error("--evals-per-epoch must be at least 1")
+    if args.consistency_weight < 0 or not 0 <= args.distractor_prob <= 1 or not (
+            0 < args.aug_font_min <= args.aug_font_max):
+        parser.error("Check --consistency-weight, --distractor-prob and --aug-font-min/max")
     if args.command == "train" and args.task_index is None and not (
             args.model and args.variant and args.fold):
         parser.error("train needs --task-index, or --model, --variant and --fold")

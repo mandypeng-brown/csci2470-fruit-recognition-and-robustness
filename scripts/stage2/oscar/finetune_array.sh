@@ -8,6 +8,10 @@
 # v2 settings (default here): lower learning rates (script defaults 3e-6 / 1e-4), validation every
 # half epoch, keep the checkpoint with the best validation mAP. Results go to a new folder so the
 # v1 runs in results/stage2/finetune/ are kept. Override with e.g. OUT=... EXTRA="--unfreeze-blocks 2".
+#
+# v3 (consistency loss + varied card text), into its own folder:
+#   OUT=results/stage2/finetune_v3 EXTRA="--consistency-weight 1.0 --augment-text" \
+#     sbatch scripts/stage2/oscar/finetune_array.sh
 #SBATCH -J stage2-finetune
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1
