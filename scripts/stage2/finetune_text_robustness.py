@@ -27,6 +27,20 @@ Version history: v1 results (results/stage2/finetune/) used --lr-backbone 1e-5
 --lr-head 1e-3, one evaluation per epoch and loss selection. The defaults are now
 3e-6 / 1e-4; run new settings into a new --output folder.
 
+Tuning, seeds and WiSE-FT (v4):
+    tune      one grid point x model x outer fold (text variant, v3 settings); the grid is
+              consistency weight {1, 3, 10} x unfrozen blocks {2, 4}, for CLIP and SigLIP2.
+    select    for every model and outer fold, the grid point with the best validation mAP
+              on that fold's own validation fold (nested: the test fold is never used);
+              writes selection.json.
+    train --selection selection.json   final runs with the chosen settings; run with several
+              --seed values into separate --output folders to measure training variability.
+    --wise-alphas 0.25 0.5 0.75 1      WiSE-FT: blend Stage 1 and fine-tuned weights and keep
+              the ratio with the best validation metric (--wise-save-all also writes every
+              ratio as a run folder <output>_wise/alpha_X/ for the bootstrap script).
+    --split stage1   use Stage 1's own inner_train / inner_validation split of the four
+              non-test folds (from folds.csv) instead of "train on 3 folds, validate on 1".
+
 v3 options (both off by default; they only affect the "text" variant):
     --consistency-weight W  adds W x KL(blank-twin prediction || text-card prediction):
                             each training text card is paired with the blank card of the
@@ -70,6 +84,7 @@ Outputs (``results/stage2/finetune/``):
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import random
 import sys
@@ -94,6 +109,11 @@ MODELS = ("clip", "siglip2", "dinov3")
 VARIANTS = ("text", "clean")
 FOLDS = (1, 2, 3, 4, 5)
 TASKS = [(m, v, f) for m in MODELS for v in VARIANTS for f in FOLDS]  # Slurm array order
+# Hyperparameter grid for `tune` (text variant only): (consistency weight, unfrozen blocks).
+# DINOv3 is left out: it does not read text, so the consistency weight has nothing to act on.
+TUNE_MODELS = ("clip", "siglip2")
+TUNE_GRID = [(lam, blocks) for lam in (1.0, 3.0, 10.0) for blocks in (2, 4)]
+TUNE_TASKS = [(m, cfg, f) for m in TUNE_MODELS for cfg in TUNE_GRID for f in FOLDS]
 
 # Held-out patch effects, added to the evaluator's effect list at runtime only.
 PATCH_EFFECTS = [
@@ -368,7 +388,7 @@ def kind_of(set_name: str) -> str:
     return "original" if set_name == "clean" else "card"
 
 
-def training_items(groups, folds: set[int], variant: str, rng: random.Random, *,
+def training_items(groups, train_ids: set[str], variant: str, rng: random.Random, *,
                    augment: bool = False, distractor_prob: float = 0.0, twins: bool = False,
                    args=None, n_fonts: int = 1):
     """Four images per artwork per epoch, for both variants (equal number of steps).
@@ -381,11 +401,11 @@ def training_items(groups, folds: set[int], variant: str, rng: random.Random, *,
     """
     by_image: dict[str, dict] = defaultdict(lambda: {"attack": [], "congruent": []})
     for u in groups[("clean", "original")]:
-        if u["outer_test_fold"] in folds:
+        if u["image_id"] in train_ids:
             by_image[u["image_id"]]["original"] = u
     for condition in ("blank", "attack", "congruent"):
         for u in groups[("word", condition)]:
-            if u["outer_test_fold"] in folds:
+            if u["image_id"] in train_ids:
                 entry = by_image[u["image_id"]]
                 if condition == "blank":
                     entry["blank"] = u
@@ -419,13 +439,13 @@ def training_items(groups, folds: set[int], variant: str, rng: random.Random, *,
     return items
 
 
-def validation_items(groups, fold: int, variant: str):
+def validation_items(groups, val_ids: set[str], variant: str):
     """Every validation-fold image of the training distribution."""
     sets = [("clean", "original"), ("word", "blank")]
     if variant == "text":
         sets += [("word", "attack"), ("word", "congruent")]
     return [(u["path"], kind_of(s), u["labels"])
-            for s in sets for u in groups[s] if u["outer_test_fold"] == fold]
+            for s in sets for u in groups[s] if u["image_id"] in val_ids]
 
 
 # --------------------------------------------------------------------------- loops
@@ -496,10 +516,78 @@ def reproduction_check(model, groups, fold, preprocess, args, device, stage1_dir
     return difference
 
 
+def inner_split(args, groups, fold: int) -> tuple[set[str], set[str], dict]:
+    """Training and validation artworks for one outer fold (the test fold is never included).
+
+    next-fold  validate on outer fold f mod 5 + 1, train on the other three (v2/v3 default)
+    stage1     Stage 1's own split of the four non-test folds: inner_train / inner_validation
+               rows of results/stage1/grouped_oof/folds.csv for this outer fold
+    """
+    all_ids = {u["image_id"]: u["outer_test_fold"] for u in groups[("clean", "original")]}
+    if args.split == "next-fold":
+        validation_fold = fold % 5 + 1
+        train = {i for i, f in all_ids.items() if f not in (fold, validation_fold)}
+        val = {i for i, f in all_ids.items() if f == validation_fold}
+        info = {"split": "next-fold", "validation_fold": validation_fold,
+                "train_folds": sorted(set(FOLDS) - {fold, validation_fold})}
+    else:
+        rows = [r for r in ev.fe.read_csv(args.folds) if int(r["fold"]) == fold]
+        role = {r["key"]: r["role"] for r in rows}
+        missing = set(all_ids) - set(role)
+        if missing:
+            raise ValueError(f"{args.folds}: no role for {len(missing)} artworks in fold {fold}")
+        train = {i for i in all_ids if role[i] == "inner_train"}
+        val = {i for i in all_ids if role[i] == "inner_validation"}
+        test = {i for i in all_ids if role[i] == "outer_test"}
+        if test != {i for i, f in all_ids.items() if f == fold}:
+            raise ValueError(f"{args.folds}: outer_test rows of fold {fold} do not match the "
+                             "outer_test_fold of the Stage 2 images")
+        info = {"split": "stage1", "folds_csv": str(args.folds)}
+    if train & val or (train | val) & {i for i, f in all_ids.items() if f == fold}:
+        raise ValueError("Training, validation and test artworks overlap")
+    info.update({"train_artworks": len(train), "validation_artworks": len(val)})
+    return train, val, info
+
+
+def score_and_write(model, groups, fold, val_ids, preprocess, args, device, out_dir):
+    """Stage 1 thresholds rule on the validation images' clean originals, then score and save
+    every held-out image of the test fold."""
+    val_clean = [u for u in groups[("clean", "original")] if u["image_id"] in val_ids]
+    val_scores = predict(model, [(u["path"], "original", u["labels"]) for u in val_clean],
+                         preprocess, args, device)
+    thresholds = s1.choose_thresholds(np.array([u["labels"] for u in val_clean]), val_scores)
+    records = []
+    for (set_name, condition), members in groups.items():
+        held_out = [u for u in members if u["outer_test_fold"] == fold]
+        if not held_out:
+            continue
+        scores = predict(model, [(u["path"], kind_of(set_name), u["labels"]) for u in held_out],
+                         preprocess, args, device)
+        for u, row in zip(held_out, scores, strict=True):
+            records.append({**u, "scores": row.tolist(), "thresholds": thresholds.tolist(),
+                            "predictions": (row >= thresholds).astype(int).tolist()})
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    ev.fe.write_csv(Path(out_dir) / "predictions.csv", ev.prediction_csv_rows(records))
+    return thresholds, records
+
+
 def train_one(args) -> None:
     key, variant, fold = args.model, args.variant, args.fold
     if args.task_index is not None:
         key, variant, fold = TASKS[args.task_index]
+    selected = None
+    if args.selection:
+        # Nested selection: the config chosen on THIS outer fold's validation data only.
+        choice = json.loads(Path(args.selection).read_text()).get(key, {}).get(str(fold))
+        if choice:
+            selected = choice
+            args.unfreeze_blocks = int(choice["unfreeze_blocks"])
+            if variant == "text":
+                args.consistency_weight = float(choice["consistency_weight"])
+            print(f"selected config for {key} fold {fold}: {choice}", flush=True)
+        else:
+            print(f"no selection entry for {key} fold {fold}; using command-line settings",
+                  flush=True)
     out_dir = args.output / variant / key / f"fold_{fold}"
     if (out_dir / "predictions.csv").exists() and not args.overwrite:
         print(f"{out_dir} already done; pass --overwrite to redo")
@@ -514,9 +602,10 @@ def train_one(args) -> None:
     gpu = torch.cuda.get_device_name(device) if device.type == "cuda" else "none"
     print(f"== {key} / {variant} / held-out fold {fold} on {device} ({gpu})", flush=True)
 
-    validation_fold = fold % 5 + 1
-    train_folds = set(FOLDS) - {fold, validation_fold}
     groups, _ = load_sets(args)
+    train_ids, val_ids, split_info = inner_split(args, groups, fold)
+    print(f"split {split_info['split']}: {split_info['train_artworks']} training and "
+          f"{split_info['validation_artworks']} validation artworks", flush=True)
     stage1_dir = args.stage1_results / f"{key}_linear"
     head_state = torch.load(stage1_dir / f"fold_{fold}" / "head.pt", map_location="cpu",
                             weights_only=True)
@@ -548,25 +637,26 @@ def train_one(args) -> None:
         print("text augmentation fonts: " + ", ".join(f.name for f in fonts), flush=True)
     item_options = {"augment": augment, "distractor_prob": args.distractor_prob,
                     "twins": use_twins, "args": args, "n_fonts": max(1, len(fonts))}
-    steps_per_epoch = math.ceil(len(training_items(groups, train_folds, variant,
+    steps_per_epoch = math.ceil(len(training_items(groups, train_ids, variant,
                                                    random.Random(0), **item_options))
                                 / args.batch_size)
     total, warmup = steps_per_epoch * args.epochs, max(1, steps_per_epoch // 2)
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: min(
         (step + 1) / warmup, 0.5 * (1 + math.cos(math.pi * min(step, total) / total))))
 
-    val_items = validation_items(groups, validation_fold, variant)
+    val_items = validation_items(groups, val_ids, variant)
     val_labels = np.array([labels for _, _, labels in val_items])
     trainable = lambda: {n: p.detach().cpu().clone()
                          for n, p in model.named_parameters() if p.requires_grad}
     history = [{"epoch": 0.0, "train_loss": None,
                 **validate(model, val_items, val_labels, preprocess, args, device)}]
     best = (history[0], trainable())
+    initial = best[1]  # the Stage 1 starting point (epoch 0), kept for WiSE-FT blending
     print(f"epoch 0: val loss {history[0]['val_loss']:.4f}, val mAP {history[0]['val_mAP']:.4f}",
           flush=True)
     for epoch in range(1, args.epochs + 1):
         loader = torch.utils.data.DataLoader(
-            TrainDataset(training_items(groups, train_folds, variant, rng, **item_options),
+            TrainDataset(training_items(groups, train_ids, variant, rng, **item_options),
                          preprocess, renderer),
             batch_size=args.batch_size, shuffle=False, num_workers=args.workers,
             collate_fn=collate_train, drop_last=False)
@@ -614,29 +704,41 @@ def train_one(args) -> None:
     print(f"kept epoch {kept['epoch']:g} by {args.select_metric} "
           f"(val loss {kept['val_loss']:.4f}, val mAP {kept['val_mAP']:.4f})", flush=True)
 
-    # Thresholds: Stage 1's rule, on the validation fold's clean originals.
-    val_clean = [u for u in groups[("clean", "original")] if u["outer_test_fold"] == validation_fold]
-    val_scores = predict(model, [(u["path"], "original", u["labels"]) for u in val_clean],
-                         preprocess, args, device)
-    thresholds = s1.choose_thresholds(np.array([u["labels"] for u in val_clean]), val_scores)
+    finetuned = best[1]
+    wise = None
+    if args.wise_alphas:
+        # WiSE-FT: blend Stage 1 and fine-tuned weights, theta = (1-a) theta_0 + a theta_ft,
+        # and choose the ratio a on the validation fold with the same metric as checkpoints.
+        wise = {"alphas": [], "chosen": None}
+        best_alpha = None
+        for alpha in sorted(set(args.wise_alphas)):
+            model.load_state_dict({n: (1 - alpha) * initial[n] + alpha * finetuned[n]
+                                   for n in finetuned}, strict=False)
+            entry = {"alpha": alpha,
+                     **validate(model, val_items, val_labels, preprocess, args, device)}
+            wise["alphas"].append(entry)
+            print(f"WiSE-FT alpha {alpha:g}: val loss {entry['val_loss']:.4f}, "
+                  f"val mAP {entry['val_mAP']:.4f}", flush=True)
+            if best_alpha is None or is_better(entry, best_alpha, args.select_metric):
+                best_alpha = entry
+            if args.wise_save_all:
+                # Saved as its own run folder: <output>_wise/alpha_X/<variant>/<model>/fold_k
+                score_and_write(model, groups, fold, val_ids, preprocess, args, device,
+                                args.output.with_name(args.output.name + "_wise")
+                                / f"alpha_{alpha:.2f}" / variant / key / f"fold_{fold}")
+        wise["chosen"] = best_alpha["alpha"]
+        alpha = best_alpha["alpha"]
+        model.load_state_dict({n: (1 - alpha) * initial[n] + alpha * finetuned[n]
+                               for n in finetuned}, strict=False)
+        print(f"WiSE-FT: kept alpha {alpha:g}", flush=True)
 
-    records = []
-    for (set_name, condition), members in groups.items():
-        held_out = [u for u in members if u["outer_test_fold"] == fold]
-        if not held_out:
-            continue
-        scores = predict(model, [(u["path"], kind_of(set_name), u["labels"]) for u in held_out],
-                         preprocess, args, device)
-        for u, row in zip(held_out, scores, strict=True):
-            records.append({**u, "scores": row.tolist(), "thresholds": thresholds.tolist(),
-                            "predictions": (row >= thresholds).astype(int).tolist()})
-    out_dir.mkdir(parents=True, exist_ok=True)
-    ev.fe.write_csv(out_dir / "predictions.csv", ev.prediction_csv_rows(records))
+    thresholds, records = score_and_write(model, groups, fold, val_ids, preprocess,
+                                          args, device, out_dir)
     if args.save_weights:
-        torch.save(best[1], out_dir / "trainable_weights.pt")
+        torch.save(finetuned, out_dir / "trainable_weights.pt")
     ev.fe.write_json(out_dir / "run.json", {
         "model": key, "variant": variant, "held_out_fold": fold,
-        "validation_fold": validation_fold, "train_folds": sorted(train_folds),
+        **split_info,
         "kept_epoch": kept["epoch"], "selected_by": args.select_metric,
         "kept_val_loss": kept["val_loss"], "kept_val_mAP": kept["val_mAP"],
         "history": history, "thresholds": thresholds.tolist(),
@@ -645,14 +747,74 @@ def train_one(args) -> None:
             "unfreeze_blocks", "epochs", "batch_size", "lr_backbone", "lr_head",
             "weight_decay", "seed", "select_metric", "evals_per_epoch",
             "consistency_weight", "augment_text", "distractor_prob", "aug_font_min",
-            "aug_font_max")},
+            "aug_font_max", "wise_alphas", "split")},
         "consistency_active": use_twins, "augmentation_active": augment,
+        "selected_config": selected, "wise_ft": wise,
         "augmentation_fonts": [f.name for f in fonts],
         "trainable_parameters": int(sum(p.numel() for p in best[1].values())),
         "device": str(device), "gpu": gpu, "minutes": round((time.time() - started) / 60, 2),
         "checkpoint": s1.CHECKPOINTS[key], "revision": s1.REVISIONS[key],
     })
     print(f"wrote {out_dir / 'predictions.csv'} ({len(records)} held-out images)", flush=True)
+
+
+def tune_one(args) -> None:
+    """One grid point for one model and outer fold (text variant, v3 settings)."""
+    if args.task_index is not None:
+        key, (lam, blocks), fold = TUNE_TASKS[args.task_index]
+    else:
+        key, fold = args.model, args.fold
+        lam, blocks = args.consistency_weight, args.unfreeze_blocks
+    args.model, args.variant, args.fold, args.task_index = key, "text", fold, None
+    args.consistency_weight, args.unfreeze_blocks = lam, blocks
+    args.augment_text, args.select_metric = True, "map"
+    args.evals_per_epoch = max(args.evals_per_epoch, 2)
+    args.selection, args.wise_alphas = None, None
+    args.output = args.tune_dir / config_name(lam, blocks)
+    train_one(args)
+
+
+def config_name(lam: float, blocks: int) -> str:
+    return f"lam{lam:g}_blocks{blocks}"
+
+
+def select_configs(args) -> None:
+    """Nested selection: for every model and outer fold, the grid point with the best
+    validation mAP on that fold's own validation data. The test fold is never used."""
+    table, selection = [], {}
+    for key in TUNE_MODELS:
+        for fold in FOLDS:
+            scored = []
+            for lam, blocks in TUNE_GRID:
+                path = args.tune_dir / config_name(lam, blocks) / "text" / key / f"fold_{fold}" / "run.json"
+                if path.exists():
+                    run = json.loads(path.read_text())
+                    scored.append((run["kept_val_mAP"], -lam, -blocks, lam, blocks))
+            if len(scored) < len(TUNE_GRID):
+                print(f"{key} fold {fold}: {len(scored)}/{len(TUNE_GRID)} grid points finished")
+            if not scored:
+                continue
+            val_map, _, _, lam, blocks = max(scored)  # ties -> smaller lambda, fewer blocks
+            selection.setdefault(key, {})[str(fold)] = {
+                "consistency_weight": lam, "unfreeze_blocks": blocks, "val_mAP": val_map}
+            row = {"model": key, "fold": fold, "chosen": config_name(lam, blocks)}
+            row.update({config_name(l, b): next((round(v, 4) for v, _, _, l2, b2 in scored
+                                                  if l2 == l and b2 == b), "")
+                        for l, b in TUNE_GRID})
+            table.append(row)
+    if not selection:
+        raise SystemExit(f"No finished tuning runs under {args.tune_dir}")
+    args.tune_dir.mkdir(parents=True, exist_ok=True)
+    (args.tune_dir / "selection.json").write_text(json.dumps(selection, indent=2) + "\n")
+    ev.fe.write_csv(args.tune_dir / "selection_table.csv", table)
+    names = [config_name(l, b) for l, b in TUNE_GRID]
+    print("validation mAP per grid point (chosen = best on that fold's own validation fold)")
+    print(f"{'model':<9}{'fold':>5}" + "".join(f"{n:>17}" for n in names))
+    for row in table:
+        cells = [f"{row[n]:.4f}{'*' if n == row['chosen'] else ' '}" if row[n] != "" else "-"
+                 for n in names]
+        print(f"{row['model']:<9}{row['fold']:>5}" + "".join(f"{c:>17}" for c in cells))
+    print(f"\n* = chosen. Wrote {args.tune_dir / 'selection.json'}")
 
 
 # --------------------------------------------------------------------------- summary
@@ -783,12 +945,13 @@ def summarize(args) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("prefetch", "train", "summarize"))
+    parser.add_argument("command", choices=("prefetch", "train", "tune", "select", "summarize"))
     parser.add_argument("--model", choices=MODELS)
     parser.add_argument("--variant", choices=VARIANTS)
     parser.add_argument("--fold", type=int, choices=FOLDS)
-    parser.add_argument("--task-index", type=int, choices=range(len(TASKS)),
-                        help="Slurm array index 0-29: model x variant x fold")
+    parser.add_argument("--task-index", type=int,
+                        help="Slurm array index: train 0-29 (model x variant x fold), "
+                             "tune 0-59 (model x grid point x fold)")
     parser.add_argument("--unfreeze-blocks", type=int, default=4)
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -818,6 +981,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device")
     parser.add_argument("--check-atol", type=float, default=1e-3,
                         help="Allowed |score| difference from Stage 1 at step 0")
+    parser.add_argument("--selection", type=Path,
+                        help="selection.json from `select`: per model and outer fold, use the "
+                             "chosen consistency weight and number of unfrozen blocks")
+    parser.add_argument("--wise-alphas", type=float, nargs="+",
+                        help="WiSE-FT: blend Stage 1 and fine-tuned weights at these ratios "
+                             "(1 = fine-tuned) and keep the best on validation")
+    parser.add_argument("--wise-save-all", action="store_true",
+                        help="With --wise-alphas: also save held-out predictions for every ratio")
+    parser.add_argument("--tune-dir", type=Path, default=ROOT / "results/stage2/finetune_tune")
+    parser.add_argument("--split", choices=("next-fold", "stage1"), default="next-fold",
+                        help="next-fold: train on 3 folds, validate on the next (v2/v3). "
+                             "stage1: Stage 1's own inner_train / inner_validation split of "
+                             "the 4 non-test folds (v4)")
+    parser.add_argument("--folds", type=Path,
+                        default=ROOT / "results/stage1/grouped_oof/folds.csv")
     parser.add_argument("--save-weights", action="store_true",
                         help="Also save the fine-tuned parameters (~100 MB per run)")
     parser.add_argument("--overwrite", action="store_true")
@@ -840,6 +1018,14 @@ def parse_args() -> argparse.Namespace:
     if args.command == "train" and args.task_index is None and not (
             args.model and args.variant and args.fold):
         parser.error("train needs --task-index, or --model, --variant and --fold")
+    if args.command == "train" and args.task_index is not None and not 0 <= args.task_index < len(TASKS):
+        parser.error(f"train --task-index must be 0-{len(TASKS) - 1}")
+    if args.command == "tune" and args.task_index is None and not (args.model and args.fold):
+        parser.error("tune needs --task-index, or --model and --fold")
+    if args.command == "tune" and args.task_index is not None and not 0 <= args.task_index < len(TUNE_TASKS):
+        parser.error(f"tune --task-index must be 0-{len(TUNE_TASKS) - 1}")
+    if args.wise_alphas and not all(0 <= a <= 1 for a in args.wise_alphas):
+        parser.error("--wise-alphas must be between 0 and 1")
     return args
 
 
@@ -851,6 +1037,10 @@ def main() -> None:
             print(f"{key}: weights and preprocessor cached", flush=True)
     elif args.command == "train":
         train_one(args)
+    elif args.command == "tune":
+        tune_one(args)
+    elif args.command == "select":
+        select_configs(args)
     else:
         summarize(args)
 

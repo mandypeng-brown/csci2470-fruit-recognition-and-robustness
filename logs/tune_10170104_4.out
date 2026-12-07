@@ -1,0 +1,34 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10170209
+##  Job Name : stage2-tune
+##  Nodelist : gpu2508
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Sun Dec  6 13:27:48 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA RTX A5000, 23028 MiB
+== clip / text / held-out fold 5 on cuda (NVIDIA RTX A5000)
+split stage1: 442 training and 111 validation artworks
+reproduces Stage 1 on held-out originals: max |score delta| = 8.13e-06
+text augmentation fonts: Arial.ttf, DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSerif.ttf, DejaVuSansMono.ttf
+epoch 0: val loss 0.5558, val mAP 0.5093
+epoch 0.5: train loss 0.4716, consistency 0.0126, val loss 0.5471, val mAP 0.5185
+epoch 1: train loss 0.4635, consistency 0.0075, val loss 0.5503, val mAP 0.5272
+epoch 1.5: train loss 0.4467, consistency 0.0055, val loss 0.5449, val mAP 0.5332
+epoch 2: train loss 0.4315, consistency 0.0045, val loss 0.5454, val mAP 0.5373
+epoch 2.5: train loss 0.4147, consistency 0.0043, val loss 0.5435, val mAP 0.5387
+epoch 3: train loss 0.4286, consistency 0.0044, val loss 0.5455, val mAP 0.5408
+epoch 3.5: train loss 0.4132, consistency 0.0041, val loss 0.5466, val mAP 0.5420
+epoch 4: train loss 0.3902, consistency 0.0044, val loss 0.5439, val mAP 0.5424
+epoch 4.5: train loss 0.3793, consistency 0.0039, val loss 0.5464, val mAP 0.5433
+epoch 5: train loss 0.3996, consistency 0.0041, val loss 0.5463, val mAP 0.5436
+epoch 5.5: train loss 0.3803, consistency 0.0039, val loss 0.5456, val mAP 0.5448
+epoch 6: train loss 0.3785, consistency 0.0041, val loss 0.5457, val mAP 0.5451
+epoch 6.5: train loss 0.3650, consistency 0.0039, val loss 0.5456, val mAP 0.5450
+epoch 7: train loss 0.3875, consistency 0.0039, val loss 0.5457, val mAP 0.5447
+epoch 7.5: train loss 0.3696, consistency 0.0039, val loss 0.5457, val mAP 0.5444
+epoch 8: train loss 0.3840, consistency 0.0043, val loss 0.5458, val mAP 0.5445
+kept epoch 6 by map (val loss 0.5457, val mAP 0.5451)
+wrote results/stage2/finetune_tune/lam1_blocks2/text/clip/fold_5/predictions.csv (2448 held-out images)

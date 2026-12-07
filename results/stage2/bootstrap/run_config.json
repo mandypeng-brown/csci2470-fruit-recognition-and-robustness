@@ -2,15 +2,22 @@
   "replicates": 2000,
   "confidence": 0.95,
   "seed": 20261202,
-  "resampling_unit": "group_id",
+  "estimator": "fold-mean",
+  "resampling_unit": "group_id (within each outer fold)",
   "groups": 682,
   "artworks": 691,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "interval": "percentile",
   "paired_differences": true,
   "runs": [
-    "v1=results/stage2/finetune",
-    "v2=results/stage2/finetune_v2",
-    "v3=results/stage2/finetune_v3"
+    "v2=results/stage2/finetune_v2_stage1/seed_42+results/stage2/finetune_v2_stage1/seed_43+results/stage2/finetune_v2_stage1/seed_44",
+    "v4=results/stage2/finetune_v4/seed_42+results/stage2/finetune_v4/seed_43+results/stage2/finetune_v4/seed_44"
   ],
-  "clean_metrics": "pooled over folds (point estimates can differ slightly from the per-fold means reported by finetune_text_robustness summarize)"
+  "clean_metrics": "mean of per-fold mAP / macro-F1, as in finetune_text_robustness summarize"
 }

@@ -1,0 +1,170 @@
+{
+  "model": "siglip2",
+  "variant": "clean",
+  "held_out_fold": 2,
+  "split": "stage1",
+  "folds_csv": "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/results/stage1/grouped_oof/folds.csv",
+  "train_artworks": 442,
+  "validation_artworks": 111,
+  "kept_epoch": 4.5,
+  "selected_by": "map",
+  "kept_val_loss": 0.4706500172615051,
+  "kept_val_mAP": 0.6824016773249209,
+  "history": [
+    {
+      "epoch": 0.0,
+      "train_loss": null,
+      "val_loss": 0.4711344540119171,
+      "val_mAP": 0.6624263282847119
+    },
+    {
+      "epoch": 0.5,
+      "train_loss": 0.3824093980448587,
+      "train_consistency": null,
+      "val_loss": 0.4620211720466614,
+      "val_mAP": 0.6727193966794901
+    },
+    {
+      "epoch": 1.0,
+      "train_loss": 0.36300892382860184,
+      "train_consistency": null,
+      "val_loss": 0.4599688947200775,
+      "val_mAP": 0.6768351090767363
+    },
+    {
+      "epoch": 1.5,
+      "train_loss": 0.3106823866920812,
+      "train_consistency": null,
+      "val_loss": 0.45905452966690063,
+      "val_mAP": 0.6820572587857645
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.3042696299297469,
+      "train_consistency": null,
+      "val_loss": 0.457494854927063,
+      "val_mAP": 0.6774327437645263
+    },
+    {
+      "epoch": 2.5,
+      "train_loss": 0.2602914720773697,
+      "train_consistency": null,
+      "val_loss": 0.46116527915000916,
+      "val_mAP": 0.6768748358063615
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.24200233497789927,
+      "train_consistency": null,
+      "val_loss": 0.4595573842525482,
+      "val_mAP": 0.6802320685247359
+    },
+    {
+      "epoch": 3.5,
+      "train_loss": 0.21061100278581893,
+      "train_consistency": null,
+      "val_loss": 0.4694535434246063,
+      "val_mAP": 0.679014844032955
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.207680843770504,
+      "train_consistency": null,
+      "val_loss": 0.46548736095428467,
+      "val_mAP": 0.6793014583899237
+    },
+    {
+      "epoch": 4.5,
+      "train_loss": 0.18735847515719278,
+      "train_consistency": null,
+      "val_loss": 0.4706500172615051,
+      "val_mAP": 0.6824016773249209
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.17237798124551773,
+      "train_consistency": null,
+      "val_loss": 0.47065088152885437,
+      "val_mAP": 0.6805643204205257
+    },
+    {
+      "epoch": 5.5,
+      "train_loss": 0.16431278096778051,
+      "train_consistency": null,
+      "val_loss": 0.473650723695755,
+      "val_mAP": 0.6817553584891207
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.15729466825723648,
+      "train_consistency": null,
+      "val_loss": 0.47386792302131653,
+      "val_mAP": 0.6815678504960174
+    },
+    {
+      "epoch": 6.5,
+      "train_loss": 0.15210053138434887,
+      "train_consistency": null,
+      "val_loss": 0.4745883643627167,
+      "val_mAP": 0.6813320459691894
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.1558504564953702,
+      "train_consistency": null,
+      "val_loss": 0.47528165578842163,
+      "val_mAP": 0.6814499233938918
+    },
+    {
+      "epoch": 7.5,
+      "train_loss": 0.14791358368737356,
+      "train_consistency": null,
+      "val_loss": 0.47530242800712585,
+      "val_mAP": 0.6819194218981198
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.1528314748512847,
+      "train_consistency": null,
+      "val_loss": 0.47522637248039246,
+      "val_mAP": 0.6811170562974109
+    }
+  ],
+  "thresholds": [
+    -0.9550331830978394,
+    -2.092877149581909,
+    -1.1293995380401611,
+    -0.6710870265960693,
+    -0.15418027341365814
+  ],
+  "stage1_reproduction_max_abs_delta": 2.9327670593257138e-05,
+  "hyperparameters": {
+    "unfreeze_blocks": 4,
+    "epochs": 8,
+    "batch_size": 32,
+    "lr_backbone": 3e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.05,
+    "seed": 42,
+    "select_metric": "map",
+    "evals_per_epoch": 2,
+    "consistency_weight": 0.0,
+    "augment_text": false,
+    "distractor_prob": 0.25,
+    "aug_font_min": 0.04,
+    "aug_font_max": 0.08,
+    "wise_alphas": null,
+    "split": "stage1"
+  },
+  "consistency_active": false,
+  "augmentation_active": false,
+  "selected_config": null,
+  "wise_ft": null,
+  "augmentation_fonts": [],
+  "trainable_parameters": 35443973,
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A6000",
+  "minutes": 1.94,
+  "checkpoint": "google/siglip2-base-patch16-224",
+  "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+}

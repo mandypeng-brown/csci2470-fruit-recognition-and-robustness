@@ -1,0 +1,176 @@
+{
+  "model": "clip",
+  "variant": "text",
+  "held_out_fold": 1,
+  "split": "stage1",
+  "folds_csv": "/oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness/results/stage1/grouped_oof/folds.csv",
+  "train_artworks": 442,
+  "validation_artworks": 110,
+  "kept_epoch": 1.5,
+  "selected_by": "map",
+  "kept_val_loss": 0.5455160140991211,
+  "kept_val_mAP": 0.5984288614615089,
+  "history": [
+    {
+      "epoch": 0.0,
+      "train_loss": null,
+      "val_loss": 0.5257836580276489,
+      "val_mAP": 0.5770976541172592
+    },
+    {
+      "epoch": 0.5,
+      "train_loss": 0.45891827451331274,
+      "train_consistency": 0.021086742835385457,
+      "val_loss": 0.5773645043373108,
+      "val_mAP": 0.5942312698978747
+    },
+    {
+      "epoch": 1.0,
+      "train_loss": 0.5033297123653548,
+      "train_consistency": 0.011579233620847975,
+      "val_loss": 0.5548405051231384,
+      "val_mAP": 0.5983632213330023
+    },
+    {
+      "epoch": 1.5,
+      "train_loss": 0.4612274840474129,
+      "train_consistency": 0.008322643382208688,
+      "val_loss": 0.5455160140991211,
+      "val_mAP": 0.5984288614615089
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.45194787851401735,
+      "train_consistency": 0.006649736847196307,
+      "val_loss": 0.5475254654884338,
+      "val_mAP": 0.5947125127258045
+    },
+    {
+      "epoch": 2.5,
+      "train_loss": 0.45115526233400616,
+      "train_consistency": 0.005875905709607261,
+      "val_loss": 0.5398629903793335,
+      "val_mAP": 0.5880275212479262
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.4373112970164844,
+      "train_consistency": 0.0049622878432273865,
+      "val_loss": 0.5399183034896851,
+      "val_mAP": 0.586221333702909
+    },
+    {
+      "epoch": 3.5,
+      "train_loss": 0.43889716267585754,
+      "train_consistency": 0.004980813179697309,
+      "val_loss": 0.5432081818580627,
+      "val_mAP": 0.5816011260343235
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.42810424523694174,
+      "train_consistency": 0.00453638711145946,
+      "val_loss": 0.5390976071357727,
+      "val_mAP": 0.5809001280449683
+    },
+    {
+      "epoch": 4.5,
+      "train_loss": 0.4296769531709807,
+      "train_consistency": 0.004858521478516715,
+      "val_loss": 0.5406258702278137,
+      "val_mAP": 0.5807249335187492
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.4255850613117218,
+      "train_consistency": 0.004266753792762756,
+      "val_loss": 0.5397878289222717,
+      "val_mAP": 0.5804782507321503
+    },
+    {
+      "epoch": 5.5,
+      "train_loss": 0.42988345878464834,
+      "train_consistency": 0.004247475947652545,
+      "val_loss": 0.5370982885360718,
+      "val_mAP": 0.5802441188670753
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.41461417078971863,
+      "train_consistency": 0.004589686436312539,
+      "val_loss": 0.5391027331352234,
+      "val_mAP": 0.5801518773973312
+    },
+    {
+      "epoch": 6.5,
+      "train_loss": 0.42156872685466495,
+      "train_consistency": 0.0045773110219410485,
+      "val_loss": 0.5391475558280945,
+      "val_mAP": 0.5798462994224859
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.41827836845602306,
+      "train_consistency": 0.004194305411406926,
+      "val_loss": 0.5391896963119507,
+      "val_mAP": 0.5800923565006852
+    },
+    {
+      "epoch": 7.5,
+      "train_loss": 0.4243714479463441,
+      "train_consistency": 0.004144240702901568,
+      "val_loss": 0.5387796759605408,
+      "val_mAP": 0.5799508759308952
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.4100860836250441,
+      "train_consistency": 0.004300807203565325,
+      "val_loss": 0.5386723875999451,
+      "val_mAP": 0.5800475990952787
+    }
+  ],
+  "thresholds": [
+    -0.8364096283912659,
+    -0.9371013641357422,
+    -0.5053452253341675,
+    -0.39026015996932983,
+    -1.0884202718734741
+  ],
+  "stage1_reproduction_max_abs_delta": 1.542645111074492e-05,
+  "hyperparameters": {
+    "unfreeze_blocks": 2,
+    "epochs": 8,
+    "batch_size": 32,
+    "lr_backbone": 3e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.05,
+    "seed": 42,
+    "select_metric": "map",
+    "evals_per_epoch": 2,
+    "consistency_weight": 10.0,
+    "augment_text": true,
+    "distractor_prob": 0.25,
+    "aug_font_min": 0.04,
+    "aug_font_max": 0.08,
+    "wise_alphas": null,
+    "split": "stage1"
+  },
+  "consistency_active": true,
+  "augmentation_active": true,
+  "selected_config": null,
+  "wise_ft": null,
+  "augmentation_fonts": [
+    "Arial.ttf",
+    "DejaVuSans.ttf",
+    "DejaVuSans-Bold.ttf",
+    "DejaVuSerif.ttf",
+    "DejaVuSansMono.ttf"
+  ],
+  "trainable_parameters": 14181125,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "minutes": 2.01,
+  "checkpoint": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+}

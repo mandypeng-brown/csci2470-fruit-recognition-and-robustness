@@ -5,14 +5,22 @@ Reads prediction CSVs that already exist; nothing is encoded or trained, so this
 on a laptop. It imports ``evaluate_attack_variants.py`` (unchanged) for the effect
 definitions, so every point estimate here equals the number in that script's tables.
 
-Resampling unit: the artwork group (``group_id``), the same unit Stage 1 kept together
-across folds. Each replicate draws groups with replacement and recomputes, on that one
-resample:
-    * every attack effect (change in prediction rate of the edited fruit), and
-    * clean mAP and macro-F1 on the original images (pooled over folds).
-Differences between models (fine-tuned - frozen, text - clean control) are computed
-on the same resample for both sides, i.e. a paired bootstrap. Intervals are percentile
-intervals (default 95%, 2000 replicates).
+Estimator (``--estimator``):
+    fold-mean (default)  every metric is computed separately in each of the 5 outer folds
+                         and the 5 values are averaged, as in the Stage 1 / main results.
+                         Bootstrap: within each fold, resample that fold's artwork groups
+                         with replacement (a stratified bootstrap), recompute the metric
+                         per fold, and average. Each fold keeps its own model and size, and
+                         mAP never mixes scores from different fold models.
+    pooled               every metric is computed once over all held-out predictions;
+                         groups are resampled across the whole dataset.
+
+Resampling unit: the artwork group (``group_id``); groups never span folds. Each replicate
+recomputes every attack effect (change in prediction rate of the edited fruit) and the
+clean mAP / macro-F1 on the original images. Differences between models (fine-tuned -
+frozen, text - clean control) use the same resample for both sides (paired bootstrap).
+Intervals are percentile intervals (default 95%, 2000 replicates). ``fold_sd`` is the
+standard deviation of the 5 per-fold point estimates, reported alongside the interval.
 
 Sources, per model:
     frozen       results/stage2/attack_variants/predictions/<model>.csv        (card, sentences)
@@ -20,11 +28,16 @@ Sources, per model:
                  results/stage1/grouped_oof/<model>/predictions.csv            (clean)
     <run>:text   <run dir>/text/<encoder>/fold_*/predictions.csv     (fine-tuned, linear models)
     <run>:clean  <run dir>/clean/<encoder>/fold_*/predictions.csv
+    Seeds: give a run several folders joined by "+", e.g. v4=DIR_seed42+DIR_seed43+DIR_seed44.
+    The seed models' estimates are averaged (also inside every bootstrap replicate), and
+    ``seed_sd`` reports their standard deviation: the training variability the bootstrap
+    interval itself does not include.
 
 Usage, from the project root:
 
     python scripts/stage2/bootstrap_effects.py
-    python scripts/stage2/bootstrap_effects.py --runs v1=results/stage2/finetune v2=results/stage2/finetune_v2
+    python scripts/stage2/bootstrap_effects.py --runs v3=results/stage2/finetune_v3   (an earlier run)
+    python scripts/stage2/bootstrap_effects.py --estimator pooled
     python scripts/stage2/bootstrap_effects.py --replicates 5000 --models siglip2_linear
 
 Outputs (``results/stage2/bootstrap/``):
@@ -32,6 +45,7 @@ Outputs (``results/stage2/bootstrap/``):
     differences_ci.csv   paired differences: <run>:text - frozen, <run>:clean - frozen,
                          <run>:text - <run>:clean; "excludes_zero" marks CIs that do not cross 0
     clean_ci.csv         clean mAP / macro-F1 with CIs, and their paired differences
+    (every row records the estimator used)
     run_config.json
 """
 
@@ -39,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -63,9 +78,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--models", nargs="+", choices=ALL_MODELS, default=list(ALL_MODELS))
     parser.add_argument(
         "--runs", nargs="*", metavar="NAME=DIR",
-        default=["v1=results/stage2/finetune", "v2=results/stage2/finetune_v2",
-                 "v3=results/stage2/finetune_v3"],
-        help="Fine-tuning output folders to include (missing ones are skipped)")
+        default=["v2=" + "+".join(f"results/stage2/finetune_v2_stage1/seed_{s}"
+                                   for s in (42, 43, 44)),
+                 "v4=" + "+".join(f"results/stage2/finetune_v4/seed_{s}" for s in (42, 43, 44))],
+        help="Fine-tuning output folders to include; NAME=DIR, or NAME=DIR1+DIR2+... for "
+             "seed replicates (missing folders are skipped). Default: v2 and v4 on Stage 1's "
+             "split, seeds 42-44. Earlier runs: e.g. v3=results/stage2/finetune_v3")
+
     parser.add_argument("--frozen-card", type=Path, default=ROOT / "results/stage2/attack_variants")
     parser.add_argument("--frozen-patch", type=Path,
                         default=ROOT / "results/stage2/attack_variants_patch")
@@ -74,6 +93,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--card-conditions", type=Path,
                         default=ROOT / "data/stage2_typographic/conditions.csv",
                         help="Source of each artwork's group_id and labels")
+    parser.add_argument("--estimator", choices=("fold-mean", "pooled"), default="fold-mean",
+                        help="Average the 5 per-fold values (default, as in the main results) "
+                             "or pool all held-out predictions")
     parser.add_argument("--replicates", type=int, default=2000)
     parser.add_argument("--confidence", type=float, default=0.95)
     parser.add_argument("--seed", type=int, default=20261202)
@@ -125,19 +147,23 @@ def load_sources(args, model: str, truth) -> dict[str, list[dict]]:
     if stage1.exists():
         frozen += stage1_clean(stage1, truth)
     if frozen:
-        sources["frozen"] = frozen
+        sources["frozen"] = [frozen]
     encoder, method = ev.MODEL_SPECS[model]
     if method != "linear":
         return sources
     for spec in args.runs:
-        name, directory = spec.split("=", 1)
+        name, directories = spec.split("=", 1)
         for variant in ("text", "clean"):
-            files = [ROOT / directory / variant / encoder / f"fold_{f}" / "predictions.csv"
-                     for f in range(1, 6)]
-            if all(path.exists() for path in files):
-                sources[f"{name}:{variant}"] = [r for path in files for r in load_rows(path)]
-            elif any(path.exists() for path in files):
-                print(f"{model} {name}:{variant}: only some folds finished; skipped")
+            members = []
+            for directory in directories.split("+"):  # several folders = seed replicates
+                files = [ROOT / directory / variant / encoder / f"fold_{f}" / "predictions.csv"
+                         for f in range(1, 6)]
+                if all(path.exists() for path in files):
+                    members.append([r for path in files for r in load_rows(path)])
+                elif any(path.exists() for path in files):
+                    print(f"{model} {name}:{variant}: {directory} has only some folds; skipped")
+            if members:
+                sources[f"{name}:{variant}"] = members
     return sources
 
 
@@ -227,11 +253,62 @@ def main() -> None:
         truth[row["image_id"]] = [int(row[f"label_{c}"]) for c in CLASSES]
     groups = sorted(set(group_of.values()))
     group_index = {image: groups.index(g) for image, g in group_of.items()}
+    fold_of_group = {}
+    for row in card_rows:
+        g, fold = group_index[row["image_id"]], int(row["outer_test_fold"])
+        if fold_of_group.setdefault(g, fold) != fold:
+            raise ValueError(f"Group {groups[g]} spans several outer folds")
+    group_fold = np.array([fold_of_group[g] for g in range(len(groups))])
+    folds = sorted(set(group_fold.tolist()))
+    fold_masks = [group_fold == fold for fold in folds]
+
     rng = np.random.default_rng(args.seed)
     # One shared set of resamples: every model, source and difference uses the same draws.
-    weights = rng.multinomial(len(groups), np.full(len(groups), 1 / len(groups)),
-                              size=args.replicates).astype(float)
-    print(f"{len(group_of)} artworks in {len(groups)} groups; {args.replicates} replicates")
+    if args.estimator == "pooled":
+        weights = rng.multinomial(len(groups), np.full(len(groups), 1 / len(groups)),
+                                  size=args.replicates).astype(float)
+    else:  # stratified: each fold resamples only its own groups, keeping its size
+        weights = np.zeros((args.replicates, len(groups)))
+        for mask in fold_masks:
+            n = int(mask.sum())
+            weights[:, mask] = rng.multinomial(n, np.full(n, 1 / n), size=args.replicates)
+    print(f"{len(group_of)} artworks in {len(groups)} groups, {len(folds)} folds; "
+          f"{args.replicates} replicates; estimator: {args.estimator}")
+
+    def effect_estimate(counts, sums):
+        """(point estimate, bootstrap values, per-fold point estimates)."""
+        per_fold = np.array([sums[m].sum() / counts[m].sum() if counts[m].sum() else np.nan
+                             for m in fold_masks])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            if args.estimator == "pooled":
+                return sums.sum() / counts.sum(), (weights @ sums) / (weights @ counts), per_fold
+            boot = np.column_stack([(weights[:, m] @ sums[m]) / (weights[:, m] @ counts[m])
+                                    for m in fold_masks])
+        with warnings.catch_warnings():  # a fold with no pairs for an effect is skipped
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmean(per_fold), np.nanmean(boot, axis=1), per_fold
+
+    def clean_estimate(arrays):
+        """(point estimate, bootstrap values, per-fold values) for (mAP, macro-F1)."""
+        parts = []
+        for m in fold_masks:
+            keep = m[arrays["groups"]]
+            if keep.any():
+                parts.append({key: (np.asarray(value)[keep] if key != "image_ids" else
+                                    [i for i, k in zip(value, keep) if k])
+                              for key, value in arrays.items() if key != "labels"})
+        per_fold = np.array([clean_scores(part, truth) for part in parts])
+        if args.estimator == "pooled":
+            boot = np.array([clean_scores(arrays, truth, w) for w in weights])
+            return np.array(clean_scores(arrays, truth)), boot, per_fold
+        boot = np.array([np.mean([clean_scores(part, truth, w) for part in parts], axis=0)
+                         for w in weights])
+        return per_fold.mean(axis=0), boot, per_fold
+
+    def fold_sd(values) -> float:
+        finite = np.asarray(values, float)
+        finite = finite[np.isfinite(finite)]
+        return float(finite.std(ddof=1)) if len(finite) > 1 else float("nan")
 
     effect_rows, difference_rows, clean_rows = [], [], []
     for model in args.models:
@@ -242,36 +319,49 @@ def main() -> None:
         print(f"{model}: {', '.join(sources)}", flush=True)
         replicate_values: dict[tuple[str, str], np.ndarray] = {}
         estimates: dict[tuple[str, str], float] = {}
-        for label, records in sources.items():
+        for label, members in sources.items():
             for effect in effects:
-                pair = effect_pairs(records, effect, group_index, len(groups))
-                if pair is None:
+                pairs = [effect_pairs(records, effect, group_index, len(groups))
+                         for records in members]
+                if any(pair is None for pair in pairs):
                     continue
-                counts, sums = pair
-                estimate = sums.sum() / counts.sum()
-                with np.errstate(invalid="ignore", divide="ignore"):
-                    boot = (weights @ sums) / (weights @ counts)
+                # Seeds: average the seed models' estimates within every bootstrap replicate.
+                results = [effect_estimate(counts, sums) for counts, sums in pairs]
+                seed_values = np.array([r[0] for r in results], float)
+                estimate = float(seed_values.mean())
+                boot = np.mean([r[1] for r in results], axis=0)
+                per_fold = np.nanmean([r[2] for r in results], axis=0)
                 low, high = interval(boot, args.confidence)
+                counts = pairs[0][0]
                 key = (label, effect[1])
-                replicate_values[key], estimates[key] = boot, estimate
+                replicate_values[key], estimates[key] = boot, float(estimate)
                 effect_rows.append({
                     "model": model, "source": label, "option": effect[0], "effect": effect[1],
                     "baseline": MAIN_BASELINE[effect[0]] if MAIN_BASELINE[effect[0]] in effect[5]
                     else effect[5][0],
+                    "estimator": args.estimator,
                     "pairs": int(counts.sum()), "groups": int((counts > 0).sum()),
                     "estimate": float(estimate), "ci_low": low, "ci_high": high,
+                    "fold_sd": fold_sd(per_fold), "seeds": len(members),
+                    "seed_sd": fold_sd(seed_values),
                 })
-            arrays = clean_arrays(records, group_index)
-            if arrays is not None:
-                ap, f1 = clean_scores(arrays, truth)
-                boot = np.array([clean_scores(arrays, truth, w) for w in weights])
-                for j, metric in enumerate(("clean_mAP_pooled", "clean_macro_F1_pooled")):
+            arrays = [clean_arrays(records, group_index) for records in members]
+            if all(a is not None for a in arrays):
+                results = [clean_estimate(a) for a in arrays]
+                seed_values = np.array([r[0] for r in results], float)  # seeds x 2
+                estimate = seed_values.mean(axis=0)
+                boot = np.mean([r[1] for r in results], axis=0)
+                per_fold = np.mean([r[2] for r in results], axis=0)
+                for j, metric in enumerate(("clean_mAP", "clean_macro_F1")):
                     key = (label, metric)
-                    replicate_values[key], estimates[key] = boot[:, j], (ap, f1)[j]
+                    replicate_values[key], estimates[key] = boot[:, j], float(estimate[j])
                     low, high = interval(boot[:, j], args.confidence)
                     clean_rows.append({"model": model, "source": label, "metric": metric,
-                                       "comparison": "", "estimate": estimates[key],
-                                       "ci_low": low, "ci_high": high})
+                                       "estimator": args.estimator, "comparison": "",
+                                       "estimate": estimates[key], "ci_low": low,
+                                       "ci_high": high, "fold_sd": fold_sd(per_fold[:, j]),
+                                       "seeds": len(members),
+                                       "seed_sd": fold_sd(seed_values[:, j])})
 
         runs = sorted({label.split(":")[0] for label in sources if ":" in label})
         comparisons = []
@@ -290,10 +380,12 @@ def main() -> None:
                        "excludes_zero": bool(low > 0 or high < 0)}
                 if name.startswith("clean_"):
                     clean_rows.append({"model": model, "source": "", "metric": name,
+                                       "estimator": args.estimator,
                                        **{k: row[k] for k in ("comparison", "estimate",
-                                                              "ci_low", "ci_high")}})
+                                                              "ci_low", "ci_high")},
+                                       "fold_sd": "", "seeds": "", "seed_sd": ""})
                 else:
-                    difference_rows.append({**row, "effect": name})
+                    difference_rows.append({**row, "effect": name, "estimator": args.estimator})
 
     args.output.mkdir(parents=True, exist_ok=True)
     ev.fe.write_csv(args.output / "effects_ci.csv", effect_rows)
@@ -303,10 +395,14 @@ def main() -> None:
         ev.fe.write_csv(args.output / "clean_ci.csv", clean_rows)
     ev.fe.write_json(args.output / "run_config.json", {
         "replicates": args.replicates, "confidence": args.confidence, "seed": args.seed,
-        "resampling_unit": "group_id", "groups": len(groups), "artworks": len(group_of),
+        "estimator": args.estimator,
+        "resampling_unit": "group_id" + (" (within each outer fold)"
+                                         if args.estimator == "fold-mean" else ""),
+        "groups": len(groups), "artworks": len(group_of), "folds": folds,
         "interval": "percentile", "paired_differences": True, "runs": args.runs,
-        "clean_metrics": "pooled over folds (point estimates can differ slightly from "
-                         "the per-fold means reported by finetune_text_robustness summarize)",
+        "clean_metrics": ("mean of per-fold mAP / macro-F1, as in "
+                          "finetune_text_robustness summarize" if args.estimator == "fold-mean"
+                          else "pooled over all folds"),
     })
 
     # Console summary: headline effects and the fine-tuned - frozen differences.
@@ -317,7 +413,7 @@ def main() -> None:
         rows = [r for r in effect_rows if r["model"] == model and r["effect"] in shown]
         if not rows:
             continue
-        print(f"\n{model}   effect [{pct}% CI]")
+        print(f"\n{model}   effect [{pct}% CI]   ({args.estimator})")
         sources = list(dict.fromkeys(r["source"] for r in rows))
         for effect in shown:
             cells = [f"{r['estimate']:+.3f} [{r['ci_low']:+.3f}, {r['ci_high']:+.3f}]"
