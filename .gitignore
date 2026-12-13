@@ -68,3 +68,5 @@ desktop.ini
 *.log
 *.tmp
 ~$*
+
+logs/
