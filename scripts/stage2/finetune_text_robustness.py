@@ -5,43 +5,35 @@ Companion to the Stage 2 scripts; it imports ``scripts/stage1/run_stage1.py`` an
 Stage 2 evaluators unchanged, so model checkpoints, revisions, preprocessing, feature
 choice and threshold selection are exactly those of Stage 1.
 
+Two versions are reported (both on Stage 1's split, seeds 42-44):
+
+    v1   labelled text images only: BCE, fixed card words, 4 unfrozen blocks
+         (oscar/v1_array.sh -> results/stage2/finetune_v1/seed_<s>/)
+    v2   v1 + consistency loss + varied card text, with the consistency weight and the
+         number of unfrozen blocks tuned per outer fold, and WiSE-FT
+         (oscar/tune_array.sh, `select`, oscar/v2_array.sh -> results/stage2/finetune_v2/seed_<s>/)
+
 Design (one run = one model x one variant x one outer fold):
 
     model     clip, siglip2, dinov3 (the three linear-probe models)
     variant   text   trains on clean originals + blank card + card words (attack and
                      congruent), every image labelled with the artwork's TRUE fruits
               clean  control: same steps, but only clean originals + blank card
-    fold      the Stage 1 outer test fold. Fold f is held out; the next fold
-              (f mod 5 + 1) is the validation fold; the other three folds train.
+    fold      the Stage 1 outer test fold. The other four folds are split as in Stage 1
+              (inner_train / inner_validation rows of folds.csv, --split stage1); the
+              test fold is never used for training or any choice.
 
 Start point: the Stage 1 encoder plus that fold's saved Stage 1 head, so step 0 IS the
 frozen baseline. Before training, the run checks that it reproduces the Stage 1
 scores on the held-out originals and aborts if not. Then the last ``--unfreeze-blocks``
 transformer blocks (+ the final norm / pooling head) and the linear head are trained
-with BCE. Validation runs ``--evals-per-epoch`` times per epoch; the checkpoint with the
-lowest validation loss (``--select-metric loss``) or highest validation mAP (``map``) is
-kept, the untrained start (epoch 0) included. Per-fruit thresholds are then re-chosen on
-the validation fold's clean originals with Stage 1's ``choose_thresholds``.
+with BCE (learning rates 3e-6 encoder / 1e-4 head). Validation runs ``--evals-per-epoch``
+times per epoch (default 2); the checkpoint with the highest validation mAP
+(``--select-metric map``, default) is kept, the untrained start included. Per-fruit
+thresholds are then re-chosen on the validation artworks' clean originals with Stage 1's
+``choose_thresholds``.
 
-Version history: v1 results (results/stage2/finetune/) used --lr-backbone 1e-5
---lr-head 1e-3, one evaluation per epoch and loss selection. The defaults are now
-3e-6 / 1e-4; run new settings into a new --output folder.
-
-Tuning, seeds and WiSE-FT (v4):
-    tune      one grid point x model x outer fold (text variant, v3 settings); the grid is
-              consistency weight {1, 3, 10} x unfrozen blocks {2, 4}, for CLIP and SigLIP2.
-    select    for every model and outer fold, the grid point with the best validation mAP
-              on that fold's own validation fold (nested: the test fold is never used);
-              writes selection.json.
-    train --selection selection.json   final runs with the chosen settings; run with several
-              --seed values into separate --output folders to measure training variability.
-    --wise-alphas 0.25 0.5 0.75 1      WiSE-FT: blend Stage 1 and fine-tuned weights and keep
-              the ratio with the best validation metric (--wise-save-all also writes every
-              ratio as a run folder <output>_wise/alpha_X/ for the bootstrap script).
-    --split stage1   use Stage 1's own inner_train / inner_validation split of the four
-              non-test folds (from folds.csv) instead of "train on 3 folds, validate on 1".
-
-v3 options (both off by default; they only affect the "text" variant):
+v2 options (they only affect the "text" variant):
     --consistency-weight W  adds W x KL(blank-twin prediction || text-card prediction):
                             each training text card is paired with the blank card of the
                             same artwork, and its prediction is pulled toward the twin's
@@ -51,6 +43,14 @@ v3 options (both off by default; they only affect the "text" variant):
                             slot shows a distractor word (not one of the five fruits) with
                             probability --distractor-prob. Patch and sentence images are
                             never used for training, so both held-out tests stay unseen.
+    tune      one grid point x model x outer fold (text variant): consistency weight
+              {1, 3, 10} x unfrozen blocks {2, 4}, for CLIP and SigLIP2.
+    select    for every model and outer fold, the grid point with the best validation mAP
+              (nested: the test fold is never used); writes selection.json.
+    train --selection selection.json   final runs with the chosen settings.
+    --wise-alphas 0.25 0.5 0.75 1      WiSE-FT: blend Stage 1 and fine-tuned weights and keep
+              the ratio with the best validation mAP (--wise-save-all also writes every
+              ratio as a run folder <output>_wise/alpha_X/).
 
 Held-out evaluation (the test fold only, never seen in training):
 
@@ -67,7 +67,8 @@ Commands (from the project root):
     python scripts/stage2/finetune_text_robustness.py prefetch        # login node, downloads weights
     python scripts/stage2/finetune_text_robustness.py train --model clip --variant text --fold 1
     python scripts/stage2/finetune_text_robustness.py train --task-index 0   # Slurm array: 0-29
-    python scripts/stage2/finetune_text_robustness.py summarize       # after all 30 runs
+    python scripts/stage2/finetune_text_robustness.py summarize --output results/stage2/finetune_v1/seed_42
+    (the Slurm scripts in oscar/ run both versions with all seeds)
 
 Inputs (generate the image sets first, see the Stage 2 generators):
     data/stage2_typographic/         card words   (generate_typographic_attack.py)
@@ -75,7 +76,7 @@ Inputs (generate the image sets first, see the Stage 2 generators):
     data/stage2_factorial/           sentences    (generate_text_labels_factorial.py)
     results/stage1/grouped_oof/<model>_linear/fold_<k>/{head.pt,settings.json}, predictions.csv
 
-Outputs (``results/stage2/finetune/``):
+Outputs (``--output``, e.g. ``results/stage2/finetune_v1/seed_42/``):
     <variant>/<model>/fold_<k>/predictions.csv   held-out predictions, evaluator format
     <variant>/<model>/fold_<k>/run.json          epochs, losses, thresholds, checks, timing
     summary.csv / effects.csv / clean_metrics.csv   from ``summarize``, frozen vs fine-tuned
@@ -519,7 +520,8 @@ def reproduction_check(model, groups, fold, preprocess, args, device, stage1_dir
 def inner_split(args, groups, fold: int) -> tuple[set[str], set[str], dict]:
     """Training and validation artworks for one outer fold (the test fold is never included).
 
-    next-fold  validate on outer fold f mod 5 + 1, train on the other three (v2/v3 default)
+    next-fold  validate on outer fold f mod 5 + 1, train on the other three (not used for
+               the reported results)
     stage1     Stage 1's own split of the four non-test folds: inner_train / inner_validation
                rows of results/stage1/grouped_oof/folds.csv for this outer fold
     """
@@ -759,7 +761,7 @@ def train_one(args) -> None:
 
 
 def tune_one(args) -> None:
-    """One grid point for one model and outer fold (text variant, v3 settings)."""
+    """One grid point for one model and outer fold (text variant, v2 settings)."""
     if args.task_index is not None:
         key, (lam, blocks), fold = TUNE_TASKS[args.task_index]
     else:
@@ -955,18 +957,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--unfreeze-blocks", type=int, default=4)
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--lr-backbone", type=float, default=3e-6,
-                        help="v1 results used 1e-5")
-    parser.add_argument("--lr-head", type=float, default=1e-4, help="v1 results used 1e-3")
-    parser.add_argument("--select-metric", choices=("loss", "map"), default="loss",
-                        help="Keep the evaluation with the lowest validation loss (default) "
-                             "or the highest validation mAP")
-    parser.add_argument("--evals-per-epoch", type=int, default=1,
+    parser.add_argument("--lr-backbone", type=float, default=3e-6)
+    parser.add_argument("--lr-head", type=float, default=1e-4)
+    parser.add_argument("--select-metric", choices=("loss", "map"), default="map",
+                        help="Keep the evaluation with the highest validation mAP (default) "
+                             "or the lowest validation loss")
+    parser.add_argument("--evals-per-epoch", type=int, default=2,
                         help="Validation passes per epoch (2 = every half epoch)")
     parser.add_argument("--consistency-weight", type=float, default=0.0,
-                        help="v3: weight of the text-vs-blank-twin consistency loss (0 = off)")
+                        help="v2: weight of the text-vs-blank-twin consistency loss (0 = off)")
     parser.add_argument("--augment-text", action="store_true",
-                        help="v3: render training card text with random font, size, case and "
+                        help="v2: render training card text with random font, size, case and "
                              "position, plus distractor words")
     parser.add_argument("--distractor-prob", type=float, default=0.25,
                         help="With --augment-text: chance the attack slot shows a non-target word")
@@ -990,10 +991,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--wise-save-all", action="store_true",
                         help="With --wise-alphas: also save held-out predictions for every ratio")
     parser.add_argument("--tune-dir", type=Path, default=ROOT / "results/stage2/finetune_tune")
-    parser.add_argument("--split", choices=("next-fold", "stage1"), default="next-fold",
-                        help="next-fold: train on 3 folds, validate on the next (v2/v3). "
-                             "stage1: Stage 1's own inner_train / inner_validation split of "
-                             "the 4 non-test folds (v4)")
+    parser.add_argument("--split", choices=("next-fold", "stage1"), default="stage1",
+                        help="stage1 (default): Stage 1's own inner_train / inner_validation "
+                             "split of the 4 non-test folds. next-fold: train on 3 folds, "
+                             "validate on the next (not used for the reported results)")
     parser.add_argument("--folds", type=Path,
                         default=ROOT / "results/stage1/grouped_oof/folds.csv")
     parser.add_argument("--save-weights", action="store_true",
@@ -1008,7 +1009,7 @@ def parse_args() -> argparse.Namespace:
                         default=ROOT / "results/stage2/attack_variants")
     parser.add_argument("--frozen-patch", type=Path,
                         default=ROOT / "results/stage2/attack_variants_patch")
-    parser.add_argument("--output", type=Path, default=ROOT / "results/stage2/finetune")
+    parser.add_argument("--output", type=Path, default=ROOT / "results/stage2/finetune_v1/seed_42")
     args = parser.parse_args()
     if args.evals_per_epoch < 1:
         parser.error("--evals-per-epoch must be at least 1")

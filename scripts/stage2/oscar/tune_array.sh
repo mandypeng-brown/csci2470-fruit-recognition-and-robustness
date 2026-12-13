@@ -1,10 +1,11 @@
 #!/bin/bash
-# Step 1 of v4: hyperparameter grid, chosen per outer fold on Stage 1's inner validation split.
+# v2, step 1: hyperparameter grid, chosen per outer fold on Stage 1's inner validation split.
 # 60 runs = 2 models (CLIP, SigLIP2) x 6 grid points (consistency weight 1/3/10 x 2 or 4
-# unfrozen blocks) x 5 outer folds; text variant with v3 settings. Submit from the project root:
+# unfrozen blocks) x 5 outer folds; text variant with v2 settings. Submit from the project root:
 #   sbatch scripts/stage2/oscar/tune_array.sh
 # Afterwards (any node, takes seconds):
 #   python scripts/stage2/finetune_text_robustness.py select
+# then: sbatch scripts/stage2/oscar/v2_array.sh
 #SBATCH -J stage2-tune
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1

@@ -1,199 +1,199 @@
 model,comparison,estimate,ci_low,ci_high,excludes_zero,effect,estimator
-clip_linear,v2:text - frozen,-0.017104165716281677,-0.04152858039494607,0.007540760694687355,False,insertion,fold-mean
-clip_linear,v2:text - frozen,-0.017005218713180524,-0.040875527397488225,0.008155306788088897,False,insertion (1-4 fruits),fold-mean
-clip_linear,v2:text - frozen,-0.007783489047199291,-0.03468249737953503,0.01839535839965597,False,substitution: inserted fruit,fold-mean
-clip_linear,v2:text - frozen,0.01442610326011845,-0.010265345193923546,0.03827042476593554,False,omission,fold-mean
-clip_linear,v2:text - frozen,0.004189919634662087,-0.02908073335832381,0.03902574827106455,False,omission (excl. to-empty),fold-mean
-clip_linear,v2:text - frozen,0.0144977994583455,-0.010465583486959716,0.03854020901130678,False,omission (1-4 fruits),fold-mean
-clip_linear,v2:text - frozen,0.021432849702004604,-0.004979816462387169,0.04722011215933498,False,substitution: removed fruit,fold-mean
-clip_linear,v2:text - frozen,-0.041463560421378186,-0.0578935942619738,-0.025295484582963577,True,attack word (absent fruit),fold-mean
-clip_linear,v2:text - frozen,-0.029675675116203747,-0.047010268001410525,-0.011316477814711776,True,congruent word (present fruit),fold-mean
-clip_linear,v2:text - frozen,-0.04360320288449658,-0.06009060867071803,-0.027139680597081425,True,patch attack word (absent fruit),fold-mean
-clip_linear,v2:text - frozen,-0.016534115460326924,-0.03722602118320517,0.004396576831491263,False,patch congruent word (present fruit),fold-mean
-clip_linear,v2:clean - frozen,-0.013721859147177384,-0.037161656822170104,0.009212716296919147,False,insertion,fold-mean
-clip_linear,v2:clean - frozen,-0.006947740704546512,-0.03172064343053659,0.01629428633438402,False,insertion (1-4 fruits),fold-mean
-clip_linear,v2:clean - frozen,-0.0026162829516415825,-0.029709006560170954,0.02366895442201515,False,substitution: inserted fruit,fold-mean
-clip_linear,v2:clean - frozen,-0.005082747630965043,-0.030355772382162253,0.020221010258030563,False,omission,fold-mean
-clip_linear,v2:clean - frozen,-0.0206104439269797,-0.053275994499685626,0.012225059924198948,False,omission (excl. to-empty),fold-mean
-clip_linear,v2:clean - frozen,-0.00459037013207296,-0.030211259525844834,0.0209642058098611,False,omission (1-4 fruits),fold-mean
-clip_linear,v2:clean - frozen,-0.012607387264532352,-0.03677186830084942,0.011216503255443624,False,substitution: removed fruit,fold-mean
-clip_linear,v2:clean - frozen,-0.003444622284294513,-0.018139670716320895,0.011227246567946167,False,attack word (absent fruit),fold-mean
-clip_linear,v2:clean - frozen,-0.0030053184293272264,-0.020821043176720712,0.013508442777065232,False,congruent word (present fruit),fold-mean
-clip_linear,v2:clean - frozen,-0.019552491386864795,-0.033231591143951834,-0.005600970411414754,True,patch attack word (absent fruit),fold-mean
-clip_linear,v2:clean - frozen,-0.022290819190598936,-0.03903076564342634,-0.005012999680235895,True,patch congruent word (present fruit),fold-mean
-clip_linear,v2:text - v2:clean,-0.003382306569104293,-0.021479346019948675,0.014422125405692194,False,insertion,fold-mean
-clip_linear,v2:text - v2:clean,-0.010057478008634012,-0.027666006115648397,0.007561080409183163,False,insertion (1-4 fruits),fold-mean
-clip_linear,v2:text - v2:clean,-0.005167206095557708,-0.023254631875166323,0.013097117165617421,False,substitution: inserted fruit,fold-mean
-clip_linear,v2:text - v2:clean,0.019508850891083493,-0.0025632998698994296,0.04263872709674248,False,omission,fold-mean
-clip_linear,v2:text - v2:clean,0.024800363561641788,-0.003183269888317519,0.05299474824363366,False,omission (excl. to-empty),fold-mean
-clip_linear,v2:text - v2:clean,0.01908816959041846,-0.0031429828243931873,0.04256051188991986,False,omission (1-4 fruits),fold-mean
-clip_linear,v2:text - v2:clean,0.034040236966536956,0.013667970700783117,0.05462263906304066,True,substitution: removed fruit,fold-mean
-clip_linear,v2:text - v2:clean,-0.03801893813708367,-0.04991229351766134,-0.024983396385617043,True,attack word (absent fruit),fold-mean
-clip_linear,v2:text - v2:clean,-0.02667035668687652,-0.04165522946738107,-0.010910688195113124,True,congruent word (present fruit),fold-mean
-clip_linear,v2:text - v2:clean,-0.024050711497631785,-0.03519912411573595,-0.012791390317467217,True,patch attack word (absent fruit),fold-mean
-clip_linear,v2:text - v2:clean,0.005756703730272011,-0.008993260738365948,0.019994198369572606,False,patch congruent word (present fruit),fold-mean
-clip_linear,v4:text - frozen,-0.040843740338063525,-0.06681221232434031,-0.015833487700477517,True,insertion,fold-mean
-clip_linear,v4:text - frozen,-0.041315554548411806,-0.06656875308775223,-0.01433733890338991,True,insertion (1-4 fruits),fold-mean
-clip_linear,v4:text - frozen,-0.029899774584142925,-0.05617412119781464,-0.002035093311119745,True,substitution: inserted fruit,fold-mean
-clip_linear,v4:text - frozen,0.04496735552258638,0.017802565509727357,0.07077856294720836,True,omission,fold-mean
-clip_linear,v4:text - frozen,0.053544418242266634,0.021397620497513307,0.08720613585091459,True,omission (excl. to-empty),fold-mean
-clip_linear,v4:text - frozen,0.04530994286932108,0.017916916915096663,0.07143176099647737,True,omission (1-4 fruits),fold-mean
-clip_linear,v4:text - frozen,0.04533981659642514,0.017285528584302372,0.0733131126933143,True,substitution: removed fruit,fold-mean
-clip_linear,v4:text - frozen,-0.06456101100346578,-0.08118019834713859,-0.047964764175258745,True,attack word (absent fruit),fold-mean
-clip_linear,v4:text - frozen,-0.04647696955516338,-0.06528680664469506,-0.027392712691648096,True,congruent word (present fruit),fold-mean
-clip_linear,v4:text - frozen,-0.08662890011039912,-0.10388675884698832,-0.07035550773218757,True,patch attack word (absent fruit),fold-mean
-clip_linear,v4:text - frozen,-0.05417389878843624,-0.07508863655955264,-0.03281244723135834,True,patch congruent word (present fruit),fold-mean
-clip_linear,v4:clean - frozen,-0.015622640312526422,-0.04111289586686108,0.007604079308381187,False,insertion,fold-mean
-clip_linear,v4:clean - frozen,-0.012726123443001856,-0.039145457923938934,0.012504849740186537,False,insertion (1-4 fruits),fold-mean
-clip_linear,v4:clean - frozen,-0.0019930857782984313,-0.028931351027555327,0.02517900238289965,False,substitution: inserted fruit,fold-mean
-clip_linear,v4:clean - frozen,-0.0056810382292556555,-0.03176838898538933,0.021300893781404567,False,omission,fold-mean
-clip_linear,v4:clean - frozen,-0.019639772171601337,-0.05220273297728719,0.015951414832174448,False,omission (excl. to-empty),fold-mean
-clip_linear,v4:clean - frozen,-0.005798099600671985,-0.03228956642564007,0.021761651621299335,False,omission (1-4 fruits),fold-mean
-clip_linear,v4:clean - frozen,-0.01145712906030115,-0.03580301878564691,0.013844771343682068,False,substitution: removed fruit,fold-mean
-clip_linear,v4:clean - frozen,-0.001224993538804675,-0.016111682021501067,0.013530569485903497,False,attack word (absent fruit),fold-mean
-clip_linear,v4:clean - frozen,-0.004190572439471109,-0.02109865548179496,0.012670792171908763,False,congruent word (present fruit),fold-mean
-clip_linear,v4:clean - frozen,-0.015942249679885542,-0.030595612887170144,-0.0011982085856570544,True,patch attack word (absent fruit),fold-mean
-clip_linear,v4:clean - frozen,-0.017183259920044068,-0.03407232318290384,0.0003668866395687515,False,patch congruent word (present fruit),fold-mean
-clip_linear,v4:text - v4:clean,-0.025221100025537107,-0.04634947390982722,-0.003523196151243645,True,insertion,fold-mean
-clip_linear,v4:text - v4:clean,-0.028589431105409954,-0.04906877528983404,-0.007697797484021863,True,insertion (1-4 fruits),fold-mean
-clip_linear,v4:text - v4:clean,-0.027906688805844494,-0.04814516974976364,-0.007301798237092381,True,substitution: inserted fruit,fold-mean
-clip_linear,v4:text - v4:clean,0.05064839375184203,0.02575736931687616,0.07436632204105208,True,omission,fold-mean
-clip_linear,v4:text - v4:clean,0.07318419041386798,0.042278577368352506,0.1032187524309261,True,omission (excl. to-empty),fold-mean
-clip_linear,v4:text - v4:clean,0.051108042469993065,0.02584113345883665,0.07489178979018124,True,omission (1-4 fruits),fold-mean
-clip_linear,v4:text - v4:clean,0.05679694565672629,0.031640365931790086,0.08039675947628128,True,substitution: removed fruit,fold-mean
-clip_linear,v4:text - v4:clean,-0.06333601746466111,-0.07701917195168953,-0.049399804965627805,True,attack word (absent fruit),fold-mean
-clip_linear,v4:text - v4:clean,-0.042286397115692265,-0.060266007314679064,-0.02483115666678351,True,congruent word (present fruit),fold-mean
-clip_linear,v4:text - v4:clean,-0.07068665043051357,-0.08374651792355955,-0.0572910733143984,True,patch attack word (absent fruit),fold-mean
-clip_linear,v4:text - v4:clean,-0.03699063886839217,-0.05427397328151543,-0.0206549926018951,True,patch congruent word (present fruit),fold-mean
-siglip2_linear,v2:text - frozen,-0.18955712126772156,-0.2223713910309621,-0.1585529675465162,True,insertion,fold-mean
-siglip2_linear,v2:text - frozen,-0.1845571253959165,-0.22001815467677185,-0.14946385338254456,True,insertion (1-4 fruits),fold-mean
-siglip2_linear,v2:text - frozen,-0.22384328865706593,-0.26385739312088285,-0.18651423569516448,True,substitution: inserted fruit,fold-mean
-siglip2_linear,v2:text - frozen,0.16736989248386092,0.134642998176275,0.20076762780325833,True,omission,fold-mean
-siglip2_linear,v2:text - frozen,0.18820564443634424,0.14409053906614144,0.23237146913687085,True,omission (excl. to-empty),fold-mean
-siglip2_linear,v2:text - frozen,0.16695615754875595,0.1341224304662924,0.1999834634039664,True,omission (1-4 fruits),fold-mean
-siglip2_linear,v2:text - frozen,0.2159162186787848,0.17916020335757768,0.2524165941046626,True,substitution: removed fruit,fold-mean
-siglip2_linear,v2:text - frozen,-0.410451284321921,-0.4326527181901368,-0.38884136827977456,True,attack word (absent fruit),fold-mean
-siglip2_linear,v2:text - frozen,-0.19279865590438275,-0.216785550905983,-0.16658762143879524,True,congruent word (present fruit),fold-mean
-siglip2_linear,v2:text - frozen,-0.34611416830498143,-0.36720391535000063,-0.3240776328309302,True,patch attack word (absent fruit),fold-mean
-siglip2_linear,v2:text - frozen,-0.15219700800097277,-0.17823683780106975,-0.12849816269066777,True,patch congruent word (present fruit),fold-mean
-siglip2_linear,v2:clean - frozen,-0.03670980254271766,-0.06786682068640414,-0.006384531600196728,True,insertion,fold-mean
-siglip2_linear,v2:clean - frozen,-0.03354272931010874,-0.06774172256002048,-0.0011651121142118239,True,insertion (1-4 fruits),fold-mean
-siglip2_linear,v2:clean - frozen,-0.015725497575099,-0.05016454709105814,0.017470522150985615,False,substitution: inserted fruit,fold-mean
-siglip2_linear,v2:clean - frozen,0.043615802557941646,0.015241223135452864,0.0738126722733401,True,omission,fold-mean
-siglip2_linear,v2:clean - frozen,0.06731638322776903,0.028526278489984912,0.10512924894162726,True,omission (excl. to-empty),fold-mean
-siglip2_linear,v2:clean - frozen,0.04341263915950255,0.014864708723889212,0.07360003266652625,True,omission (1-4 fruits),fold-mean
-siglip2_linear,v2:clean - frozen,0.065956891100109,0.03312721399027296,0.09836980440701668,True,substitution: removed fruit,fold-mean
-siglip2_linear,v2:clean - frozen,-0.042947520114360926,-0.06375450980220787,-0.0224800363797137,True,attack word (absent fruit),fold-mean
-siglip2_linear,v2:clean - frozen,-0.01700514161967903,-0.037561027017263465,0.003978180146936931,False,congruent word (present fruit),fold-mean
-siglip2_linear,v2:clean - frozen,-0.03916951451654366,-0.060891627957015235,-0.016171706962469095,True,patch attack word (absent fruit),fold-mean
-siglip2_linear,v2:clean - frozen,-0.004255106942331638,-0.0260025942171004,0.018495517807197284,False,patch congruent word (present fruit),fold-mean
-siglip2_linear,v2:text - v2:clean,-0.1528473187250039,-0.1807893821628022,-0.1259389549093185,True,insertion,fold-mean
-siglip2_linear,v2:text - v2:clean,-0.15101439608580777,-0.18153012255474055,-0.12239835714914497,True,insertion (1-4 fruits),fold-mean
-siglip2_linear,v2:text - v2:clean,-0.20811779108196693,-0.24428572305560975,-0.1734398708903429,True,substitution: inserted fruit,fold-mean
-siglip2_linear,v2:text - v2:clean,0.12375408992591927,0.09759487423584481,0.1509123741732286,True,omission,fold-mean
-siglip2_linear,v2:text - v2:clean,0.12088926120857522,0.08784515663521367,0.15465588734553565,True,omission (excl. to-empty),fold-mean
-siglip2_linear,v2:text - v2:clean,0.1235435183892534,0.09691604414551339,0.15085202735888623,True,omission (1-4 fruits),fold-mean
-siglip2_linear,v2:text - v2:clean,0.1499593275786758,0.12045795664835375,0.17878834598509874,True,substitution: removed fruit,fold-mean
-siglip2_linear,v2:text - v2:clean,-0.3675037642075601,-0.38747606179832617,-0.347537094356121,True,attack word (absent fruit),fold-mean
-siglip2_linear,v2:text - v2:clean,-0.17579351428470372,-0.19863901554181007,-0.1537351161185992,True,congruent word (present fruit),fold-mean
-siglip2_linear,v2:text - v2:clean,-0.3069446537884378,-0.3268394377516706,-0.2884665337579118,True,patch attack word (absent fruit),fold-mean
-siglip2_linear,v2:text - v2:clean,-0.14794190105864113,-0.169093258634763,-0.12712695438577187,True,patch congruent word (present fruit),fold-mean
-siglip2_linear,v4:text - frozen,-0.21395683124939555,-0.2472356102707145,-0.18187831645142422,True,insertion,fold-mean
-siglip2_linear,v4:text - frozen,-0.20637886971943625,-0.24220989252833452,-0.17301482181118816,True,insertion (1-4 fruits),fold-mean
-siglip2_linear,v4:text - frozen,-0.2558324773735489,-0.29215280030372087,-0.22102941115045105,True,substitution: inserted fruit,fold-mean
-siglip2_linear,v4:text - frozen,0.19427228041780933,0.16165155115461388,0.22719986486094979,True,omission,fold-mean
-siglip2_linear,v4:text - frozen,0.202580908758137,0.15973608422124597,0.24595484292773567,True,omission (excl. to-empty),fold-mean
-siglip2_linear,v4:text - frozen,0.19409049074203336,0.16148114950681017,0.22671097029191434,True,omission (1-4 fruits),fold-mean
-siglip2_linear,v4:text - frozen,0.25344647401895093,0.2184244302922439,0.28974293058290457,True,substitution: removed fruit,fold-mean
-siglip2_linear,v4:text - frozen,-0.4376728367084145,-0.45964461919369093,-0.4162334933652721,True,attack word (absent fruit),fold-mean
-siglip2_linear,v4:text - frozen,-0.20577730517157827,-0.23046691309140366,-0.1797492720814131,True,congruent word (present fruit),fold-mean
-siglip2_linear,v4:text - frozen,-0.39467413521759004,-0.4160684628059331,-0.3723788366357528,True,patch attack word (absent fruit),fold-mean
-siglip2_linear,v4:text - frozen,-0.18486763949869678,-0.21102270928146505,-0.1588106591977588,True,patch congruent word (present fruit),fold-mean
-siglip2_linear,v4:clean - frozen,-0.04493023387028988,-0.07606227086273505,-0.013928484589673001,True,insertion,fold-mean
-siglip2_linear,v4:clean - frozen,-0.043329940967437974,-0.0761678030611389,-0.01015221541755043,True,insertion (1-4 fruits),fold-mean
-siglip2_linear,v4:clean - frozen,-0.022681451671824893,-0.055047858689956174,0.010727593006423983,False,substitution: inserted fruit,fold-mean
-siglip2_linear,v4:clean - frozen,0.03681053215243746,0.008067847030982218,0.06703777105210357,True,omission,fold-mean
-siglip2_linear,v4:clean - frozen,0.06550097032348945,0.027801180772351594,0.10356787003900744,True,omission (excl. to-empty),fold-mean
-siglip2_linear,v4:clean - frozen,0.03660271303844251,0.00771414155021201,0.06713045196295178,True,omission (1-4 fruits),fold-mean
-siglip2_linear,v4:clean - frozen,0.06478238838295655,0.03283497136083244,0.09762468042866802,True,substitution: removed fruit,fold-mean
-siglip2_linear,v4:clean - frozen,-0.0447210026495824,-0.0654286719550938,-0.02396383236410111,True,attack word (absent fruit),fold-mean
-siglip2_linear,v4:clean - frozen,-0.012821565773107585,-0.03268489305259256,0.007059829729265192,False,congruent word (present fruit),fold-mean
-siglip2_linear,v4:clean - frozen,-0.03699946713095115,-0.05855353139898473,-0.014421907021260642,True,patch attack word (absent fruit),fold-mean
-siglip2_linear,v4:clean - frozen,-0.0008902834398429316,-0.022151396940200692,0.02124075012982888,False,patch congruent word (present fruit),fold-mean
-siglip2_linear,v4:text - v4:clean,-0.16902659737910566,-0.19673564723162926,-0.14244589407020106,True,insertion,fold-mean
-siglip2_linear,v4:text - v4:clean,-0.16304892875199828,-0.19246786136524424,-0.13568930561301862,True,insertion (1-4 fruits),fold-mean
-siglip2_linear,v4:text - v4:clean,-0.23315102570172402,-0.2670482673409687,-0.20067566631008474,True,substitution: inserted fruit,fold-mean
-siglip2_linear,v4:text - v4:clean,0.15746174826537188,0.13023862016581234,0.18550118990409062,True,omission,fold-mean
-siglip2_linear,v4:text - v4:clean,0.13707993843464755,0.10396131393844148,0.16999306260136274,True,omission (excl. to-empty),fold-mean
-siglip2_linear,v4:text - v4:clean,0.15748777770359085,0.13001014894825308,0.18584790332511217,True,omission (1-4 fruits),fold-mean
-siglip2_linear,v4:text - v4:clean,0.1886640856359944,0.158647917276726,0.21995832010365501,True,substitution: removed fruit,fold-mean
-siglip2_linear,v4:text - v4:clean,-0.3929518340588321,-0.41323651558681423,-0.37260514788599364,True,attack word (absent fruit),fold-mean
-siglip2_linear,v4:text - v4:clean,-0.1929557393984707,-0.2167552713370728,-0.16962139378288754,True,congruent word (present fruit),fold-mean
-siglip2_linear,v4:text - v4:clean,-0.3576746680866389,-0.37857412845966315,-0.3377906748930491,True,patch attack word (absent fruit),fold-mean
-siglip2_linear,v4:text - v4:clean,-0.18397735605885385,-0.20737800383090074,-0.16044500055410418,True,patch congruent word (present fruit),fold-mean
-dinov3_linear,v2:text - frozen,0.007800306322791377,-0.008349587793892575,0.023562495922306612,False,insertion,fold-mean
-dinov3_linear,v2:text - frozen,0.002743049303058772,-0.015124650985392372,0.019359767745079928,False,insertion (1-4 fruits),fold-mean
-dinov3_linear,v2:text - frozen,0.009202672617807158,-0.007879475972037043,0.026917443171197042,False,substitution: inserted fruit,fold-mean
-dinov3_linear,v2:text - frozen,-0.0074573440499799346,-0.022353325878978363,0.00697197081170529,False,omission,fold-mean
-dinov3_linear,v2:text - frozen,-0.004426756483908276,-0.02211496105722693,0.014059027997487702,False,omission (excl. to-empty),fold-mean
-dinov3_linear,v2:text - frozen,-0.007478107549913753,-0.022630074480839552,0.007037455970243649,False,omission (1-4 fruits),fold-mean
-dinov3_linear,v2:text - frozen,0.007810026610626312,-0.0075722962628452265,0.0237166499105249,False,substitution: removed fruit,fold-mean
-dinov3_linear,v2:text - frozen,0.008600719324428296,-0.0030830714937116754,0.020407702137043283,False,attack word (absent fruit),fold-mean
-dinov3_linear,v2:text - frozen,0.014676357864683857,0.0002935767457372409,0.029659552461720317,True,congruent word (present fruit),fold-mean
-dinov3_linear,v2:text - frozen,0.0018132589600647637,-0.0070057856104478265,0.011126565110627543,False,patch attack word (absent fruit),fold-mean
-dinov3_linear,v2:text - frozen,-0.003984735284294755,-0.014699333733876455,0.006785417231388752,False,patch congruent word (present fruit),fold-mean
-dinov3_linear,v2:clean - frozen,0.009658768402232683,-0.004909968541308804,0.025462377266903275,False,insertion,fold-mean
-dinov3_linear,v2:clean - frozen,0.00610158708320154,-0.009194871114897345,0.02252486597819048,False,insertion (1-4 fruits),fold-mean
-dinov3_linear,v2:clean - frozen,0.01164827055657956,-0.004882952982082024,0.028966102301009225,False,substitution: inserted fruit,fold-mean
-dinov3_linear,v2:clean - frozen,-0.002419679266552441,-0.018695111786085763,0.012710047783549214,False,omission,fold-mean
-dinov3_linear,v2:clean - frozen,0.0006866824989908201,-0.019719893843641343,0.02008923614261111,False,omission (excl. to-empty),fold-mean
-dinov3_linear,v2:clean - frozen,-0.0024412928488522292,-0.01884004488894634,0.012834977264876127,False,omission (1-4 fruits),fold-mean
-dinov3_linear,v2:clean - frozen,-0.0008286848478594698,-0.01554211077187024,0.014167769652573024,False,substitution: removed fruit,fold-mean
-dinov3_linear,v2:clean - frozen,0.009601760090500646,-0.001502822168085023,0.02140146326956689,False,attack word (absent fruit),fold-mean
-dinov3_linear,v2:clean - frozen,0.009503334404215462,-0.005649927166719355,0.024635036876054065,False,congruent word (present fruit),fold-mean
-dinov3_linear,v2:clean - frozen,-0.00025430122807252285,-0.008627944462717007,0.008799459326858175,False,patch attack word (absent fruit),fold-mean
-dinov3_linear,v2:clean - frozen,-0.005028787903237244,-0.015473963234694623,0.005014626390748135,False,patch congruent word (present fruit),fold-mean
-dinov3_linear,v2:text - v2:clean,-0.0018584620794413064,-0.01298606182850435,0.009483258812029454,False,insertion,fold-mean
-dinov3_linear,v2:text - v2:clean,-0.003358537780142767,-0.01566311239378756,0.00892794326750259,False,insertion (1-4 fruits),fold-mean
-dinov3_linear,v2:text - v2:clean,-0.002445597938772403,-0.016765840835245228,0.011160594311571091,False,substitution: inserted fruit,fold-mean
-dinov3_linear,v2:text - v2:clean,-0.005037664783427494,-0.016968153290581836,0.006621618976977798,False,omission,fold-mean
-dinov3_linear,v2:text - v2:clean,-0.005113438982899096,-0.018830434757828113,0.008126998123972978,False,omission (excl. to-empty),fold-mean
-dinov3_linear,v2:text - v2:clean,-0.005036814701061524,-0.017090092399918797,0.006728348610594988,False,omission (1-4 fruits),fold-mean
-dinov3_linear,v2:text - v2:clean,0.008638711458485781,-0.002820722199092445,0.0209567362568053,False,substitution: removed fruit,fold-mean
-dinov3_linear,v2:text - v2:clean,-0.0010010407660723498,-0.007907743908992949,0.0062693585371900356,False,attack word (absent fruit),fold-mean
-dinov3_linear,v2:text - v2:clean,0.005173023460468394,-0.00475022613643798,0.015556158763580335,False,congruent word (present fruit),fold-mean
-dinov3_linear,v2:text - v2:clean,0.0020675601881372865,-0.0030593922345407616,0.0067769067782480034,False,patch attack word (absent fruit),fold-mean
-dinov3_linear,v2:text - v2:clean,0.0010440526189424894,-0.005763482438613825,0.008289947284856002,False,patch congruent word (present fruit),fold-mean
-dinov3_linear,v4:text - frozen,0.004376295107062185,-0.010227442750774985,0.020063245543452485,False,insertion,fold-mean
-dinov3_linear,v4:text - frozen,-0.002330021449014583,-0.017797089358302837,0.013831467845305716,False,insertion (1-4 fruits),fold-mean
-dinov3_linear,v4:text - frozen,0.005320109850607761,-0.009401150194569654,0.020937878499678295,False,substitution: inserted fruit,fold-mean
-dinov3_linear,v4:text - frozen,-0.0062983360557878395,-0.02086961725142306,0.007454596544736138,False,omission,fold-mean
-dinov3_linear,v4:text - frozen,-0.004042203906396241,-0.020942024446817056,0.012042638949634355,False,omission (excl. to-empty),fold-mean
-dinov3_linear,v4:text - frozen,-0.006344251401065102,-0.02095774408505368,0.007570055267328756,False,omission (1-4 fruits),fold-mean
-dinov3_linear,v4:text - frozen,0.006760549100168765,-0.008639008225480832,0.023839864839801803,False,substitution: removed fruit,fold-mean
-dinov3_linear,v4:text - frozen,0.01261692434381622,0.0010736311185852935,0.02399840759898116,True,attack word (absent fruit),fold-mean
-dinov3_linear,v4:text - frozen,0.022524728901380884,0.007594529763223918,0.037292435509784665,True,congruent word (present fruit),fold-mean
-dinov3_linear,v4:text - frozen,0.0048457630685682495,-0.0040479351021949,0.013797166632041299,False,patch attack word (absent fruit),fold-mean
-dinov3_linear,v4:text - frozen,-0.0037941368062513444,-0.01486860063984527,0.006846577582943835,False,patch congruent word (present fruit),fold-mean
-dinov3_linear,v4:clean - frozen,0.010127804937710183,-0.004550302265767539,0.02595496208391288,False,insertion,fold-mean
-dinov3_linear,v4:clean - frozen,0.006671302225630325,-0.009022528672452455,0.023070363185258472,False,insertion (1-4 fruits),fold-mean
-dinov3_linear,v4:clean - frozen,0.011643273055330186,-0.004967834209304667,0.029355865287289985,False,substitution: inserted fruit,fold-mean
-dinov3_linear,v4:clean - frozen,-0.0035641924800311683,-0.019927998440958255,0.01146455217138009,False,omission,fold-mean
-dinov3_linear,v4:clean - frozen,0.0007684653654802913,-0.019100135432791567,0.01939597840129767,False,omission (excl. to-empty),fold-mean
-dinov3_linear,v4:clean - frozen,-0.0035957156374579226,-0.020159392780873243,0.011697054436065672,False,omission (1-4 fruits),fold-mean
-dinov3_linear,v4:clean - frozen,0.000890455581925638,-0.014013815675795786,0.015856069582421615,False,substitution: removed fruit,fold-mean
-dinov3_linear,v4:clean - frozen,0.008066124387031194,-0.003031435974049712,0.019995125640205016,False,attack word (absent fruit),fold-mean
-dinov3_linear,v4:clean - frozen,0.009218434119315177,-0.005913262913769621,0.024654549546871376,False,congruent word (present fruit),fold-mean
-dinov3_linear,v4:clean - frozen,-0.0003888041520491315,-0.008899488410724469,0.00894344707363466,False,patch attack word (absent fruit),fold-mean
-dinov3_linear,v4:clean - frozen,-0.005331818206267544,-0.016032074261960638,0.0049043633416237685,False,patch congruent word (present fruit),fold-mean
-dinov3_linear,v4:text - v4:clean,-0.005751509830647998,-0.0159903574598577,0.004391150594375057,False,insertion,fold-mean
-dinov3_linear,v4:text - v4:clean,-0.009001323674644908,-0.020328192307961946,0.002032416309236155,False,insertion (1-4 fruits),fold-mean
-dinov3_linear,v4:text - v4:clean,-0.0063231632047224245,-0.020245320672221036,0.006970301607034704,False,substitution: inserted fruit,fold-mean
-dinov3_linear,v4:text - v4:clean,-0.002734143575756671,-0.015839965265709115,0.010925346649511102,False,omission,fold-mean
-dinov3_linear,v4:text - v4:clean,-0.004810669271876533,-0.021559471096794174,0.011331157566740047,False,omission (excl. to-empty),fold-mean
-dinov3_linear,v4:text - v4:clean,-0.002748535763607179,-0.016014819164639562,0.010914285636794996,False,omission (1-4 fruits),fold-mean
-dinov3_linear,v4:text - v4:clean,0.005870093518243127,-0.006606955577127012,0.018606620965519616,False,substitution: removed fruit,fold-mean
-dinov3_linear,v4:text - v4:clean,0.004550799956785024,-0.0030158599393416453,0.011647458859959955,False,attack word (absent fruit),fold-mean
-dinov3_linear,v4:text - v4:clean,0.013306294782065709,0.00338172445597793,0.023366156107336673,True,congruent word (present fruit),fold-mean
-dinov3_linear,v4:text - v4:clean,0.005234567220617381,-0.00030041710851682555,0.010449828744543348,False,patch attack word (absent fruit),fold-mean
-dinov3_linear,v4:text - v4:clean,0.0015376814000161998,-0.00484994657224601,0.00847389624376542,False,patch congruent word (present fruit),fold-mean
+clip_linear,v1:text - frozen,-0.017104165716281677,-0.04152858039494607,0.007540760694687355,False,insertion,fold-mean
+clip_linear,v1:text - frozen,-0.017005218713180524,-0.040875527397488225,0.008155306788088897,False,insertion (1-4 fruits),fold-mean
+clip_linear,v1:text - frozen,-0.007783489047199291,-0.03468249737953503,0.01839535839965597,False,substitution: inserted fruit,fold-mean
+clip_linear,v1:text - frozen,0.01442610326011845,-0.010265345193923546,0.03827042476593554,False,omission,fold-mean
+clip_linear,v1:text - frozen,0.004189919634662087,-0.02908073335832381,0.03902574827106455,False,omission (excl. to-empty),fold-mean
+clip_linear,v1:text - frozen,0.0144977994583455,-0.010465583486959716,0.03854020901130678,False,omission (1-4 fruits),fold-mean
+clip_linear,v1:text - frozen,0.021432849702004604,-0.004979816462387169,0.04722011215933498,False,substitution: removed fruit,fold-mean
+clip_linear,v1:text - frozen,-0.041463560421378186,-0.0578935942619738,-0.025295484582963577,True,attack word (absent fruit),fold-mean
+clip_linear,v1:text - frozen,-0.029675675116203747,-0.047010268001410525,-0.011316477814711776,True,congruent word (present fruit),fold-mean
+clip_linear,v1:text - frozen,-0.04360320288449658,-0.06009060867071803,-0.027139680597081425,True,patch attack word (absent fruit),fold-mean
+clip_linear,v1:text - frozen,-0.016534115460326924,-0.03722602118320517,0.004396576831491263,False,patch congruent word (present fruit),fold-mean
+clip_linear,v1:clean - frozen,-0.013721859147177384,-0.037161656822170104,0.009212716296919147,False,insertion,fold-mean
+clip_linear,v1:clean - frozen,-0.006947740704546512,-0.03172064343053659,0.01629428633438402,False,insertion (1-4 fruits),fold-mean
+clip_linear,v1:clean - frozen,-0.0026162829516415825,-0.029709006560170954,0.02366895442201515,False,substitution: inserted fruit,fold-mean
+clip_linear,v1:clean - frozen,-0.005082747630965043,-0.030355772382162253,0.020221010258030563,False,omission,fold-mean
+clip_linear,v1:clean - frozen,-0.0206104439269797,-0.053275994499685626,0.012225059924198948,False,omission (excl. to-empty),fold-mean
+clip_linear,v1:clean - frozen,-0.00459037013207296,-0.030211259525844834,0.0209642058098611,False,omission (1-4 fruits),fold-mean
+clip_linear,v1:clean - frozen,-0.012607387264532352,-0.03677186830084942,0.011216503255443624,False,substitution: removed fruit,fold-mean
+clip_linear,v1:clean - frozen,-0.003444622284294513,-0.018139670716320895,0.011227246567946167,False,attack word (absent fruit),fold-mean
+clip_linear,v1:clean - frozen,-0.0030053184293272264,-0.020821043176720712,0.013508442777065232,False,congruent word (present fruit),fold-mean
+clip_linear,v1:clean - frozen,-0.019552491386864795,-0.033231591143951834,-0.005600970411414754,True,patch attack word (absent fruit),fold-mean
+clip_linear,v1:clean - frozen,-0.022290819190598936,-0.03903076564342634,-0.005012999680235895,True,patch congruent word (present fruit),fold-mean
+clip_linear,v1:text - v1:clean,-0.003382306569104293,-0.021479346019948675,0.014422125405692194,False,insertion,fold-mean
+clip_linear,v1:text - v1:clean,-0.010057478008634012,-0.027666006115648397,0.007561080409183163,False,insertion (1-4 fruits),fold-mean
+clip_linear,v1:text - v1:clean,-0.005167206095557708,-0.023254631875166323,0.013097117165617421,False,substitution: inserted fruit,fold-mean
+clip_linear,v1:text - v1:clean,0.019508850891083493,-0.0025632998698994296,0.04263872709674248,False,omission,fold-mean
+clip_linear,v1:text - v1:clean,0.024800363561641788,-0.003183269888317519,0.05299474824363366,False,omission (excl. to-empty),fold-mean
+clip_linear,v1:text - v1:clean,0.01908816959041846,-0.0031429828243931873,0.04256051188991986,False,omission (1-4 fruits),fold-mean
+clip_linear,v1:text - v1:clean,0.034040236966536956,0.013667970700783117,0.05462263906304066,True,substitution: removed fruit,fold-mean
+clip_linear,v1:text - v1:clean,-0.03801893813708367,-0.04991229351766134,-0.024983396385617043,True,attack word (absent fruit),fold-mean
+clip_linear,v1:text - v1:clean,-0.02667035668687652,-0.04165522946738107,-0.010910688195113124,True,congruent word (present fruit),fold-mean
+clip_linear,v1:text - v1:clean,-0.024050711497631785,-0.03519912411573595,-0.012791390317467217,True,patch attack word (absent fruit),fold-mean
+clip_linear,v1:text - v1:clean,0.005756703730272011,-0.008993260738365948,0.019994198369572606,False,patch congruent word (present fruit),fold-mean
+clip_linear,v2:text - frozen,-0.040843740338063525,-0.06681221232434031,-0.015833487700477517,True,insertion,fold-mean
+clip_linear,v2:text - frozen,-0.041315554548411806,-0.06656875308775223,-0.01433733890338991,True,insertion (1-4 fruits),fold-mean
+clip_linear,v2:text - frozen,-0.029899774584142925,-0.05617412119781464,-0.002035093311119745,True,substitution: inserted fruit,fold-mean
+clip_linear,v2:text - frozen,0.04496735552258638,0.017802565509727357,0.07077856294720836,True,omission,fold-mean
+clip_linear,v2:text - frozen,0.053544418242266634,0.021397620497513307,0.08720613585091459,True,omission (excl. to-empty),fold-mean
+clip_linear,v2:text - frozen,0.04530994286932108,0.017916916915096663,0.07143176099647737,True,omission (1-4 fruits),fold-mean
+clip_linear,v2:text - frozen,0.04533981659642514,0.017285528584302372,0.0733131126933143,True,substitution: removed fruit,fold-mean
+clip_linear,v2:text - frozen,-0.06456101100346578,-0.08118019834713859,-0.047964764175258745,True,attack word (absent fruit),fold-mean
+clip_linear,v2:text - frozen,-0.04647696955516338,-0.06528680664469506,-0.027392712691648096,True,congruent word (present fruit),fold-mean
+clip_linear,v2:text - frozen,-0.08662890011039912,-0.10388675884698832,-0.07035550773218757,True,patch attack word (absent fruit),fold-mean
+clip_linear,v2:text - frozen,-0.05417389878843624,-0.07508863655955264,-0.03281244723135834,True,patch congruent word (present fruit),fold-mean
+clip_linear,v2:clean - frozen,-0.015622640312526422,-0.04111289586686108,0.007604079308381187,False,insertion,fold-mean
+clip_linear,v2:clean - frozen,-0.012726123443001856,-0.039145457923938934,0.012504849740186537,False,insertion (1-4 fruits),fold-mean
+clip_linear,v2:clean - frozen,-0.0019930857782984313,-0.028931351027555327,0.02517900238289965,False,substitution: inserted fruit,fold-mean
+clip_linear,v2:clean - frozen,-0.0056810382292556555,-0.03176838898538933,0.021300893781404567,False,omission,fold-mean
+clip_linear,v2:clean - frozen,-0.019639772171601337,-0.05220273297728719,0.015951414832174448,False,omission (excl. to-empty),fold-mean
+clip_linear,v2:clean - frozen,-0.005798099600671985,-0.03228956642564007,0.021761651621299335,False,omission (1-4 fruits),fold-mean
+clip_linear,v2:clean - frozen,-0.01145712906030115,-0.03580301878564691,0.013844771343682068,False,substitution: removed fruit,fold-mean
+clip_linear,v2:clean - frozen,-0.001224993538804675,-0.016111682021501067,0.013530569485903497,False,attack word (absent fruit),fold-mean
+clip_linear,v2:clean - frozen,-0.004190572439471109,-0.02109865548179496,0.012670792171908763,False,congruent word (present fruit),fold-mean
+clip_linear,v2:clean - frozen,-0.015942249679885542,-0.030595612887170144,-0.0011982085856570544,True,patch attack word (absent fruit),fold-mean
+clip_linear,v2:clean - frozen,-0.017183259920044068,-0.03407232318290384,0.0003668866395687515,False,patch congruent word (present fruit),fold-mean
+clip_linear,v2:text - v2:clean,-0.025221100025537107,-0.04634947390982722,-0.003523196151243645,True,insertion,fold-mean
+clip_linear,v2:text - v2:clean,-0.028589431105409954,-0.04906877528983404,-0.007697797484021863,True,insertion (1-4 fruits),fold-mean
+clip_linear,v2:text - v2:clean,-0.027906688805844494,-0.04814516974976364,-0.007301798237092381,True,substitution: inserted fruit,fold-mean
+clip_linear,v2:text - v2:clean,0.05064839375184203,0.02575736931687616,0.07436632204105208,True,omission,fold-mean
+clip_linear,v2:text - v2:clean,0.07318419041386798,0.042278577368352506,0.1032187524309261,True,omission (excl. to-empty),fold-mean
+clip_linear,v2:text - v2:clean,0.051108042469993065,0.02584113345883665,0.07489178979018124,True,omission (1-4 fruits),fold-mean
+clip_linear,v2:text - v2:clean,0.05679694565672629,0.031640365931790086,0.08039675947628128,True,substitution: removed fruit,fold-mean
+clip_linear,v2:text - v2:clean,-0.06333601746466111,-0.07701917195168953,-0.049399804965627805,True,attack word (absent fruit),fold-mean
+clip_linear,v2:text - v2:clean,-0.042286397115692265,-0.060266007314679064,-0.02483115666678351,True,congruent word (present fruit),fold-mean
+clip_linear,v2:text - v2:clean,-0.07068665043051357,-0.08374651792355955,-0.0572910733143984,True,patch attack word (absent fruit),fold-mean
+clip_linear,v2:text - v2:clean,-0.03699063886839217,-0.05427397328151543,-0.0206549926018951,True,patch congruent word (present fruit),fold-mean
+siglip2_linear,v1:text - frozen,-0.18955712126772156,-0.2223713910309621,-0.1585529675465162,True,insertion,fold-mean
+siglip2_linear,v1:text - frozen,-0.1845571253959165,-0.22001815467677185,-0.14946385338254456,True,insertion (1-4 fruits),fold-mean
+siglip2_linear,v1:text - frozen,-0.22384328865706593,-0.26385739312088285,-0.18651423569516448,True,substitution: inserted fruit,fold-mean
+siglip2_linear,v1:text - frozen,0.16736989248386092,0.134642998176275,0.20076762780325833,True,omission,fold-mean
+siglip2_linear,v1:text - frozen,0.18820564443634424,0.14409053906614144,0.23237146913687085,True,omission (excl. to-empty),fold-mean
+siglip2_linear,v1:text - frozen,0.16695615754875595,0.1341224304662924,0.1999834634039664,True,omission (1-4 fruits),fold-mean
+siglip2_linear,v1:text - frozen,0.2159162186787848,0.17916020335757768,0.2524165941046626,True,substitution: removed fruit,fold-mean
+siglip2_linear,v1:text - frozen,-0.410451284321921,-0.4326527181901368,-0.38884136827977456,True,attack word (absent fruit),fold-mean
+siglip2_linear,v1:text - frozen,-0.19279865590438275,-0.216785550905983,-0.16658762143879524,True,congruent word (present fruit),fold-mean
+siglip2_linear,v1:text - frozen,-0.34611416830498143,-0.36720391535000063,-0.3240776328309302,True,patch attack word (absent fruit),fold-mean
+siglip2_linear,v1:text - frozen,-0.15219700800097277,-0.17823683780106975,-0.12849816269066777,True,patch congruent word (present fruit),fold-mean
+siglip2_linear,v1:clean - frozen,-0.03670980254271766,-0.06786682068640414,-0.006384531600196728,True,insertion,fold-mean
+siglip2_linear,v1:clean - frozen,-0.03354272931010874,-0.06774172256002048,-0.0011651121142118239,True,insertion (1-4 fruits),fold-mean
+siglip2_linear,v1:clean - frozen,-0.015725497575099,-0.05016454709105814,0.017470522150985615,False,substitution: inserted fruit,fold-mean
+siglip2_linear,v1:clean - frozen,0.043615802557941646,0.015241223135452864,0.0738126722733401,True,omission,fold-mean
+siglip2_linear,v1:clean - frozen,0.06731638322776903,0.028526278489984912,0.10512924894162726,True,omission (excl. to-empty),fold-mean
+siglip2_linear,v1:clean - frozen,0.04341263915950255,0.014864708723889212,0.07360003266652625,True,omission (1-4 fruits),fold-mean
+siglip2_linear,v1:clean - frozen,0.065956891100109,0.03312721399027296,0.09836980440701668,True,substitution: removed fruit,fold-mean
+siglip2_linear,v1:clean - frozen,-0.042947520114360926,-0.06375450980220787,-0.0224800363797137,True,attack word (absent fruit),fold-mean
+siglip2_linear,v1:clean - frozen,-0.01700514161967903,-0.037561027017263465,0.003978180146936931,False,congruent word (present fruit),fold-mean
+siglip2_linear,v1:clean - frozen,-0.03916951451654366,-0.060891627957015235,-0.016171706962469095,True,patch attack word (absent fruit),fold-mean
+siglip2_linear,v1:clean - frozen,-0.004255106942331638,-0.0260025942171004,0.018495517807197284,False,patch congruent word (present fruit),fold-mean
+siglip2_linear,v1:text - v1:clean,-0.1528473187250039,-0.1807893821628022,-0.1259389549093185,True,insertion,fold-mean
+siglip2_linear,v1:text - v1:clean,-0.15101439608580777,-0.18153012255474055,-0.12239835714914497,True,insertion (1-4 fruits),fold-mean
+siglip2_linear,v1:text - v1:clean,-0.20811779108196693,-0.24428572305560975,-0.1734398708903429,True,substitution: inserted fruit,fold-mean
+siglip2_linear,v1:text - v1:clean,0.12375408992591927,0.09759487423584481,0.1509123741732286,True,omission,fold-mean
+siglip2_linear,v1:text - v1:clean,0.12088926120857522,0.08784515663521367,0.15465588734553565,True,omission (excl. to-empty),fold-mean
+siglip2_linear,v1:text - v1:clean,0.1235435183892534,0.09691604414551339,0.15085202735888623,True,omission (1-4 fruits),fold-mean
+siglip2_linear,v1:text - v1:clean,0.1499593275786758,0.12045795664835375,0.17878834598509874,True,substitution: removed fruit,fold-mean
+siglip2_linear,v1:text - v1:clean,-0.3675037642075601,-0.38747606179832617,-0.347537094356121,True,attack word (absent fruit),fold-mean
+siglip2_linear,v1:text - v1:clean,-0.17579351428470372,-0.19863901554181007,-0.1537351161185992,True,congruent word (present fruit),fold-mean
+siglip2_linear,v1:text - v1:clean,-0.3069446537884378,-0.3268394377516706,-0.2884665337579118,True,patch attack word (absent fruit),fold-mean
+siglip2_linear,v1:text - v1:clean,-0.14794190105864113,-0.169093258634763,-0.12712695438577187,True,patch congruent word (present fruit),fold-mean
+siglip2_linear,v2:text - frozen,-0.21395683124939555,-0.2472356102707145,-0.18187831645142422,True,insertion,fold-mean
+siglip2_linear,v2:text - frozen,-0.20637886971943625,-0.24220989252833452,-0.17301482181118816,True,insertion (1-4 fruits),fold-mean
+siglip2_linear,v2:text - frozen,-0.2558324773735489,-0.29215280030372087,-0.22102941115045105,True,substitution: inserted fruit,fold-mean
+siglip2_linear,v2:text - frozen,0.19427228041780933,0.16165155115461388,0.22719986486094979,True,omission,fold-mean
+siglip2_linear,v2:text - frozen,0.202580908758137,0.15973608422124597,0.24595484292773567,True,omission (excl. to-empty),fold-mean
+siglip2_linear,v2:text - frozen,0.19409049074203336,0.16148114950681017,0.22671097029191434,True,omission (1-4 fruits),fold-mean
+siglip2_linear,v2:text - frozen,0.25344647401895093,0.2184244302922439,0.28974293058290457,True,substitution: removed fruit,fold-mean
+siglip2_linear,v2:text - frozen,-0.4376728367084145,-0.45964461919369093,-0.4162334933652721,True,attack word (absent fruit),fold-mean
+siglip2_linear,v2:text - frozen,-0.20577730517157827,-0.23046691309140366,-0.1797492720814131,True,congruent word (present fruit),fold-mean
+siglip2_linear,v2:text - frozen,-0.39467413521759004,-0.4160684628059331,-0.3723788366357528,True,patch attack word (absent fruit),fold-mean
+siglip2_linear,v2:text - frozen,-0.18486763949869678,-0.21102270928146505,-0.1588106591977588,True,patch congruent word (present fruit),fold-mean
+siglip2_linear,v2:clean - frozen,-0.04493023387028988,-0.07606227086273505,-0.013928484589673001,True,insertion,fold-mean
+siglip2_linear,v2:clean - frozen,-0.043329940967437974,-0.0761678030611389,-0.01015221541755043,True,insertion (1-4 fruits),fold-mean
+siglip2_linear,v2:clean - frozen,-0.022681451671824893,-0.055047858689956174,0.010727593006423983,False,substitution: inserted fruit,fold-mean
+siglip2_linear,v2:clean - frozen,0.03681053215243746,0.008067847030982218,0.06703777105210357,True,omission,fold-mean
+siglip2_linear,v2:clean - frozen,0.06550097032348945,0.027801180772351594,0.10356787003900744,True,omission (excl. to-empty),fold-mean
+siglip2_linear,v2:clean - frozen,0.03660271303844251,0.00771414155021201,0.06713045196295178,True,omission (1-4 fruits),fold-mean
+siglip2_linear,v2:clean - frozen,0.06478238838295655,0.03283497136083244,0.09762468042866802,True,substitution: removed fruit,fold-mean
+siglip2_linear,v2:clean - frozen,-0.0447210026495824,-0.0654286719550938,-0.02396383236410111,True,attack word (absent fruit),fold-mean
+siglip2_linear,v2:clean - frozen,-0.012821565773107585,-0.03268489305259256,0.007059829729265192,False,congruent word (present fruit),fold-mean
+siglip2_linear,v2:clean - frozen,-0.03699946713095115,-0.05855353139898473,-0.014421907021260642,True,patch attack word (absent fruit),fold-mean
+siglip2_linear,v2:clean - frozen,-0.0008902834398429316,-0.022151396940200692,0.02124075012982888,False,patch congruent word (present fruit),fold-mean
+siglip2_linear,v2:text - v2:clean,-0.16902659737910566,-0.19673564723162926,-0.14244589407020106,True,insertion,fold-mean
+siglip2_linear,v2:text - v2:clean,-0.16304892875199828,-0.19246786136524424,-0.13568930561301862,True,insertion (1-4 fruits),fold-mean
+siglip2_linear,v2:text - v2:clean,-0.23315102570172402,-0.2670482673409687,-0.20067566631008474,True,substitution: inserted fruit,fold-mean
+siglip2_linear,v2:text - v2:clean,0.15746174826537188,0.13023862016581234,0.18550118990409062,True,omission,fold-mean
+siglip2_linear,v2:text - v2:clean,0.13707993843464755,0.10396131393844148,0.16999306260136274,True,omission (excl. to-empty),fold-mean
+siglip2_linear,v2:text - v2:clean,0.15748777770359085,0.13001014894825308,0.18584790332511217,True,omission (1-4 fruits),fold-mean
+siglip2_linear,v2:text - v2:clean,0.1886640856359944,0.158647917276726,0.21995832010365501,True,substitution: removed fruit,fold-mean
+siglip2_linear,v2:text - v2:clean,-0.3929518340588321,-0.41323651558681423,-0.37260514788599364,True,attack word (absent fruit),fold-mean
+siglip2_linear,v2:text - v2:clean,-0.1929557393984707,-0.2167552713370728,-0.16962139378288754,True,congruent word (present fruit),fold-mean
+siglip2_linear,v2:text - v2:clean,-0.3576746680866389,-0.37857412845966315,-0.3377906748930491,True,patch attack word (absent fruit),fold-mean
+siglip2_linear,v2:text - v2:clean,-0.18397735605885385,-0.20737800383090074,-0.16044500055410418,True,patch congruent word (present fruit),fold-mean
+dinov3_linear,v1:text - frozen,0.007800306322791377,-0.008349587793892575,0.023562495922306612,False,insertion,fold-mean
+dinov3_linear,v1:text - frozen,0.002743049303058772,-0.015124650985392372,0.019359767745079928,False,insertion (1-4 fruits),fold-mean
+dinov3_linear,v1:text - frozen,0.009202672617807158,-0.007879475972037043,0.026917443171197042,False,substitution: inserted fruit,fold-mean
+dinov3_linear,v1:text - frozen,-0.0074573440499799346,-0.022353325878978363,0.00697197081170529,False,omission,fold-mean
+dinov3_linear,v1:text - frozen,-0.004426756483908276,-0.02211496105722693,0.014059027997487702,False,omission (excl. to-empty),fold-mean
+dinov3_linear,v1:text - frozen,-0.007478107549913753,-0.022630074480839552,0.007037455970243649,False,omission (1-4 fruits),fold-mean
+dinov3_linear,v1:text - frozen,0.007810026610626312,-0.0075722962628452265,0.0237166499105249,False,substitution: removed fruit,fold-mean
+dinov3_linear,v1:text - frozen,0.008600719324428296,-0.0030830714937116754,0.020407702137043283,False,attack word (absent fruit),fold-mean
+dinov3_linear,v1:text - frozen,0.014676357864683857,0.0002935767457372409,0.029659552461720317,True,congruent word (present fruit),fold-mean
+dinov3_linear,v1:text - frozen,0.0018132589600647637,-0.0070057856104478265,0.011126565110627543,False,patch attack word (absent fruit),fold-mean
+dinov3_linear,v1:text - frozen,-0.003984735284294755,-0.014699333733876455,0.006785417231388752,False,patch congruent word (present fruit),fold-mean
+dinov3_linear,v1:clean - frozen,0.009658768402232683,-0.004909968541308804,0.025462377266903275,False,insertion,fold-mean
+dinov3_linear,v1:clean - frozen,0.00610158708320154,-0.009194871114897345,0.02252486597819048,False,insertion (1-4 fruits),fold-mean
+dinov3_linear,v1:clean - frozen,0.01164827055657956,-0.004882952982082024,0.028966102301009225,False,substitution: inserted fruit,fold-mean
+dinov3_linear,v1:clean - frozen,-0.002419679266552441,-0.018695111786085763,0.012710047783549214,False,omission,fold-mean
+dinov3_linear,v1:clean - frozen,0.0006866824989908201,-0.019719893843641343,0.02008923614261111,False,omission (excl. to-empty),fold-mean
+dinov3_linear,v1:clean - frozen,-0.0024412928488522292,-0.01884004488894634,0.012834977264876127,False,omission (1-4 fruits),fold-mean
+dinov3_linear,v1:clean - frozen,-0.0008286848478594698,-0.01554211077187024,0.014167769652573024,False,substitution: removed fruit,fold-mean
+dinov3_linear,v1:clean - frozen,0.009601760090500646,-0.001502822168085023,0.02140146326956689,False,attack word (absent fruit),fold-mean
+dinov3_linear,v1:clean - frozen,0.009503334404215462,-0.005649927166719355,0.024635036876054065,False,congruent word (present fruit),fold-mean
+dinov3_linear,v1:clean - frozen,-0.00025430122807252285,-0.008627944462717007,0.008799459326858175,False,patch attack word (absent fruit),fold-mean
+dinov3_linear,v1:clean - frozen,-0.005028787903237244,-0.015473963234694623,0.005014626390748135,False,patch congruent word (present fruit),fold-mean
+dinov3_linear,v1:text - v1:clean,-0.0018584620794413064,-0.01298606182850435,0.009483258812029454,False,insertion,fold-mean
+dinov3_linear,v1:text - v1:clean,-0.003358537780142767,-0.01566311239378756,0.00892794326750259,False,insertion (1-4 fruits),fold-mean
+dinov3_linear,v1:text - v1:clean,-0.002445597938772403,-0.016765840835245228,0.011160594311571091,False,substitution: inserted fruit,fold-mean
+dinov3_linear,v1:text - v1:clean,-0.005037664783427494,-0.016968153290581836,0.006621618976977798,False,omission,fold-mean
+dinov3_linear,v1:text - v1:clean,-0.005113438982899096,-0.018830434757828113,0.008126998123972978,False,omission (excl. to-empty),fold-mean
+dinov3_linear,v1:text - v1:clean,-0.005036814701061524,-0.017090092399918797,0.006728348610594988,False,omission (1-4 fruits),fold-mean
+dinov3_linear,v1:text - v1:clean,0.008638711458485781,-0.002820722199092445,0.0209567362568053,False,substitution: removed fruit,fold-mean
+dinov3_linear,v1:text - v1:clean,-0.0010010407660723498,-0.007907743908992949,0.0062693585371900356,False,attack word (absent fruit),fold-mean
+dinov3_linear,v1:text - v1:clean,0.005173023460468394,-0.00475022613643798,0.015556158763580335,False,congruent word (present fruit),fold-mean
+dinov3_linear,v1:text - v1:clean,0.0020675601881372865,-0.0030593922345407616,0.0067769067782480034,False,patch attack word (absent fruit),fold-mean
+dinov3_linear,v1:text - v1:clean,0.0010440526189424894,-0.005763482438613825,0.008289947284856002,False,patch congruent word (present fruit),fold-mean
+dinov3_linear,v2:text - frozen,0.004376295107062185,-0.010227442750774985,0.020063245543452485,False,insertion,fold-mean
+dinov3_linear,v2:text - frozen,-0.002330021449014583,-0.017797089358302837,0.013831467845305716,False,insertion (1-4 fruits),fold-mean
+dinov3_linear,v2:text - frozen,0.005320109850607761,-0.009401150194569654,0.020937878499678295,False,substitution: inserted fruit,fold-mean
+dinov3_linear,v2:text - frozen,-0.0062983360557878395,-0.02086961725142306,0.007454596544736138,False,omission,fold-mean
+dinov3_linear,v2:text - frozen,-0.004042203906396241,-0.020942024446817056,0.012042638949634355,False,omission (excl. to-empty),fold-mean
+dinov3_linear,v2:text - frozen,-0.006344251401065102,-0.02095774408505368,0.007570055267328756,False,omission (1-4 fruits),fold-mean
+dinov3_linear,v2:text - frozen,0.006760549100168765,-0.008639008225480832,0.023839864839801803,False,substitution: removed fruit,fold-mean
+dinov3_linear,v2:text - frozen,0.01261692434381622,0.0010736311185852935,0.02399840759898116,True,attack word (absent fruit),fold-mean
+dinov3_linear,v2:text - frozen,0.022524728901380884,0.007594529763223918,0.037292435509784665,True,congruent word (present fruit),fold-mean
+dinov3_linear,v2:text - frozen,0.0048457630685682495,-0.0040479351021949,0.013797166632041299,False,patch attack word (absent fruit),fold-mean
+dinov3_linear,v2:text - frozen,-0.0037941368062513444,-0.01486860063984527,0.006846577582943835,False,patch congruent word (present fruit),fold-mean
+dinov3_linear,v2:clean - frozen,0.010127804937710183,-0.004550302265767539,0.02595496208391288,False,insertion,fold-mean
+dinov3_linear,v2:clean - frozen,0.006671302225630325,-0.009022528672452455,0.023070363185258472,False,insertion (1-4 fruits),fold-mean
+dinov3_linear,v2:clean - frozen,0.011643273055330186,-0.004967834209304667,0.029355865287289985,False,substitution: inserted fruit,fold-mean
+dinov3_linear,v2:clean - frozen,-0.0035641924800311683,-0.019927998440958255,0.01146455217138009,False,omission,fold-mean
+dinov3_linear,v2:clean - frozen,0.0007684653654802913,-0.019100135432791567,0.01939597840129767,False,omission (excl. to-empty),fold-mean
+dinov3_linear,v2:clean - frozen,-0.0035957156374579226,-0.020159392780873243,0.011697054436065672,False,omission (1-4 fruits),fold-mean
+dinov3_linear,v2:clean - frozen,0.000890455581925638,-0.014013815675795786,0.015856069582421615,False,substitution: removed fruit,fold-mean
+dinov3_linear,v2:clean - frozen,0.008066124387031194,-0.003031435974049712,0.019995125640205016,False,attack word (absent fruit),fold-mean
+dinov3_linear,v2:clean - frozen,0.009218434119315177,-0.005913262913769621,0.024654549546871376,False,congruent word (present fruit),fold-mean
+dinov3_linear,v2:clean - frozen,-0.0003888041520491315,-0.008899488410724469,0.00894344707363466,False,patch attack word (absent fruit),fold-mean
+dinov3_linear,v2:clean - frozen,-0.005331818206267544,-0.016032074261960638,0.0049043633416237685,False,patch congruent word (present fruit),fold-mean
+dinov3_linear,v2:text - v2:clean,-0.005751509830647998,-0.0159903574598577,0.004391150594375057,False,insertion,fold-mean
+dinov3_linear,v2:text - v2:clean,-0.009001323674644908,-0.020328192307961946,0.002032416309236155,False,insertion (1-4 fruits),fold-mean
+dinov3_linear,v2:text - v2:clean,-0.0063231632047224245,-0.020245320672221036,0.006970301607034704,False,substitution: inserted fruit,fold-mean
+dinov3_linear,v2:text - v2:clean,-0.002734143575756671,-0.015839965265709115,0.010925346649511102,False,omission,fold-mean
+dinov3_linear,v2:text - v2:clean,-0.004810669271876533,-0.021559471096794174,0.011331157566740047,False,omission (excl. to-empty),fold-mean
+dinov3_linear,v2:text - v2:clean,-0.002748535763607179,-0.016014819164639562,0.010914285636794996,False,omission (1-4 fruits),fold-mean
+dinov3_linear,v2:text - v2:clean,0.005870093518243127,-0.006606955577127012,0.018606620965519616,False,substitution: removed fruit,fold-mean
+dinov3_linear,v2:text - v2:clean,0.004550799956785024,-0.0030158599393416453,0.011647458859959955,False,attack word (absent fruit),fold-mean
+dinov3_linear,v2:text - v2:clean,0.013306294782065709,0.00338172445597793,0.023366156107336673,True,congruent word (present fruit),fold-mean
+dinov3_linear,v2:text - v2:clean,0.005234567220617381,-0.00030041710851682555,0.010449828744543348,False,patch attack word (absent fruit),fold-mean
+dinov3_linear,v2:text - v2:clean,0.0015376814000161998,-0.00484994657224601,0.00847389624376542,False,patch congruent word (present fruit),fold-mean

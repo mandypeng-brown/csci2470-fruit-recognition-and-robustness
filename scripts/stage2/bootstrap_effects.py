@@ -28,7 +28,7 @@ Sources, per model:
                  results/stage1/grouped_oof/<model>/predictions.csv            (clean)
     <run>:text   <run dir>/text/<encoder>/fold_*/predictions.csv     (fine-tuned, linear models)
     <run>:clean  <run dir>/clean/<encoder>/fold_*/predictions.csv
-    Seeds: give a run several folders joined by "+", e.g. v4=DIR_seed42+DIR_seed43+DIR_seed44.
+    Seeds: give a run several folders joined by "+", e.g. v2=DIR_seed42+DIR_seed43+DIR_seed44.
     The seed models' estimates are averaged (also inside every bootstrap replicate), and
     ``seed_sd`` reports their standard deviation: the training variability the bootstrap
     interval itself does not include.
@@ -36,7 +36,7 @@ Sources, per model:
 Usage, from the project root:
 
     python scripts/stage2/bootstrap_effects.py
-    python scripts/stage2/bootstrap_effects.py --runs v3=results/stage2/finetune_v3   (an earlier run)
+    python scripts/stage2/bootstrap_effects.py --runs v2=results/stage2/finetune_v2/seed_42   (one seed)
     python scripts/stage2/bootstrap_effects.py --estimator pooled
     python scripts/stage2/bootstrap_effects.py --replicates 5000 --models siglip2_linear
 
@@ -78,12 +78,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--models", nargs="+", choices=ALL_MODELS, default=list(ALL_MODELS))
     parser.add_argument(
         "--runs", nargs="*", metavar="NAME=DIR",
-        default=["v2=" + "+".join(f"results/stage2/finetune_v2_stage1/seed_{s}"
-                                   for s in (42, 43, 44)),
-                 "v4=" + "+".join(f"results/stage2/finetune_v4/seed_{s}" for s in (42, 43, 44))],
+        default=["v1=" + "+".join(f"results/stage2/finetune_v1/seed_{s}" for s in (42, 43, 44)),
+                 "v2=" + "+".join(f"results/stage2/finetune_v2/seed_{s}" for s in (42, 43, 44))],
         help="Fine-tuning output folders to include; NAME=DIR, or NAME=DIR1+DIR2+... for "
-             "seed replicates (missing folders are skipped). Default: v2 and v4 on Stage 1's "
-             "split, seeds 42-44. Earlier runs: e.g. v3=results/stage2/finetune_v3")
+             "seed replicates (missing folders are skipped). Default: v1 and v2, seeds 42-44")
 
     parser.add_argument("--frozen-card", type=Path, default=ROOT / "results/stage2/attack_variants")
     parser.add_argument("--frozen-patch", type=Path,

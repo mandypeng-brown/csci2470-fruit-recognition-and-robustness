@@ -16,8 +16,8 @@
   "interval": "percentile",
   "paired_differences": true,
   "runs": [
-    "v2=results/stage2/finetune_v2_stage1/seed_42+results/stage2/finetune_v2_stage1/seed_43+results/stage2/finetune_v2_stage1/seed_44",
-    "v4=results/stage2/finetune_v4/seed_42+results/stage2/finetune_v4/seed_43+results/stage2/finetune_v4/seed_44"
+    "v1=results/stage2/finetune_v1/seed_42+results/stage2/finetune_v1/seed_43+results/stage2/finetune_v1/seed_44",
+    "v2=results/stage2/finetune_v2/seed_42+results/stage2/finetune_v2/seed_43+results/stage2/finetune_v2/seed_44"
   ],
   "clean_metrics": "mean of per-fold mAP / macro-F1, as in finetune_text_robustness summarize"
 }
