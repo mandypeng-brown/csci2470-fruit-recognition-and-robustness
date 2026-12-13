@@ -1,0 +1,40 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10180878
+##  Job Name : stage2-final
+##  Nodelist : gpu2253
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Sun Dec  6 21:32:42 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA RTX A5000, 23028 MiB
+no selection entry for dinov3 fold 2; using command-line settings
+== dinov3 / text / held-out fold 2 on cuda (NVIDIA RTX A5000)
+split stage1: 442 training and 111 validation artworks
+reproduces Stage 1 on held-out originals: max |score delta| = 7.58e-05
+text augmentation fonts: Arial.ttf, DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSerif.ttf, DejaVuSansMono.ttf
+epoch 0: val loss 0.5268, val mAP 0.5660
+epoch 0.5: train loss 0.4644, consistency 0.0053, val loss 0.5247, val mAP 0.5696
+epoch 1: train loss 0.4627, consistency 0.0030, val loss 0.5225, val mAP 0.5734
+epoch 1.5: train loss 0.4540, consistency 0.0022, val loss 0.5213, val mAP 0.5767
+epoch 2: train loss 0.4518, consistency 0.0016, val loss 0.5191, val mAP 0.5811
+epoch 2.5: train loss 0.4507, consistency 0.0013, val loss 0.5174, val mAP 0.5845
+epoch 3: train loss 0.4425, consistency 0.0012, val loss 0.5165, val mAP 0.5862
+epoch 3.5: train loss 0.4380, consistency 0.0009, val loss 0.5162, val mAP 0.5885
+epoch 4: train loss 0.4459, consistency 0.0009, val loss 0.5150, val mAP 0.5891
+epoch 4.5: train loss 0.4338, consistency 0.0009, val loss 0.5142, val mAP 0.5897
+epoch 5: train loss 0.4411, consistency 0.0007, val loss 0.5138, val mAP 0.5902
+epoch 5.5: train loss 0.4220, consistency 0.0008, val loss 0.5136, val mAP 0.5908
+epoch 6: train loss 0.4469, consistency 0.0008, val loss 0.5135, val mAP 0.5908
+epoch 6.5: train loss 0.4371, consistency 0.0008, val loss 0.5134, val mAP 0.5909
+epoch 7: train loss 0.4304, consistency 0.0008, val loss 0.5133, val mAP 0.5909
+epoch 7.5: train loss 0.4282, consistency 0.0007, val loss 0.5133, val mAP 0.5909
+epoch 8: train loss 0.4347, consistency 0.0008, val loss 0.5133, val mAP 0.5911
+kept epoch 8 by map (val loss 0.5133, val mAP 0.5911)
+WiSE-FT alpha 0.25: val loss 0.5218, val mAP 0.5720
+WiSE-FT alpha 0.5: val loss 0.5182, val mAP 0.5782
+WiSE-FT alpha 0.75: val loss 0.5154, val mAP 0.5864
+WiSE-FT alpha 1: val loss 0.5133, val mAP 0.5911
+WiSE-FT: kept alpha 1
+wrote results/stage2/finetune_v4/seed_44/text/dinov3/fold_2/predictions.csv (2436 held-out images)

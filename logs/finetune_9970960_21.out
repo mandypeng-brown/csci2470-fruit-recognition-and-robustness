@@ -1,0 +1,33 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9972253
+##  Job Name : stage2-finetune
+##  Nodelist : gpu1414
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Wed Dec  2 18:33:23 EST 2026
+###############################################################################
+name, memory.total [MiB]
+Quadro RTX 6000, 24576 MiB
+== dinov3 / text / held-out fold 2 on cuda (Quadro RTX 6000)
+reproduces Stage 1 on held-out originals: max |score delta| = 3.45e-05
+text augmentation fonts: Arial.ttf, DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSerif.ttf, DejaVuSansMono.ttf
+epoch 0: val loss 0.4709, val mAP 0.6854
+epoch 0.5: train loss 0.4754, consistency 0.0050, val loss 0.4716, val mAP 0.6887
+epoch 1: train loss 0.4782, consistency 0.0032, val loss 0.4709, val mAP 0.6932
+epoch 1.5: train loss 0.4789, consistency 0.0020, val loss 0.4676, val mAP 0.6951
+epoch 2: train loss 0.4619, consistency 0.0017, val loss 0.4642, val mAP 0.6963
+epoch 2.5: train loss 0.4600, consistency 0.0013, val loss 0.4624, val mAP 0.6981
+epoch 3: train loss 0.4654, consistency 0.0012, val loss 0.4608, val mAP 0.6990
+epoch 3.5: train loss 0.4585, consistency 0.0010, val loss 0.4597, val mAP 0.6997
+epoch 4: train loss 0.4559, consistency 0.0010, val loss 0.4586, val mAP 0.7006
+epoch 4.5: train loss 0.4492, consistency 0.0009, val loss 0.4581, val mAP 0.7007
+epoch 5: train loss 0.4579, consistency 0.0008, val loss 0.4570, val mAP 0.7011
+epoch 5.5: train loss 0.4520, consistency 0.0008, val loss 0.4566, val mAP 0.7013
+epoch 6: train loss 0.4492, consistency 0.0009, val loss 0.4561, val mAP 0.7015
+epoch 6.5: train loss 0.4505, consistency 0.0008, val loss 0.4559, val mAP 0.7017
+epoch 7: train loss 0.4483, consistency 0.0008, val loss 0.4558, val mAP 0.7016
+epoch 7.5: train loss 0.4552, consistency 0.0008, val loss 0.4557, val mAP 0.7015
+epoch 8: train loss 0.4429, consistency 0.0008, val loss 0.4557, val mAP 0.7017
+kept epoch 8 by map (val loss 0.4557, val mAP 0.7017)
+wrote results/stage2/finetune_v3/text/dinov3/fold_2/predictions.csv (2436 held-out images)

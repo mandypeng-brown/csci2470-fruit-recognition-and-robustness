@@ -1,0 +1,39 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10180767
+##  Job Name : stage2-final
+##  Nodelist : gpu2608
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Sun Dec  6 21:26:00 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA RTX A5000, 23028 MiB
+selected config for siglip2 fold 4: {'consistency_weight': 3.0, 'unfreeze_blocks': 4, 'val_mAP': 0.6955756309449821}
+== siglip2 / clean / held-out fold 4 on cuda (NVIDIA RTX A5000)
+split stage1: 442 training and 111 validation artworks
+reproduces Stage 1 on held-out originals: max |score delta| = 3.36e-05
+epoch 0: val loss 0.4481, val mAP 0.6803
+epoch 0.5: train loss 0.3822, val loss 0.4387, val mAP 0.6848
+epoch 1: train loss 0.3416, val loss 0.4355, val mAP 0.6920
+epoch 1.5: train loss 0.3058, val loss 0.4346, val mAP 0.6974
+epoch 2: train loss 0.2880, val loss 0.4362, val mAP 0.6914
+epoch 2.5: train loss 0.2477, val loss 0.4398, val mAP 0.6926
+epoch 3: train loss 0.2330, val loss 0.4392, val mAP 0.6964
+epoch 3.5: train loss 0.1968, val loss 0.4390, val mAP 0.6943
+epoch 4: train loss 0.2007, val loss 0.4431, val mAP 0.6946
+epoch 4.5: train loss 0.1753, val loss 0.4453, val mAP 0.6946
+epoch 5: train loss 0.1671, val loss 0.4485, val mAP 0.6938
+epoch 5.5: train loss 0.1522, val loss 0.4481, val mAP 0.6931
+epoch 6: train loss 0.1571, val loss 0.4504, val mAP 0.6941
+epoch 6.5: train loss 0.1485, val loss 0.4510, val mAP 0.6943
+epoch 7: train loss 0.1427, val loss 0.4512, val mAP 0.6940
+epoch 7.5: train loss 0.1455, val loss 0.4513, val mAP 0.6947
+epoch 8: train loss 0.1412, val loss 0.4513, val mAP 0.6940
+kept epoch 1.5 by map (val loss 0.4346, val mAP 0.6974)
+WiSE-FT alpha 0.25: val loss 0.4417, val mAP 0.6848
+WiSE-FT alpha 0.5: val loss 0.4373, val mAP 0.6887
+WiSE-FT alpha 0.75: val loss 0.4352, val mAP 0.6906
+WiSE-FT alpha 1: val loss 0.4346, val mAP 0.6974
+WiSE-FT: kept alpha 1
+wrote results/stage2/finetune_v4/seed_44/clean/siglip2/fold_4/predictions.csv (2438 held-out images)

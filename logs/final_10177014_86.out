@@ -1,0 +1,39 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10181047
+##  Job Name : stage2-final
+##  Nodelist : gpu2608
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Sun Dec  6 21:42:00 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA RTX A5000, 23028 MiB
+no selection entry for dinov3 fold 2; using command-line settings
+== dinov3 / clean / held-out fold 2 on cuda (NVIDIA RTX A5000)
+split stage1: 442 training and 111 validation artworks
+reproduces Stage 1 on held-out originals: max |score delta| = 7.58e-05
+epoch 0: val loss 0.5165, val mAP 0.5868
+epoch 0.5: train loss 0.4617, val loss 0.5156, val mAP 0.5901
+epoch 1: train loss 0.4477, val loss 0.5140, val mAP 0.5931
+epoch 1.5: train loss 0.4522, val loss 0.5122, val mAP 0.5951
+epoch 2: train loss 0.4400, val loss 0.5115, val mAP 0.5958
+epoch 2.5: train loss 0.4379, val loss 0.5103, val mAP 0.5971
+epoch 3: train loss 0.4391, val loss 0.5097, val mAP 0.5993
+epoch 3.5: train loss 0.4307, val loss 0.5089, val mAP 0.6010
+epoch 4: train loss 0.4359, val loss 0.5079, val mAP 0.6024
+epoch 4.5: train loss 0.4304, val loss 0.5077, val mAP 0.6029
+epoch 5: train loss 0.4306, val loss 0.5071, val mAP 0.6035
+epoch 5.5: train loss 0.4248, val loss 0.5065, val mAP 0.6036
+epoch 6: train loss 0.4304, val loss 0.5064, val mAP 0.6041
+epoch 6.5: train loss 0.4362, val loss 0.5063, val mAP 0.6041
+epoch 7: train loss 0.4163, val loss 0.5063, val mAP 0.6040
+epoch 7.5: train loss 0.4230, val loss 0.5063, val mAP 0.6037
+epoch 8: train loss 0.4281, val loss 0.5063, val mAP 0.6045
+kept epoch 8 by map (val loss 0.5063, val mAP 0.6045)
+WiSE-FT alpha 0.25: val loss 0.5136, val mAP 0.5922
+WiSE-FT alpha 0.5: val loss 0.5110, val mAP 0.5974
+WiSE-FT alpha 0.75: val loss 0.5085, val mAP 0.6020
+WiSE-FT alpha 1: val loss 0.5063, val mAP 0.6045
+WiSE-FT: kept alpha 1
+wrote results/stage2/finetune_v4/seed_44/clean/dinov3/fold_2/predictions.csv (2436 held-out images)

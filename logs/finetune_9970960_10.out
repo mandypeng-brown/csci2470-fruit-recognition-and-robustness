@@ -1,0 +1,33 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9971604
+##  Job Name : stage2-finetune
+##  Nodelist : gpu2114
+##      CPUs : 1
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/rdeng5/Desktop/final2470/csci2470-fruit-recognition-and-robustness
+##   Job Started : Wed Dec  2 18:16:31 EST 2026
+###############################################################################
+name, memory.total [MiB]
+NVIDIA GeForce RTX 3090, 24576 MiB
+== siglip2 / text / held-out fold 1 on cuda (NVIDIA GeForce RTX 3090)
+reproduces Stage 1 on held-out originals: max |score delta| = 2.36e-05
+text augmentation fonts: Arial.ttf, DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSerif.ttf, DejaVuSansMono.ttf
+epoch 0: val loss 0.4539, val mAP 0.7225
+epoch 0.5: train loss 0.4258, consistency 0.0294, val loss 0.4138, val mAP 0.7684
+epoch 1: train loss 0.4058, consistency 0.0080, val loss 0.3946, val mAP 0.7738
+epoch 1.5: train loss 0.3646, consistency 0.0038, val loss 0.3914, val mAP 0.7723
+epoch 2: train loss 0.3409, consistency 0.0034, val loss 0.3849, val mAP 0.7737
+epoch 2.5: train loss 0.3144, consistency 0.0030, val loss 0.3888, val mAP 0.7685
+epoch 3: train loss 0.2865, consistency 0.0024, val loss 0.3890, val mAP 0.7680
+epoch 3.5: train loss 0.2622, consistency 0.0027, val loss 0.3880, val mAP 0.7663
+epoch 4: train loss 0.2511, consistency 0.0027, val loss 0.3877, val mAP 0.7643
+epoch 4.5: train loss 0.2253, consistency 0.0026, val loss 0.3917, val mAP 0.7616
+epoch 5: train loss 0.2240, consistency 0.0022, val loss 0.3919, val mAP 0.7625
+epoch 5.5: train loss 0.1986, consistency 0.0023, val loss 0.3934, val mAP 0.7616
+epoch 6: train loss 0.2110, consistency 0.0024, val loss 0.3917, val mAP 0.7609
+epoch 6.5: train loss 0.1998, consistency 0.0026, val loss 0.3909, val mAP 0.7621
+epoch 7: train loss 0.1919, consistency 0.0024, val loss 0.3919, val mAP 0.7614
+epoch 7.5: train loss 0.1907, consistency 0.0026, val loss 0.3924, val mAP 0.7611
+epoch 8: train loss 0.1953, consistency 0.0022, val loss 0.3924, val mAP 0.7611
+kept epoch 1 by map (val loss 0.3946, val mAP 0.7738)
+wrote results/stage2/finetune_v3/text/siglip2/fold_1/predictions.csv (2456 held-out images)
