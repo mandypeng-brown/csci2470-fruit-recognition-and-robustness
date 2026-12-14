@@ -231,3 +231,6 @@ Xinxin Zhou
 - SCAM: https://arxiv.org/abs/2504.04893
 - Typographic attacks (Goh et al., 2021, Multimodal Neurons): https://distill.pub/2021/multimodal-neurons/
 - WiSE-FT (Wortsman et al., 2022): https://arxiv.org/abs/2109.01903
+
+## Note
+Claude Opus 5.5 was used to debug during code development.
