@@ -8,7 +8,9 @@ pyarrow
 jupyter
 ipykernel
 
-# Stage 1 frozen vision encoders and evaluation
+# GPU (e.g. OSCAR): install PyTorch first with the CUDA 12.8 build:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.6
 torch>=2.6
 torchvision
 transformers==4.57.6
