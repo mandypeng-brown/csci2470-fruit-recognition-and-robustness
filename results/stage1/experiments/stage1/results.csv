@@ -1,6 +1,0 @@
-model,method,mAP,macro_F1,test_images,checkpoint,checkpoint_revision
-CLIP ViT-B/32,Zero-shot,0.4597689520196255,0.46750796969135644,77,openai/clip-vit-base-patch32,3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
-CLIP ViT-B/32,Linear Probe,0.5587385933739828,0.5543804239578887,77,openai/clip-vit-base-patch32,3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
-SigLIP 2 ViT-B/16,Zero-shot,0.5257004564023349,0.5266343910179526,77,google/siglip2-base-patch16-224,75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2
-SigLIP 2 ViT-B/16,Linear Probe,0.6171095282102916,0.5870362753291426,77,google/siglip2-base-patch16-224,75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2
-DINOv3 ViT-S/16,Linear Probe,0.5758567042531576,0.5299001946223759,77,timm/vit_small_patch16_dinov3.lvd1689m,3bf4720a82ec2066db88137180ff1f83a675cef0
