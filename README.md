@@ -13,8 +13,8 @@ The main results use grouped five-fold cross-validation over all 691 images.
 |---|---|
 | Grouped five-fold scores across 691 paintings | `results/summary.csv` |
 | Fixed-split scores for six configurations | `results/stage1/README.md` |
-| All five fruit predictions for each painting | `results/stage1/siglip2/linear/test_predictions.csv` |
-| Final labels and image assignments | `data/processed/fruit_691/labels_reviewed.json` · `data/processed/fruit_691/stage1/splits.csv` |
+| All five fruit predictions for each painting | `results/stage1/siglip2/linear/predictions.csv` |
+| Final labels and image assignments | `data/processed/fruit_691/labels_reviewed.json` · `results/stage1/grouped_oof/folds.csv` |
 
 ### Stage 2: Typographic attacks and robustness fine-tuning
 
@@ -23,7 +23,7 @@ The main results use grouped five-fold cross-validation over all 691 images.
 | Results, headline conclusions and future extensions | `results/stage2/README_stage2_results.md` |
 | Attack effects with 95% confidence intervals | `results/stage2/bootstrap/effects_ci.csv` · `results/stage2/bootstrap/differences_ci.csv` |
 | Clean accuracy before and after fine-tuning | `results/stage2/bootstrap/clean_ci.csv` |
-| Scripts, attack designs and reproduction commands | `scripts/README.md` |
+| Scripts, attack designs and reproduction commands | `scripts/scripts_README.md` |
 | GPU setup and job scripts (Brown OSCAR) | `scripts/stage2/oscar/README.md` |
 
 **Key findings:**
@@ -86,11 +86,10 @@ Stage 2 (images with text):
 
 | Directory | Purpose |
 |---|---|
-| `scripts/data_preparation` | Dataset download, extraction and review merging |
-| `scripts/stage1` | Stage 1 baselines, grouped evaluation and supplementary experiments |
+| `scripts/data_preparation` | Dataset download and extraction|
+| `scripts/stage1` | Stage 1 baselines and grouped evaluation|
 | `scripts/stage2` | Attack image generation, frozen evaluation, fine-tuning, bootstrap intervals |
-| `scripts/archive` | Historical scripts and supporting artifacts |
-| `data/processed/fruit_691` | Current reviewed labels and fixed split |
+| `data/processed/fruit_691` | Current reviewed labels |
 | `results/stage1` | Stage 1 predictions, trained heads and experiment reports |
 | `results/stage2` | Stage 2 frozen evaluations, fine-tuning runs and confidence intervals |
 
@@ -144,22 +143,12 @@ The target classes are apple, pear, peach, grapes, and lemon. All 691 images hav
 manually reviewed; the extra 50 images are negative candidates, not confirmed negatives.
 Source train/test assignments are preserved and are not final cross-validation splits.
 
-To separately extract only the 586 primary candidates, optionally run:
-
-```bash
-python scripts/data_preparation/data_extract.py
-```
-
-This optional command writes to `data/processed/fruit_586/`. It is not required before
-running `data_extract_complete.py`.
-
 ```text
 data/
   raw/odor/
     README.md
     data/ 
   processed/
-    fruit_586/ 
     fruit_691/
       images/
         main/
@@ -174,32 +163,23 @@ Reproduction assumes the same source dataset version.
 
 ### Merge the four manual reviews
 
-The labels were reviewed by hand, so this step cannot be redone automatically; the review
-files and the merged result are tracked. After extracting the 691 review candidates, run:
+Merge the four manual reviews
 
-```bash
-python scripts/data_preparation/merge_reviewed_labels.py
-```
+### Reviewed labels
 
-The script joins the four JSON files in `data/reviews/` by image `key`, checks that each
-image has exactly one review, and applies the team's label decisions for four groups of
-similar images and five confirmed pear corrections. It writes
-`data/processed/fruit_691/labels_reviewed.json`.
+We manually reviewed all 691 images and discussed uncertain cases as a team. The final labels are included in `data/processed/fruit_691/labels_reviewed.json`. After downloading and extracting the images, use this file for both stages.
 
-Use `targets` for the final binary labels in `class_order`. The output also includes
-`original_targets`, `reviewed_labels`, and `reviewed_by`. Image paths remain relative to
-`data/processed/fruit_691/`.
+The five binary labels are stored in `targets`, in the order given by `class_order`. Image paths are relative to `data/processed/fruit_691/`.
 
 ### Run Stage 1 and Stage 2
 
-Stage 1 and Stage 2 commands are listed in the `scripts/README.md`. Stage 2
+Stage 1 and Stage 2 commands are listed in the `scripts/scripts_README.md`. Stage 2
 fine-tuning needs a GPU; it was run on Brown's OSCAR cluster
 (`scripts/stage2/oscar/README.md`).
 
 ## Project Status
 
-- **Stage 1:** clean-image baselines evaluated with grouped five-fold cross-validation and
-  on the fixed test split.
+- **Stage 1:** clean-image baselines evaluated with grouped five-fold cross-validation.
 - **Stage 2:**
   - typographic attacks evaluated on all five frozen baselines
   - robustness fine-tuning (v1, v2) evaluated with 3 seeds and bootstrap confidence

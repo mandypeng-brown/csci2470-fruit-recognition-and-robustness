@@ -13,7 +13,7 @@ Run commands from the repository root. Folder guide:
 Data preparation cannot be fully re-run automatically, because the fruit labels were
 reviewed by hand. The reviewed labels are saved in
 `data/processed/fruit_691/labels_reviewed.json`, and every later stage starts from that
-file. The scripts in `data_preparation/` document how the dataset was built from downloading and splitting for reviews for each teammate.
+file. The scripts in `data_preparation/` document how the dataset was built from downloading and splitting for reviews for each teammate (see data/data_preparation.md).
 
 ## Stage 1
 
@@ -133,22 +133,6 @@ cached in `checkpoints/stage2/frozen_baselines/`. Results:
 - `results/stage2/frozen_baselines/`: the gate, `summary.csv`, and per-model
   predictions (691 artworks × 4 conditions)
 - `results/stage2/attack_variants*/`: attack effects for designs A-C
-
-Design A's first analysis is in
-`notebooks/stage1_model_evaluation.ipynb`. It
-covers:
-- AP and F1 per condition and per fruit
-- prediction flips
-- inserted-fruit false positives and removed-fruit false negatives
-- effects on untouched fruits
-- a gallery of SigLIP2-linear failures
-
-It is committed with its outputs. To re-run it:
-
-```bash
-jupyter nbconvert --to notebook --execute --inplace \
-  notebooks/stage1_model_evaluation.ipynb --ExecutePreprocessor.timeout=600
-```
 
 ### 3. Robustness fine-tuning (GPU, run on OSCAR)
 
