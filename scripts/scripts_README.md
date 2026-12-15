@@ -20,7 +20,9 @@ file. The scripts in `data_preparation/` document how the dataset was built from
 Grouped five-fold baselines: CLIP and SigLIP2 (zero-shot and linear probe) and DINOv3
 (linear probe).
 
-| Script | Purpose |
+### Scripts
+
+| Script (`stage1/`) | Purpose |
 |---|---|
 | `make_grouped_folds.py` | Generate the current grouped outer folds and inner training/validation roles. |
 | `run_grouped_oof.py` | Run all five frozen-encoder baselines and save fold heads, thresholds and predictions. |
