@@ -1,7 +1,11 @@
 # Fruit Recognition in Historical Artworks
 
-We study fruit recognition in historical artworks, and how robust it is to typographic
-attacks: fruit names written on the image.
+## Overview
+
+This project investigates fruit recognition in historical artworks and the robustness of
+pretrained vision models to misleading text embedded in images. We ask whether
+museum-style labels cause models to falsely recognize absent fruits, or to miss fruits
+that are actually present.
 
 ### Stage 1: Clean-image baselines
 
@@ -30,14 +34,7 @@ The main results use grouped five-fold cross-validation over all 691 images.
 - **DINOv3 showed much smaller prediction changes under these attacks.**
 - **Fine-tuning on text images (v2) almost removes the attack.** For SigLIP 2 the effect
   falls from +45 to +1.5 points. The improvement also holds for text in an unseen position
-  and an unseen format, and clean recognition remained similar to the clean-only control..
-
-## Overview
-
-This project investigates fruit recognition in historical artworks and the robustness of
-pretrained vision models to misleading text embedded in images. We ask whether
-museum-style labels cause models to falsely recognize absent fruits, or to miss fruits
-that are actually present.
+  and an unseen format, and clean recognition remained similar to the clean-only control.
 
 ## Research Questions
 
@@ -66,10 +63,11 @@ Stage 1 (clean images):
 - linear probing on frozen features (all three)
 
 Stage 2 (images with text):
-- **Attack images**, with the artwork pixel-identical across conditions:
-  - no card, or a blank card below the artwork
+- **Attack images:**
+  - original images and blank cards below the artwork
   - correct and incorrect sentence captions on the card
-  - a single fruit name on the card, or on a patch over the artwork
+  - a single fruit name on the card or on a patch over the artwork
+  Word attacks are compared with matching blank cards or patches. Sentence edits are compared with correct captions.
 - **Frozen evaluation:** every Stage 1 model on every condition. The attack effect is the
   change in how often the edited fruit is predicted.
 - **Robustness fine-tuning** of the linear models: the last encoder blocks plus the head,
