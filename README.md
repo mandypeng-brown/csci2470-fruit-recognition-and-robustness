@@ -7,7 +7,7 @@ attacks: fruit names written on the image.
 
 ### Stage 1 · Clean-image baselines
 
-The main results use grouped five-fold cross-validation over all 691.
+The main results use grouped five-fold cross-validation over all 691 images.
 
 | To find | Open |
 |---|---|
