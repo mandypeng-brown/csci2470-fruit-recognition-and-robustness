@@ -5,7 +5,6 @@ CSCI 2470 · Brown University · Fall 2026
 We study fruit recognition in historical artworks, and how robust it is to typographic
 attacks: fruit names written on the image.
 
-
 ### Stage 1 · Clean-image baselines
 
 The fixed split has 494 training, 120 validation and 77 test images; the main results use
@@ -17,7 +16,6 @@ grouped five-fold cross-validation over all 691.
 | Fixed-split scores for six configurations | `results/stage1/README.md` |
 | All five fruit predictions for each painting | `results/stage1/siglip2/linear/test_predictions.csv` |
 | Final labels and image assignments | `data/processed/fruit_691/labels_reviewed.json` · `data/processed/fruit_691/stage1/splits.csv` |
-| Model code, reproduction instructions and earlier experiments | `docs/stage1.md` |
 
 ### Stage 2 · Typographic attacks and robustness fine-tuning
 
@@ -97,7 +95,6 @@ Stage 2 (images with text):
 | `data/processed/fruit_691` | Current reviewed labels and fixed split |
 | `results/stage1` | Stage 1 predictions, trained heads and experiment reports |
 | `results/stage2` | Stage 2 frozen evaluations, fine-tuning runs and confidence intervals |
-| `docs` | Project documentation and review galleries |
 
 ## Setup
 
@@ -174,8 +171,7 @@ data/
       labels.json
 ```
 
-See `docs/data_preparation.md` for the preparation record. The reviewed
-JSON and split files are tracked. Run the scripts locally to obtain the original images.
+Run the scripts locally to obtain the original images.
 Reproduction assumes the same source dataset version.
 
 ### Merge the four manual reviews
