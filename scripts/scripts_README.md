@@ -6,21 +6,28 @@ Run commands from the repository root. Folder guide:
 |---|---|
 | [data_preparation](data_preparation) | download, extract and merge reviewed labels |
 | [stage1](stage1) | current grouped five-fold baselines and shared model code |
-| [stage1/experiments](stage1/experiments) | supplementary tuning and historical comparisons |
 | [stage2](stage2) | typographic attacks on the Stage 1 models, and robustness fine-tuning |
-| [archive](archive) | historical working files and supporting artifacts; not the current entry point |
 
 ## Data preparation
 
 Data preparation cannot be fully re-run automatically, because the fruit labels were
 reviewed by hand. The reviewed labels are saved in
 `data/processed/fruit_691/labels_reviewed.json`, and every later stage starts from that
-file. The scripts in `data_preparation/` document how the dataset was built.
+file. The scripts in `data_preparation/` document how the dataset was built from downloading and splitting for reviews for each teammate.
 
 ## Stage 1
 
 Grouped five-fold baselines: CLIP and SigLIP2 (zero-shot and linear probe) and DINOv3
 (linear probe).
+
+| Script | Purpose |
+|---|---|
+| `make_grouped_folds.py` | Generate the current grouped outer folds and inner training/validation roles. |
+| `run_grouped_oof.py` | Run all five frozen-encoder baselines and save fold heads, thresholds and predictions. |
+| `run_stage1.py` | Shared encoding, probe training and metrics; also runs fixed-split baselines. |
+| `make_stage1_splits.py` | Define known artwork groups and generate the earlier fixed split. |
+| `canvas.py` | Shared full-artwork canvas and label-card rendering. |
+
 
 ```bash
 python scripts/stage1/make_grouped_folds.py
