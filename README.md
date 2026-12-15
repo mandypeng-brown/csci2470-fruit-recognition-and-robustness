@@ -7,8 +7,7 @@ attacks: fruit names written on the image.
 
 ### Stage 1 · Clean-image baselines
 
-The fixed split has 494 training, 120 validation and 77 test images; the main results use
-grouped five-fold cross-validation over all 691.
+The main results use grouped five-fold cross-validation over all 691.
 
 | To find | Open |
 |---|---|
