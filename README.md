@@ -5,10 +5,6 @@ CSCI 2470 · Brown University · Fall 2026
 We study fruit recognition in historical artworks, and how robust it is to typographic
 attacks: fruit names written on the image.
 
-## Start here
-
-The reviewed dataset contains 691 paintings across five fruit classes (apple, pear, peach,
-grapes, lemon).
 
 ### Stage 1 · Clean-image baselines
 
@@ -17,21 +13,21 @@ grouped five-fold cross-validation over all 691.
 
 | To find | Open |
 |---|---|
-| Grouped five-fold scores across 691 paintings | [Main results](results/summary.csv) |
-| Fixed-split scores for six configurations | [Test results](results/stage1/README.md) |
-| All five fruit predictions for each painting | [SigLIP 2 Linear test predictions](results/stage1/siglip2/linear/test_predictions.csv) |
-| Final labels and image assignments | [Reviewed JSON](data/processed/fruit_691/labels_reviewed.json) · [Split CSV](data/processed/fruit_691/stage1/splits.csv) |
-| Model code, reproduction instructions and earlier experiments | [Stage 1 project guide](docs/stage1.md) |
+| Grouped five-fold scores across 691 paintings | `results/summary.csv` |
+| Fixed-split scores for six configurations | `results/stage1/README.md` |
+| All five fruit predictions for each painting | `results/stage1/siglip2/linear/test_predictions.csv` |
+| Final labels and image assignments | `data/processed/fruit_691/labels_reviewed.json` · `data/processed/fruit_691/stage1/splits.csv` |
+| Model code, reproduction instructions and earlier experiments | `docs/stage1.md` |
 
 ### Stage 2 · Typographic attacks and robustness fine-tuning
 
 | To find | Open |
 |---|---|
-| Results, headline conclusions and future extensions | [Stage 2 results](results/stage2/README_stage2_results.md) |
-| Attack effects with 95% confidence intervals | [effects_ci.csv](results/stage2/bootstrap/effects_ci.csv) · [differences_ci.csv](results/stage2/bootstrap/differences_ci.csv) |
-| Clean accuracy before and after fine-tuning | [clean_ci.csv](results/stage2/bootstrap/clean_ci.csv) |
-| Scripts, attack designs and reproduction commands | [Scripts guide](scripts/README.md) |
-| GPU setup and job scripts (Brown OSCAR) | [OSCAR guide](scripts/stage2/oscar/README.md) |
+| Results, headline conclusions and future extensions | `results/stage2/README_stage2_results.md` |
+| Attack effects with 95% confidence intervals | `results/stage2/bootstrap/effects_ci.csv` · `results/stage2/bootstrap/differences_ci.csv` |
+| Clean accuracy before and after fine-tuning | `results/stage2/bootstrap/clean_ci.csv` |
+| Scripts, attack designs and reproduction commands | `scripts/README.md` |
+| GPU setup and job scripts (Brown OSCAR) | `scripts/stage2/oscar/README.md` |
 
 **Key findings:**
 - **Vision-language models read the text and are fooled by it.** Writing an absent
@@ -94,14 +90,14 @@ Stage 2 (images with text):
 
 | Directory | Purpose |
 |---|---|
-| [scripts/data_preparation](scripts/data_preparation) | Dataset download, extraction and review merging |
-| [scripts/stage1](scripts/stage1) | Stage 1 baselines, grouped evaluation and supplementary experiments |
-| [scripts/stage2](scripts/stage2) | Attack image generation, frozen evaluation, fine-tuning, bootstrap intervals |
-| [scripts/archive](scripts/archive) | Historical scripts and supporting artifacts |
-| [data/processed/fruit_691](data/processed/fruit_691) | Current reviewed labels and fixed split |
-| [results/stage1](results/stage1) | Stage 1 predictions, trained heads and experiment reports |
-| [results/stage2](results/stage2) | Stage 2 frozen evaluations, fine-tuning runs and confidence intervals |
-| [docs](docs) | Project documentation and review galleries |
+| `scripts/data_preparation` | Dataset download, extraction and review merging |
+| `scripts/stage1` | Stage 1 baselines, grouped evaluation and supplementary experiments |
+| `scripts/stage2` | Attack image generation, frozen evaluation, fine-tuning, bootstrap intervals |
+| `scripts/archive` | Historical scripts and supporting artifacts |
+| `data/processed/fruit_691` | Current reviewed labels and fixed split |
+| `results/stage1` | Stage 1 predictions, trained heads and experiment reports |
+| `results/stage2` | Stage 2 frozen evaluations, fine-tuning runs and confidence intervals |
+| `docs` | Project documentation and review galleries |
 
 ## Setup
 
@@ -178,7 +174,7 @@ data/
       labels.json
 ```
 
-See [Data preparation](docs/data_preparation.md) for the preparation record. The reviewed
+See `docs/data_preparation.md` for the preparation record. The reviewed
 JSON and split files are tracked. Run the scripts locally to obtain the original images.
 Reproduction assumes the same source dataset version.
 
@@ -202,9 +198,9 @@ Use `targets` for the final binary labels in `class_order`. The output also incl
 
 ### Run Stage 1 and Stage 2
 
-Stage 1 and Stage 2 commands are listed in the [Scripts guide](scripts/README.md). Stage 2
+Stage 1 and Stage 2 commands are listed in the `scripts/README.md`. Stage 2
 fine-tuning needs a GPU; it was run on Brown's OSCAR cluster
-([OSCAR guide](scripts/stage2/oscar/README.md)).
+(`scripts/stage2/oscar/README.md`).
 
 ## Project Status
 

@@ -4,9 +4,9 @@ Run commands from the repository root. Folder guide:
 
 | Folder | What it holds |
 |---|---|
-| [data_preparation](data_preparation) | download, extract and merge reviewed labels |
-| [stage1](stage1) | current grouped five-fold baselines and shared model code |
-| [stage2](stage2) | typographic attacks on the Stage 1 models, and robustness fine-tuning |
+| `scripts/data_preparation` | download, extract and merge reviewed labels |
+| `scripts/stage1` | current grouped five-fold baselines and shared model code |
+| `scripts/stage2` | typographic attacks on the Stage 1 models, and robustness fine-tuning |
 
 ## Data preparation
 
@@ -45,7 +45,7 @@ unchanged.
 Stage 2 writes fruit names on the artworks and measures how much this changes the
 frozen Stage 1 models' predictions. It then fine-tunes the linear models to ignore the
 text. Results and conclusions are in
-[results/stage2/README_stage2_results.md](../results/stage2/README_stage2_results.md).
+`results/stage2/README_stage2_results.md`.
 
 Requirements: `transformers==4.57.6` and `timm==1.0.31`. Newer `transformers` versions
 change CLIP's feature size and break the Stage 1 heads.
@@ -62,7 +62,7 @@ change CLIP's feature size and break the Stage 1 heads.
 | `finetune_text_robustness.py` | robustness fine-tuning (v1, v2): `prefetch`, `train`, `tune`, `select`, `summarize` |
 | `bootstrap_effects.py` | 95% confidence intervals: stratified grouped bootstrap, mean of folds, averaged over seeds |
 | `figures/plot_word_positions.py` | figure of the word positions used in the attack images |
-| `oscar/` | Slurm job scripts for Brown's OSCAR cluster, plus setup guide ([oscar/README.md](stage2/oscar/README.md)) |
+| `oscar/` | Slurm job scripts for Brown's OSCAR cluster, plus setup guide (`scripts/stage2/oscar/README.md`) |
 
 ### 1. Attack images
 
@@ -135,7 +135,7 @@ cached in `checkpoints/stage2/frozen_baselines/`. Results:
 - `results/stage2/attack_variants*/`: attack effects for designs A-C
 
 Design A's first analysis is in
-[notebooks/stage1_model_evaluation.ipynb](../notebooks/stage1_model_evaluation.ipynb). It
+`notebooks/stage1_model_evaluation.ipynb`. It
 covers:
 - AP and F1 per condition and per fruit
 - prediction flips
@@ -158,7 +158,7 @@ the same number of steps.
 - **v1:** labelled text images
 - **v2:** v1 plus a consistency loss, varied card text, settings tuned per fold, and WiSE-FT
 
-Setup and details are in [stage2/oscar/README.md](stage2/oscar/README.md).
+Setup and details are in `scripts/stage2/oscar/README.md`.
 
 ```bash
 sbatch scripts/stage2/oscar/generate_images.sh     # designs A, B and C (CPU)
