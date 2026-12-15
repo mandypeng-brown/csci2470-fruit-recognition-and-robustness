@@ -5,7 +5,7 @@ CSCI 2470 · Brown University · Fall 2026
 We study fruit recognition in historical artworks, and how robust it is to typographic
 attacks: fruit names written on the image.
 
-### Stage 1 · Clean-image baselines
+### Stage 1: Clean-image baselines
 
 The main results use grouped five-fold cross-validation over all 691 images.
 
@@ -16,7 +16,7 @@ The main results use grouped five-fold cross-validation over all 691 images.
 | All five fruit predictions for each painting | `results/stage1/siglip2/linear/test_predictions.csv` |
 | Final labels and image assignments | `data/processed/fruit_691/labels_reviewed.json` · `data/processed/fruit_691/stage1/splits.csv` |
 
-### Stage 2 · Typographic attacks and robustness fine-tuning
+### Stage 2: Typographic attacks and robustness fine-tuning
 
 | To find | Open |
 |---|---|
@@ -157,9 +157,9 @@ running `data_extract_complete.py`.
 data/
   raw/odor/
     README.md
-    data/                     # Four downloaded Parquet files
+    data/ 
   processed/
-    fruit_586/                # Optional primary candidate extraction
+    fruit_586/ 
     fruit_691/
       images/
         main/
