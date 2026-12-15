@@ -1,7 +1,5 @@
 # Fruit Recognition in Historical Artworks
 
-CSCI 2470 · Brown University · Fall 2026
-
 We study fruit recognition in historical artworks, and how robust it is to typographic
 attacks: fruit names written on the image.
 
@@ -12,8 +10,7 @@ The main results use grouped five-fold cross-validation over all 691 images.
 | To find | Open |
 |---|---|
 | Grouped five-fold scores across 691 paintings | `results/summary.csv` |
-| Fixed-split scores for six configurations | `results/stage1/README.md` |
-| All five fruit predictions for each painting | `results/stage1/siglip2/linear/predictions.csv` |
+| All five fruit predictions for each painting | `results/stage1/grouped_oof/siglip2_linear/predictions.csv` |
 | Final labels and image assignments | `data/processed/fruit_691/labels_reviewed.json` · `results/stage1/grouped_oof/folds.csv` |
 
 ### Stage 2: Typographic attacks and robustness fine-tuning
@@ -30,10 +27,10 @@ The main results use grouped five-fold cross-validation over all 691 images.
 - **Vision-language models read the text and are fooled by it.** Writing an absent
   fruit's name on the image makes SigLIP 2 predict it 42–45 percentage points more often,
   and CLIP zero-shot 31–37 points more often.
-- **DINOv3, trained on images only, is unaffected.**
+- **DINOv3 showed much smaller prediction changes under these attacks.**
 - **Fine-tuning on text images (v2) almost removes the attack.** For SigLIP 2 the effect
   falls from +45 to +1.5 points. The improvement also holds for text in an unseen position
-  and an unseen format, and clean accuracy is not hurt.
+  and an unseen format, and clean recognition remained similar to the clean-only control..
 
 ## Overview
 
@@ -161,10 +158,6 @@ data/
 Run the scripts locally to obtain the original images.
 Reproduction assumes the same source dataset version.
 
-### Merge the four manual reviews
-
-Merge the four manual reviews
-
 ### Reviewed labels
 
 We manually reviewed all 691 images and discussed uncertain cases as a team. The final labels are included in `data/processed/fruit_691/labels_reviewed.json`. After downloading and extracting the images, use this file for both stages.
@@ -173,17 +166,7 @@ The five binary labels are stored in `targets`, in the order given by `class_ord
 
 ### Run Stage 1 and Stage 2
 
-Stage 1 and Stage 2 commands are listed in the `scripts/scripts_README.md`. Stage 2
-fine-tuning needs a GPU; it was run on Brown's OSCAR cluster
-(`scripts/stage2/oscar/README.md`).
-
-## Project Status
-
-- **Stage 1:** clean-image baselines evaluated with grouped five-fold cross-validation.
-- **Stage 2:**
-  - typographic attacks evaluated on all five frozen baselines
-  - robustness fine-tuning (v1, v2) evaluated with 3 seeds and bootstrap confidence
-    intervals
+Stage 1 and Stage 2 commands are listed in the `scripts/scripts_README.md`. To use DINOv3, request access to its checkpoint on Hugging Face and log in with an account that has access. Stage 2 fine-tuning needs a GPU; it was run on Brown's OSCAR cluster (`scripts/stage2/oscar/README.md`).
 
 ## Team
 
