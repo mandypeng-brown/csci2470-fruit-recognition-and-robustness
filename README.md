@@ -46,8 +46,7 @@ that are actually present.
 
 1. How well do pretrained vision models recognize fruits in historical artworks?
 2. How do misleading text labels affect model predictions?
-3. How does robustness vary across pretrained models and classification methods?
-4. Can training with text images reduce interference from misleading labels?
+3. Can training with text images reduce interference from misleading labels?
 
 ## Dataset
 
